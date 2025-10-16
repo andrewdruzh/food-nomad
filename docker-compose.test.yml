@@ -1,0 +1,81 @@
+# Test environment
+services:
+  web:
+    command: ["gunicorn", "core.wsgi:application", "--forwarded-allow-ips=nginx", "--bind", "0.0.0.0:${HTTP_PORT_EXPOSED}", "--log-level=debug", "--access-logfile=-", "--capture-output"]
+    restart: always
+    expose:
+      - ${HTTP_PORT_EXPOSED}
+    environment:
+      - DATABASE_MIGRATE=True
+      - ENVIRONMENT=test
+      - DJANGO_SETTINGS_MODULE=core.settings.settings_test
+    volumes:
+      - foodnomad_test_static:/home/web/code/staticfiles/
+      - foodnomad_test_media:/home/web/code/media/
+      - foodnomad_test_backup:/home/web/code/backup/
+    networks:
+      nginx-net:
+        aliases:
+          - web-test
+  libretranslate:
+    networks:
+      - nginx-net
+    restart: always
+  daphne:
+    image: ${BUILD_IMAGE_NAME}:latest
+    restart: always
+    command: daphne -b 0.0.0.0 -p ${DAPHNE_PORT_EXPOSED} core.asgi:application
+    env_file:
+      - .env
+    expose:
+      - ${DAPHNE_PORT_EXPOSED}
+    volumes:
+      - foodnomad_test_static:/home/web/code/staticfiles/
+      - foodnomad_test_media:/home/web/code/media/
+      - foodnomad_test_backup:/home/web/code/backup/
+    depends_on:
+      - web
+      - db
+      - redis
+    networks:
+      nginx-net:
+        aliases:
+          - daphne-test
+  db:
+    restart: always
+    volumes:
+      - foodnomad_test_postgres_data:/var/lib/postgresql/data/
+    networks:
+      nginx-net:
+        aliases:
+          - db-test
+  redis:
+    restart: always
+    networks:
+      nginx-net:
+        aliases:
+          - redis-test
+  celery:
+    restart: always
+    networks:
+      nginx-net:
+        aliases:
+          - celery-test
+  celerybeat:
+    restart: always
+    networks:
+      nginx-net:
+        aliases:
+          - celerybeat-test
+volumes:
+  foodnomad_test_postgres_data:
+    external: ${PERSISTING_DB}
+  foodnomad_test_static:
+    external: True
+  foodnomad_test_media:
+    external: True
+  foodnomad_test_backup:
+    external: True
+networks:
+  nginx-net:
+    external: true

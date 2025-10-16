@@ -1,0 +1,15 @@
+<div class="card" style="width: 18rem;">
+  <!-- Reservation Status: -->
+  <!-- pending = 0 -->
+  <!-- confirmed = 1 -->
+  <!-- declined = 2 -->
+  <img src="{{ reservation.guest.userprofile.pic_1x1.url }}" class="card-img-top" alt="{{ reservation.guest.first_name }} profile picture">
+  <div class="card-body">
+    <h5 class="card-title">{% if reservation.confirmation_status == 1 %}{{ reservation.guest.full_name }}{% else %}{{ reservation.guest.first_name }}{% endif %}</h5>
+    <p></p>
+    {% if not reservation.confirmation_status == 1 %}
+      <a tabindex="0" class="" role="button" data-bs-toggle="popover" data-bs-trigger="focus" title="Click to confirm" data-bs-content="And here's some amazing content. It's very engaging. Right?">{{ reservation.get_confirmation_status_display|capfirst }}</a>
+    {% endif %}
+    <p class="card-text">{{ reservation.guest.userprofile.description }}</p>
+  </div>
+</div>

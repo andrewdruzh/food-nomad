@@ -1,0 +1,67 @@
+{% load widget_tweaks %}
+{% load i18n %}
+
+{% with WIDGET_ERROR_CLASS='is-invalid' %}
+<form id="{{ modal_form_id }}" hx-post="{{ request.path }}" action="{{ request.path }}" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <fieldset class="form-group">
+        <div class="row">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h4 class="text-end">{% translate "Profile Details" %}</h4>
+            </div>
+        </div>
+        <div class="row g-md-1">
+            <div class="col-md-6 mb-2">
+                <div class="form-floating">
+                    {% render_field user_profile_form.gender class+="form-control" placeholder="" %}
+                    <label for="{{ user_profile_form.gender.id_for_label }}" class="form-label">{{ user_profile_form.gender.label|title }}</label>
+                    <div class="invalid-feedback">{{ user_profile_form.gender.errors|first }}</div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-2">
+                <div class="form-floating">
+                    {% render_field user_profile_form.birthdate class+="form-control" placeholder="" %}
+                    <label for="{{ user_profile_form.birthdate.id_for_label }}" class="form-label">{{ user_profile_form.birthdate.label|title }}</label>
+                    <div class="invalid-feedback">{{ user_profile_form.birthdate.errors|first }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 mb-2">
+                <div class="form-floating">
+                    {% render_field user_profile_form.description class+="form-control" style="height: 125px" placeholder="" %}
+                    <label for="{{ user_profile_form.description.id_for_label }}" class="form-label">{{ user_profile_form.description.label|title }}</label>
+                    <div class="invalid-feedback">{{ user_profile_form.description.errors|first }}</div>
+                </div>
+            </div>
+        </div>
+        <!-- Personal Data -->
+
+        <!-- Contact Details -->
+        <!-- Phone Number -->
+        <div class="row mt-lg-3">
+            <p class="lead">{% translate "Phone Number" %}</p>
+        </div>
+        <div class="row">
+            <div class="col-md-12 mb-2">
+                <div class="form-floating">
+                    {% render_field user_profile_form.phone_number class+="form-control" placeholder="" %}
+                    <label for="{{ user_profile_form.phone_number.id_for_label }}" class="form-label">{{ user_profile_form.phone_number.label|title }}</label>
+                    <div class="invalid-feedback">{{ user_profile_form.phone_number.errors|first }}</div>
+                </div>
+            </div>
+        </div>
+        <!-- Phone Number -->
+
+        <!-- Home address -->
+        <div class="row mt-lg-3">
+            <p class="lead">{% translate "Home Address" %}</p>
+        </div>
+        <div>
+            {% include 'user_profile/partials/address_home_form.html' with address_form=home_address_form %}
+        </div>
+        <!-- Home address -->
+        <!-- Contact Details -->
+    </fieldset>
+</form>
+{% endwith %}

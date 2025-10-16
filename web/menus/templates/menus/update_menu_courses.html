@@ -1,0 +1,58 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+
+{% block javascript_head %}
+<!-- Dynamic formsets JavaScript -->
+<script src="{% static 'js/jquery.formset.js' %}"></script>
+
+<script nonce="{{ request.csp_nonce }}">
+    const menuItemSelectedUrl = "{% url 'menuitem-selected' %}";
+    const queryCoursesUrl = "{% url 'query-courses' %}";
+</script>
+
+<script src="{% static 'src/js/scripts/custom_select2_search_filed.js' %}"></script>
+{% endblock javascript_head %}
+
+{% block content %}
+{% load formset_tags %}
+<!-- header -->
+<section class="py-5 text-left container">
+    <div class="row py-lg-0">
+        <div class="col-lg-6 col-md-8 mx-auto">
+            {% if action == 'UPDATE' %}
+                <h1 class="fw-light">Edit your Menu</h1>
+            {% elif action == 'POST' %}
+                <h1 class="fw-light">Create a Menu</h1>
+            {% endif %}
+            <p>
+                <a href="{% url 'host-cockpit' %}" class="btn btn-primary my-2">Back to Cockpit</a>
+                <a href="#" class="btn btn-outline-secondary my-2">Secondary action</a>
+            </p>
+        </div>
+    </div>
+</section>
+<!-- header -->
+
+<div class="container">
+    <div class="row my-2 p-0">
+        <!-- column 1 // help text -->
+        <div class="col-lg-3">
+            <div class="row">
+                <span class="lead text-muted">Create a unique experience for your guests! Now is the time - be creative! Let your guests dive into an unknown land!</span>
+            </div>
+        </div>
+        <!-- column 1 // help text -->
+        <!-- column 2 // content -->
+        <div class="col-lg-5">
+            {% include 'menus/partials/update_menu_courses_partial.html' %}
+        </div>
+        <!-- col 2 // content -->
+    </div>
+</div>
+{% endblock content %}
+
+{% block javascript_body %}
+
+{% endblock javascript_body %}

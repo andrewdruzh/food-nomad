@@ -1,0 +1,51 @@
+{% load i18n %}
+
+<div id="dinner-partial"
+     class="container mt-3">
+    <h3 class="mb-5">{{ reservations.first.dinner.name }}</h3>
+
+    <div class="mb-5">
+        <!-- Guest Info -->
+        <div class="row mb-4">
+            <div class="col-3 border-end">
+            <!-- Column 1: Summary -->
+                <h4 class="text-center mb-4">{% translate "Event Information" %}</h4>
+                <div class="row row-cols-1 text-center mb-5 mt-2">
+                    <div class="col">
+                        <p><i class="bi bi-calendar"></i></p>
+                        <p>{{ reservations.first.date|date:"d M Y" }}</p>
+                    </div>
+                    <div class="col">
+                        <p><i class="bi bi-clock"></i></p>
+                        <p>{{ reservations.first.from_hour }} - {{ reservations.first.to_hour }}</p>
+                    </div>
+                </div>
+                <div class="row row-cols-1 text-center mb-5 mt-2">
+                    <div class="col">
+                        <p><strong>{% translate "Confirmed Guests" %}</strong></p>
+                        <p>{{ reservations.first.count_reserved_seats }}</p>
+                    </div>
+                    <div class="col">
+                        <p><strong>{% translate "Available Seats" %}</strong></p>
+                        <p>{{ reservations.first.count_available_seats }}</p>
+                    </div>
+                    <div class="col">
+                        <p><strong>{% translate "Pending Reservations" %}</strong></p>
+                        <p>{{ reservations.first.count_pending_reservations }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-9">
+            <!-- Column 2: Details -->
+                <h4 class="mb-4">{% translate "Reservations" %}</h4>
+                <div class="ps-3"
+                     hx-target="this"
+                     hx-get="{% url 'hx-list-reservation' reservations.first.dinner.id reservations.first.date|date:'Y' reservations.first.date|date:'m' reservations.first.date|date:'d' %}"
+                     hx-trigger="reservationUpdated from:body"
+                     hx-swap="innerHTML">
+                    {% include 'reservation/partials/reservation_list.html' with reservation=reservation %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

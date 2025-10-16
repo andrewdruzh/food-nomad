@@ -1,0 +1,26 @@
+{% load widget_tweaks %}
+<!-- Dining table Form to create new dining tables and associate seats with them -->
+
+<div class="row">
+    <div class="input-group mb-3">
+        <!-- status -->
+        {% render_field dining_table_form.status title=dining_table_form.status.help_text class+="form-select" %}
+        <div class="invalid-feedback">{{ dining_table_form.status.errors|first }}</div>
+        {% if dining_table_form.status.help_text %}
+            <small>{{ dining_table_form.status.help_text }}</small>
+        {% endif %}
+        <!-- total seats -->
+        {% render_field dining_table_form.total_seats class+="form-control" %}
+        <div class="invalid-feedback">{{ dining_table_form.total_seats.errors|first }}</div>
+        {% if dining_table_form.total_seats.help_text %}
+            <small>{{ dining_table_form.total_seats.help_text }}</small>
+        {% endif %}
+        <!-- delete -->
+        {% if formset == True %}
+        <div class="d-none">{{ dining_table_form.DELETE }}</div>
+        <button class="btn btn-lg btn-outline-danger" type="button" data-formset-delete-button>
+            <i class="bi bi-trash3"></i>
+        </button>
+        {% endif %}
+    </div>
+</div>

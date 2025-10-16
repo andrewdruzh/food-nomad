@@ -1,0 +1,9 @@
+<div id="list-blog-posts" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-5 g-sm-4 g-md-5">
+    {% if blog_posts %}
+        {% for blog_post in blog_posts %}
+        <div class="col">
+            {% include 'blog/partials/blog_listing.html' with blog_post=blog_post %}
+        </div>
+        {% endfor %}
+    {% endif %}
+</div>

@@ -1,0 +1,41 @@
+{% load static %}
+
+<!-- Cours Card -->
+<div class="card h-100">
+    <!-- Thumbnail -->
+    <img src="{{ course.coursepicture_set.first.pic_1x1.url }}" class="card-img-top" alt="img">
+    <!-- Thumbnail -->
+
+    <!-- Text Body-->
+    <div class="card-body">
+        <h5 class="card-title">{{ address.city }}, {{ address.address_1 }}</h5>
+        <p class="card-text">{{ address.country.name }}</p>
+        <!-- Associated Dinners -->
+        <p class="card-text"><i class="bi bi-cup-hot"></i>{% for dinner in address.diningvenue.dinner_set.all %}<div style="cursor: pointer;" hx-trigger="click" hx-target="#modal-placeholder-xl" hx-get="{% url 'dinner-detail-partial' dinner.slug dinner.id %}">{{ dinner.name }}</div>{% endfor %} </p>
+        <!-- Associated Dining Tables -->
+        <p class="card-text"><i class="bi bi-house"></i>{% for dining_table in address.diningvenue.diningtable_set.all %}<div style="cursor: pointer;" hx-trigger="click" hx-target="#modal-placeholder-xl" hx-get="{% url 'dinner-detail-partial' dinner.slug dinner.id %}">{{ dinner.name }}</div>{% endfor %} </p>
+        <!-- Relationship to Menus-->
+        <p class="card-text">{% if address.diningvenue.status == '1' %}<i class="bi bi-unlock"></i>{% else %}<i class="bi bi-lock"></i>{% endif %}</p>
+
+    </div>
+    <!-- Text Body-->
+
+    {% if address.diningvenue.id %}
+    <div class="card-footer">
+        <div class="d-flex justify-content-end">
+            <div class="btn-group">
+                <button class="btn btn-outline-danger btn-sm" type="button" hx-trigger="click" hx-target="#modal-placeholder" hx-get="{% url 'delete-dining-venue' address.diningvenue.id %}">
+                    <i class="bi bi-trash3"></i>
+                </button>
+                <button class="btn btn-outline-primary btn-sm" type="button" hx-trigger="click" hx-target="#modal-placeholder" hx-get="{% url 'update-dining-venue' address.diningvenue.id %}">
+                    <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-outline-primary btn-sm" type="button" hx-trigger="click" hx-target="#modal-placeholder-xl" hx-get="{% url 'address-detail' address.diningvenue.id %}">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+<!-- Cours Card -->

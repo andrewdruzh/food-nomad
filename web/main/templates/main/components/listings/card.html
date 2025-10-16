@@ -1,0 +1,54 @@
+{% load i18n %}
+{% load rating_tags %}
+
+<div class="card shadow-sm h-100">
+    <div class="row g-0 h-100">
+        <div class="col-12 col-sm-4">
+            {% if images %}
+                {% include 'main/components/images/carousel.html' with images=images %}
+            {% else %}
+                <img alt="{{ item.name }} image" class="img-fluid rounded-start h-100" src="{{ image.pic_1x1.url }}">
+            {% endif %}
+        </div>
+        <div class="col-12 col-sm-8 d-flex flex-column">
+            <div class="card-header border-bottom-0 bg-white">
+                <h5 class="card-title text-truncate-2-lines">{{ item.name|title }}</h5>
+            </div>
+            <div class="card-body flex-grow-1">
+                <div class="d-flex justify-content-between align-items-start mb-0">
+
+                    <div>
+                        <span class="badge bg-primary me-3">
+                            {% get_overall_average_rating item as overall_avg %}
+                            {% get_total_amount_of_reviews item as total_reviews %}
+                            {% if overall_avg == 0 %}
+                                {% translate "New" %}
+                            {% else %}
+                                {{ overall_avg|floatformat:1|default:"New" }}
+                            {% endif %}
+                        </span>
+                        <span>{% trans 'Ratings' %}: {{ total_reviews|default:"-" }}</span>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-borderless mb-0 mt-auto">
+                <tbody>
+                    <tr>
+                        <th scope="row" style="font-size: 18px;"><i class="bi bi-people"></i></th>
+                        <td class="text-muted">{{ item.dining_venue.dining_table.first.total_seats }}</td>
+                        <th scope="row" style="font-size: 18px;"><i class="bi bi-pin-map"></i></th>
+                        <td class="text-muted">{{ item.dining_venue.dining_venue.city }}</td>
+                        <th scope="row" style="font-size: 18px;"><i class="bi bi-cash-coin"></i></th>
+                        <td class="text-muted">
+                            {% if not item.diningmenu.first.price or item.diningmenu.first.price == 0 %}
+                                {% translate "Tips" %}
+                            {% else %}
+                                {{ item.diningmenu.first.price }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

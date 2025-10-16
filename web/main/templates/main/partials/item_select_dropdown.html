@@ -1,0 +1,5 @@
+<input class="form-select" aria-label="" name="form-select-dropdown">
+    {% for item in item_selection %}
+        <option value="{{ item.id }}">{{ item }}</option>
+    {% endfor %}
+</input>

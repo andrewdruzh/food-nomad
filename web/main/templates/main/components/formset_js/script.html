@@ -1,0 +1,11 @@
+<script nonce="{{ request.csp_nonce }}">
+$(function($) {
+    $('#formset').formset({
+        'animateForms': true,
+        'reorderMode': 'animate'
+    }).on('formAdded', function() {
+    }).on('formDeleted', function() {
+        console.log("Form deleted", this, arguments);
+    });
+});
+</script>

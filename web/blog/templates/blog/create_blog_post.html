@@ -1,0 +1,37 @@
+{% extends 'main/base.html' %}
+{% load widget_tweaks %}
+{% load static %}
+{% load i18n %}
+
+
+{% block content %}
+<!-- header -->
+<section class="py-5 text-left container">
+    <div class="row py-lg-0">
+        <div class="col-lg-6 col-md-8">
+            {% if action == 'UPDATE' %}
+                <h1 class="fw-light">{% translate "Edit your Blog Post" %}</h1>
+            {% elif action == 'POST' %}
+                <h1 class="fw-light">{% translate "Create a Blog Post" %}</h1>
+            {% endif %}
+            <p>{% translate "Let magic happen by creating an interesting and easy to read blog post. Aim for a read time of about 8 minutes." %}</p>
+            <p>
+                <div class="form-group btn-group">
+                    <a href="{% url 'manage-blog-posts' %}" class="btn btn-outline-secondary mt-2" type="submit">{% translate "Return" %}</a>
+
+                    {% if action == 'UPDATE' %}
+                        <a href="{% url 'create-blog-post' %}" class="btn btn-outline-secondary mt-2" type="submit">{% translate "New" %}</a>
+                    {% elif action == 'POST' %}
+                    {% endif %}
+                    <button class="btn btn-primary text third mt-2" form="blog-post" type="submit">{% translate "Save" %}</button>
+                </div>
+            </p>
+        </div>
+    </div>
+</section>
+<!-- header -->
+
+<div class="container">
+    {% include 'blog/partials/blog_post_form.html' %}
+</div>
+{% endblock content %}

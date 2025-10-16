@@ -1,0 +1,181 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% load i18n %}
+{% load widget_tweaks %}
+{% load formset_tags %}
+
+
+{% block javascript_head %}
+    <!-- Mobile optimization CSS -->
+    <link rel="stylesheet" href="{% static 'src/css/mobile-optimization.css' %}">
+    <!-- django-formset-js -->
+    <script nonce="{{ request.csp_nonce }}" src="{% static 'js/jquery.formset.js' %}"></script>
+{% endblock javascript_head %}
+
+{% block javascript_body %}
+    <script nonce="{{ request.csp_nonce }}">
+        const menuItemSelectedUrl = "{% url 'menuitem-selected' %}";
+        const queryCoursesUrl = "{% url 'query-courses' %}";
+        // i18n strings for static JS
+        window.I18N = Object.assign({}, window.I18N || {}, {
+            addPicture: "{% trans 'Add picture' %}",
+            hide: "{% trans 'Hide' %}",
+            removeSelectedFile: "{% trans 'Remove selected file' %}",
+            addAtLeastOneCourse: "{% trans 'Please add at least one course to the menu.' %}",
+            editCourse: "{% trans 'Edit course' %}",
+            removeCourseTitle: "{% trans 'Remove course from menu?' %}",
+            removeCourseHtml: "{% blocktrans %}This will <strong>remove</strong> this course from your menu.<br> Do you want to proceed?{% endblocktrans %}",
+            confirm: "{% trans 'Confirm' %}",
+            cancel: "{% trans 'Cancel' %}"
+        });
+    </script>
+    <script nonce="{{ request.csp_nonce }}" src="{% static 'src/js/scripts/custom_select2_search_filed.js' %}"></script>
+
+    <!-- SortableJS for drag & drop tabs -->
+    <script nonce="{{ request.csp_nonce }}" src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+
+    <!-- Load MenuWizard modules in correct order -->
+    <script nonce="{{ request.csp_nonce }}" src="{% static 'src/js/modules/MenuWizard/TabManager.js' %}"></script>
+    <script nonce="{{ request.csp_nonce }}" src="{% static 'src/js/modules/MenuWizard/DragDropManager.js' %}"></script>
+    <script nonce="{{ request.csp_nonce }}" src="{% static 'src/js/modules/MenuWizard/CropperManager.js' %}"></script>
+    <script nonce="{{ request.csp_nonce }}" src="{% static 'src/js/modules/MenuWizard/MenuWizard.js' %}"></script>
+    
+    <!-- Initialize MenuWizard with unified initialization -->
+    <script nonce="{{ request.csp_nonce }}" src="{% static 'src/js/modules/MenuWizard/init.js' %}"></script>
+    <script nonce="{{ request.csp_nonce }}" src="{% static 'src/js/scripts/init_django-formset-js-improved.js' %}"></script>
+
+{% endblock javascript_body %}
+
+
+{% block content %}
+
+<!-- Enhanced skip links for accessibility -->
+<div class="visually-hidden-focusable">
+    <a href="#main-content" class="btn btn-primary">Skip to main content</a>
+    <a href="#nav-tab" class="btn btn-primary">Skip to course tabs</a>
+    <a href="#menu-form" class="btn btn-primary">Skip to menu form</a>
+</div>
+
+<form id="menu-form" action="{{ request.PATH }}" method="POST" enctype="multipart/form-data" role="form" aria-label="Menu creation form">
+    {% csrf_token %}
+    <div class="mt-4">
+        <!-- Pills: Top level Navigation -->
+        <h4 class="display-6">{% trans 'Create a Menu' %}</h4>
+
+        <hr>
+        <ul class="nav nav-pills nav-fill mb-3" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="pills-menu-tab" data-bs-toggle="pill" data-bs-target="#pills-menu" type="button" role="tab" aria-controls="pills-menu" aria-selected="true">
+                <i class="bi bi-menu-button-wide me-2" aria-hidden="true"></i>
+                Menu
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-course-tab" data-bs-toggle="pill" data-bs-target="#pills-course" type="button" role="tab" aria-controls="pills-course" aria-selected="false">
+                <i class="bi bi-egg-fried me-2" aria-hidden="true"></i>
+                Course
+            </button>
+          </li>
+        </ul>
+        <hr>
+    </div>
+    <div class="tab-content" id="pills-tabContent">
+        <!-- Menu content-->
+        <div class="tab-pane fade show active" id="pills-menu" role="tabpanel" aria-labelledby="pills-menu-tab" tabindex="0">
+            <div class="mt-4 mb-5">
+                {% include 'menus/partials/menu_form.html' with menu_form=form_manager.parent_form %}
+            </div>
+
+            <!-- Menu Pictures -->
+            {% include 'main/components/images/partials/simple_image_formset.html' with image_formset=form_manager.child_formsets.menu_pictures %}
+            <div class="d-flex justify-content-end mt-4">
+                <a href="{{ request.META.HTTP_REFERER }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>
+                    Cancel
+                </a>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="pills-course" role="tabpanel" aria-labelledby="pills-course-tab" tabindex="0">
+            <div id="main-content">
+            <!-- Course content -->
+            <p>{% trans "You might offer your signature appetizers, starters, mains or desserts to your guests. Put them together to a 'Mmmhhhh-enu'. You can create new menus, add, update or delete courses. You know the beauty in all this? Once, you saved this menu, you can reuse it for any other event." %}</p>
+            <p>{% trans "All you need is great atmosphere, amazing conversations and of course the heart of the event: your astounding menu!" %}</p>
+            <div class="mt-4 mb-5">
+                <div id="formset" data-formset-prefix="{{ form_manager.child_formsets.menu_items.prefix }}">
+                    <hr>
+                    <nav class="bg-white border-bottom" role="navigation" aria-label="Course management">
+                        <div class="nav nav-tabs" id="nav-tab" role="tablist" aria-label="Course tabs">
+                            <li id="add-formset" class="nav-item show" title="Add course" role="presentation">
+                                <button class="nav-link btn btn-outline-primary btn-sm" data-formset-add type="button" role="tab" aria-current="add-form" aria-controls="none" aria-selected="true" aria-label="Add new course" title="Add new course (or press Ctrl+N)">
+                                    <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                                    <span class="d-none d-md-inline ms-1">Add Course</span>
+                                </button>
+                            </li>
+                        </div>
+                        <!-- Enhanced ARIA live region for announcements -->
+                        <div id="tab-announcements" aria-live="polite" aria-atomic="true" class="sr-only" role="status" aria-label="Screen reader announcements"></div>
+                        <!-- Instructions for keyboard users -->
+                        <div class="sr-only" id="tab-instructions">
+                            Use arrow keys to navigate between tabs. Press Enter or Space to activate a tab. Press Delete to remove a tab. Press Home to go to first tab, End to go to last tab.
+                        </div>
+                    </nav>
+                    <!-- Independent tab panes - no single panel needed -->
+                    {{ form_manager.child_formsets.menu_items.management_form }}
+                    <div id="fs-body" data-formset-body>
+                        <div class="tab-content mt-4 js-placeholder" id="nav-tabContent"></div>
+                        {% for course_form in form_manager.child_formsets.menu_items %}
+                            <div data-formset-form>
+                                {{ course_form.id }}
+                                <div class="d-none">{{ course_form.DELETE }}</div>
+                                <div class="d-none">{{ course_form.ORDER }}</div>
+                                {% include 'menus/partials/_menu_item_form.html' with menu_item_form=course_form %}
+                                <!-- delete button -->
+                                <button class="visually-hidden" type="button" data-formset-delete-button></button>
+
+                                <!-- Course Pictures -->
+                                <div class="mt-4 mb-5">
+                                    {% include 'main/components/images/partials/simple_image_formset.html' with image_formset=course_form.nested_formsets.course_pictures %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <!-- Empty form template -->
+                    <script nonce="{{ request.csp_nonce }}" type="form-template" data-formset-empty-form>
+                        {% escapescript %}
+                            <div data-formset-form>
+                                {{ form_manager.child_formsets.menu_items.empty_form.id }}
+                                <div class="d-none">{{ form_manager.child_formsets.menu_items.empty_form.DELETE }}</div>
+                                <div class="d-none">{{ form_manager.child_formsets.menu_items.empty_form.ORDER }}</div>
+                                <button class="visually-hidden" type="button" data-formset-delete-button></button>
+                                {% include 'menus/partials/_menu_item_form.html' with menu_item_form=form_manager.child_formsets.menu_items.empty_form %}
+
+                                <!-- Nested: Empty form for CoursePicturesFormset -->
+                                <div data-nested-formset-template class="mt-4 mb-5">
+                                  {% with image_formset=form_manager.empty_nested_formsets.menu_items.course_pictures %}
+                                        {% include 'main/components/images/partials/simple_image_formset.html' %}
+                                    {% endwith %}
+                                </div>
+
+                            </div>
+                        {% endescapescript %}
+                    </script>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+                <button class="btn btn-primary text-third flex-grow-1 flex-sm-grow-0" type="submit">
+                    <i class="bi bi-check-lg me-2" aria-hidden="true"></i>
+                    {% trans 'Submit' %}
+                </button>
+                <a href="{{ request.META.HTTP_REFERER }}" class="btn btn-outline-secondary flex-grow-1 flex-sm-grow-0">
+                    <i class="bi bi-x-lg me-2" aria-hidden="true"></i>
+                    {% trans 'Cancel' %}
+                </a>
+            </div>
+            </div> <!-- Close main-content -->
+        </div>
+    </div>
+</form>
+
+{% endblock content %}

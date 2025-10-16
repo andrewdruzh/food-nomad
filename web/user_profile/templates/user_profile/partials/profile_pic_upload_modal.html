@@ -1,0 +1,26 @@
+{% load static %}
+{% load widget_tweaks %}
+{% load i18n %}
+
+<form id="modal-content" class="modal-content" hx-post="{{ request.path }}" enctype="multipart/form-data" hx-encoding="multipart/form-data">
+    {% csrf_token %}
+    <div class="modal-header bg-light">
+        <h5 class="modal-title">Upload Picture</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+        <fieldset class="form-group">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <p>Upload a new profile picture.</p>
+                    {{ image_form.as_p }}
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="modal-footer form-group">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">{% translate "Save" %}</button>
+    </div>
+</form>

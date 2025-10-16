@@ -1,0 +1,54 @@
+{% load rating_tags %}
+{% load i18n %}
+
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="display-6 mb-3">{{ menu.name }}</h2>
+          <figcaption class="blockquote-footer">
+            {% translate "The menu in a nutshell" %}
+          </figcaption>
+        <p class="lead">{{ menu.description }}</p>
+
+        <div class="list-group-item flex-column align-items-start border-bottom border-top">
+            <div class="row py-3">
+                {% for avg_rating in menu.get_average_rating %}
+                <div class="col">
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <strong>{{ avg_rating.reviewed_attribute }}</strong>
+                    </div>
+                    <div class="col-6 col-md-8 col-lg-9">
+                        <span>
+                            {% render_stars avg_rating.avg_rating %}
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if menu.pic_1x1.url %}
+            <img src="{{ menu.pic_1x1.url }}" class="img-fluid" alt="Menu Image">
+        {% endif %}
+    </div>
+</div>
+{% for menu_item in menu.menuitem.all %}
+    <div class="row">
+        <!-- Course Picture -->
+        <div class="col-12 col-md-2 mb-5 mb-md-5">
+            <img src="{{ menu_item.course.coursepicture_set.first.pic_1x1.url }}" class="img-fluid" alt="{{ menu_item.course.name }} Image">
+        </div>
+        <!-- Course name -->
+        <div class="col-12 col-md-10 mb-2 mb-md-0">
+            <figure>
+              <blockquote class="blockquote">
+                <p>{{ menu_item.course.name }}</p>
+              </blockquote>
+              <figcaption class="blockquote-footer">
+                {{ menu_item.get_course_type_display|capfirst }}
+              </figcaption>
+            </figure>
+            <!-- Course Description-->
+            <p class="lead">{{ menu_item.description }}</p>
+        </div>
+    </div>
+{% endfor %}

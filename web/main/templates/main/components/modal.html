@@ -1,0 +1,83 @@
+{% load static %}
+{% load i18n %}
+
+<!--
+Pass these tags to the template:
+'modal_title': Text to appear in title bar.
+'modal_form_url': "path/to/template.html",
+'modal_size': 'modal-content-xl' // accepts "modal-content", "modal-content-xl"
+'modal_script': list of paths to JavaScript files
+'modal_footer_save_button_submit': boolean, to show 'submit' button
+'modal_footer_button_close_and_save': str, close and fire js event todo: check if this is needed
+'modal_footer_button_edit': boolean, to show 'edit' button
+'modal_footer_button_close': boolean, to show 'close' button
+'modal_formprefix': str,
+'modal_help_text': str, text
+'modal_save_button_classes': str, spaces separated list of html classes
+'modal_form_id': str, form id
+'target_edit': str, target, where htmx will inject html code
+'request_path': str, url for the hx-request
+-->
+
+{% for path in modal_script %}
+    <script src="{% static path %}"></script>
+{% endfor %}
+
+<div id="{{ modal_size }}" data-formprefix="{{ modal_formprefix }}" class="modal-content" xmlns="http://www.w3.org/1999/html">
+    <div class="modal-header bg-light">
+        <h5 class="modal-title">{{ modal_title|title }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div id="modal-body-id" class="modal-body">
+        <p class="lead">{{ modal_help_text|capfirst }}</p>
+        {% if modal_form_url %}
+            {% include modal_form_url %}
+        {% elif modal_body_content %}
+            <p>{{ modal_body_content|safe }}</p>
+        {% endif %}
+    </div>
+    <div id="modal-footer-id" class="modal-footer">
+        <div class="btn-group">
+        {% if modal_footer_button_close %}
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        {% endif %}
+        {% if modal_footer_save_button_submit %}
+            <button type="submit"
+                    id="save-button"
+                    class="btn btn-primary {{ modal_save_button_classes }}"
+                    form="{{ modal_form_id }}">Submit</button>
+        {% elif modal_footer_button_close_and_save %}
+            <button type="button"
+                    id="save-button"
+                    class="btn btn-primary text-third {{ modal_save_button_classes }}"
+                    {% if modal_form_id %}form="{{ modal_form_id }}"{% endif %}>{% translate "Save" %}</button>
+        {% endif %}
+        {% if modal_footer_button_edit %}
+            <button type="button"
+                class="btn btn-primary form-group"
+                hx-target='{{ target_edit }}'
+                hx-trigger='click, {{ trigger_edit }}'
+                hx-get="{{ request_path }}"><i class="bi bi-pencil"></i></button>
+        {% endif %}
+        {% if modal_footer_button_confirm_decline %}
+            <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    hx-target='{{ target_edit }}'
+                    hx-trigger='click'
+                    hx-post="{{ request_path }}"
+                    hx-vals='{"value": "2"}'>Decline
+            </button>
+            <button
+                    type="button"
+                    class="btn btn-primary"
+                    hx-target='{{ target_edit }}'
+                    hx-trigger='click'
+                    hx-post="{{ request_path }}"
+                    hx-vals='{"value": "1"}'>Confirm
+            </button>
+        {% endif %}
+        </div>
+    </div>
+</div>

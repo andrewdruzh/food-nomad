@@ -1,0 +1,85 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+{% with form=reservation_form %}
+<div class="container mt-5">
+    <h1 class="display-5 text-center">{{ form.instance.guest.first_name }} wants to join '{{ form.instance.dinner.name }}'</h1>
+
+    <div class="card my-5 shadow">
+        <div class="card-body">
+            <!-- Guest Info -->
+            <div class="row mb-4">
+                <div class="col-3 border-end">
+                <!-- Column 1 -->
+                    <h2 class="lead text-center mb-4">{% translate "Event Information" %}</h2>
+                    <div class="row row-cols-1 text-center mb-5 mt-2">
+                        <div class="col">
+                            <p><i class="bi bi-calendar"></i></p>
+                            <p>{{ form.instance.date|date:"d M Y" }}</p>
+                        </div>
+                        <div class="col">
+                            <p><i class="bi bi-clock"></i></p>
+                            <p>{{ form.instance.from_hour }} - {{ form.instance.to_hour }}</p>
+                        </div>
+                    </div>
+                    <div class="row row-cols-1 text-center mb-5 mt-2">
+                        <div class="col">
+                            <p><strong>{% translate "Confirmed Guests" %}</strong></p>
+                            <p>{{ form.instance.count_reserved_seats }}</p>
+                        </div>
+                        <div class="col">
+                            <p><strong>{% translate "Available Seats" %}</strong></p>
+                            <p>{{ form.instance.count_available_seats }}</p>
+                        </div>
+                        <div class="col">
+                            <p><strong>{% translate "Pending Reservations" %}</strong></p>
+                            <p>{{ form.instance.count_pending_reservations }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-8">
+                    <!-- Column 2 -->
+                    <div class="row mb-4">
+                        <div class="col-12 col-md-4 text-center">
+                            <div class="d-flex justify-content-center">
+                                {% if request.user == form.instance.dinner.host %}
+                                    {% if form.instance.guest.userprofile.pic_1x1.url %}
+                                        <img src="{{ form.instance.guest.userprofile.pic_1x1.url }}" class="rounded-circle img-fluid mb-3 shadow" alt="guest profile picture" style="width: 150px;">
+                                    {% endif %}
+                                {% elif request.user == form.instance.guest %}
+                                    <img src="{{ form.instance.dinner.host.userprofile.pic_1x1.url }}" class="rounded-circle img-fluid mb-3 shadow" alt="host profile picture" style="width: 150px;">
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-8">
+                            <!-- Message Guest -->
+                            <h2 class="lead">{% translate "Message from" %} {{ form.instance.guest.first_name }}</h2>
+                            <p>{{ form.instance.message_guest }}</p>
+                        </div>
+                    </div>
+                    <!-- Dinner Date & Time -->
+                    <div class="row my-4">
+                        <div class="col">
+                            <div class="row row-cols row-cols-md-4 text-center">
+                                <div class="col">
+                                    <p><i class="bi bi-person"></i></p>
+                                    <p>{{ form.instance.guest.first_name }}</p>
+                                    <p>{{ form.instance.guest.useraddress_set.first.city }}</p>
+                                </div>
+                                <div class="col">
+                                    <p><i class="bi bi-people"></i></p>
+                                    <p>{{ form.instance.amount_guests }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endwith %}
+{% endblock content %}

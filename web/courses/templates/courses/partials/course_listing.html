@@ -1,0 +1,53 @@
+{% load static %}
+<!-- Cours Card -->
+<div class="card h-100">
+    <!-- Thumbnail -->
+    {% if course.coursepicture_set.first.pic_1x1 %}
+        <img src="{{ course.coursepicture_set.first.pic_1x1.url }}" style="cursor: pointer;" class="card-img-top" alt="{{ course.name }} image" hx-target="#modal-placeholder-xl" hx-trigger="click" hx-get="{% url 'course-detail' course.slug course.id %}" hx-select="#modal-content-xl">
+    {% else %}
+        <svg class="bd-placeholder-img bd-placeholder-img-lg img-fluid rounded shadow-sm" id="image-placeholder" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Responsive image" preserveAspectRatio="xMidYMid slice" focusable="True"
+             style="cursor: pointer;" hx-target="#modal-placeholder-xl" hx-trigger="click" hx-get="{% url 'course-detail' course.slug course.id %}" hx-select="#modal-content-xl">
+            <title>click to update</title>
+            <rect x="0" y="0" width="100%" height="100%" fill="#868e96"></rect>
+            <text x="50%" y="50%" fill="#dee2e6" text-anchor="middle" alignment-baseline="middle">No Image</text>
+        </svg>
+    {% endif %}
+    <!-- Thumbnail -->
+
+    <!-- Text Body-->
+    <div class="card-body"  style="cursor: pointer;" hx-trigger="click" hx-target="#modal-placeholder-xl" hx-get="{% url 'course-detail' course.slug course.id %}" hx-select='#modal-content-xl'>
+        <h5 class="card-title">{{ course.name }}</h5>
+        <p class="card-text">{{ course.description|striptags|truncatechars_html:100 }}</p>
+        <!-- Relationship to Menus-->
+        <p class="card-text">{% for menu in course.menu_set.all %} {{ menu.name }} |{% endfor %} </p>
+        <!-- Relationship to Menus-->
+    </div>
+    <!-- Text Body-->
+
+    <div class="card-footer">
+        <div class="row">
+            <div class="col">
+            {% if course.updated_on %}
+                <small class="text-muted">{{ course.updated_on|date:'d.m.Y' }}</small>
+            {% else %}
+                <small class="text-muted">{{ course.created_on|date:'d.m.Y' }}</small>
+            {% endif %}
+            </div>
+            <div class="col d-flex justify-content-end">
+                <div class="btn-group">
+                    {% if show_edit_button %}
+                        {% if request.user == course.creator or request.user.is_admin or request.user.is_staff %}
+                            <button class="btn btn-outline-danger" type="button" hx-trigger="click" hx-target="#modal-placeholder" hx-get="{% url 'delete-course' course.id %}">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                            <button class="btn btn-outline-success" type="button" hx-trigger="click" hx-target="#modal-placeholder-xl" hx-get="{% url 'update-course-wizard' course.id %}">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Cours Card -->

@@ -1,0 +1,8 @@
+# Development environment
+services:
+  web:
+    depends_on:
+      - db
+volumes:
+  postgres_data:
+    external: ${PERSISTING_DB}

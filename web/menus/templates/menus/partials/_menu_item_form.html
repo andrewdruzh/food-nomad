@@ -1,0 +1,98 @@
+{% load widget_tweaks %}
+{% load static %}
+
+{% with WIDGET_ERROR_CLASS='is-invalid' %}
+<!-- Menu Item Form -->
+<fieldset class="form-group">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="input-group">
+                <!-- course type -->
+                <div class="form-floating">
+                    {% render_field menu_item_form.course_type class+="form-select mb-3" aria-label="Floating label select" %}
+                    <label for="{{ menu_item_form.course_type.id_for_label }}" class="form-label">
+                        {{ menu_item_form.course_type.label|title }}
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-12">
+            <!-- Searchable inputfield -->
+            <div class="dropdown-menu d-block position-static pt-0 mx-0" data-bs-theme="light">
+                <div class="input-group">
+                    <div class="form-floating">
+                        {{ menu_item_form.course }}
+                        {% render_field menu_item_form.course_name maxlength="100" class+="form-control search-input" autocomplete="off" placeholder="Search courses..." %}
+                        <label class="form-check-label" for="{{ menu_item_form.course_name.id_for_label }}">{{ menu_item_form.course_name.label|capfirst }}</label>
+                    </div>
+                    <div class="input-group-text">
+                        <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top" data-bs-title="<p>{{ menu_item_form.course_name.help_text|capfirst }}</p>"></i>
+                    </div>
+                </div>
+                <ul id="{{ menu_item_form.course_name.id_for_label }}-search-results" class="list-group mb-0 course-suggestions">
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-12">
+            <!-- Course Description -->
+            <div class="input-group">
+                <div class="form-floating flex-grow-1">
+                    {% render_field menu_item_form.description class+="form-control" style="height: 125px" placeholder=menu_item_form.description.help_text %}
+                    <label for="{{ menu_item_form.description.id_for_label }}" class="form-label">{{ menu_item_form.description.label|title }}</label>
+                    <div class="invalid-feedback">{{ menu_item_form.description.errors|first }}</div>
+                </div>
+                {% if menu_item_form.description.help_text %}
+                    <div class="input-group-text">
+                        <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top" data-bs-title="<p>{{ menu_item_form.description.help_text }}</p>"></i>
+                    </div>
+                {% endif %}
+            </div>
+            <!-- Course Description -->
+        </div>
+    </div>
+    <div class="row mb-4">
+    <!-- Course Hashtags -->
+        <div class="col-12">
+            <div class="input-group">
+                <div class="form-floating">
+                    {% render_field menu_item_form.tags class+="form-control" min=0 placeholder=menu_item_form.tags.help_text %}
+                    <label for="{{ menu_item_form.tags.id_for_label }}" class="form-label">
+                        {{ menu_item_form.tags.label|title }}
+                    </label>
+                    <div class="invalid-feedback">{{ menu_item_form.tags.errors|first }}</div>
+                </div>
+                {% if menu_item_form.tags.help_text %}
+                <div class="input-group-text">
+                    <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top" data-bs-title="<p>{{ menu_item_form.tags.help_text }}</p>"></i>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-md-6 mb-3 mb-md-0">
+            <!-- Course Price -->
+            <div class="form-floating">
+                {% render_field menu_item_form.price class+="form-control" min=0 placeholder=menu_item_form.price.help_text %}
+                <label for="{{ menu_item_form.price.id_for_label }}" class="form-label">{{ menu_item_form.price.label|title }}</label>
+                <div class="invalid-feedback">{{ menu_item_form.price.errors|first }}</div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="form-check">
+                {{ menu_item_form.update_course }}
+                <label class="form-check-label" for="{{ menu_item_form.update_course.id_for_label }}">
+                    {{ menu_item_form.update_course.label }} 
+                    <i class="bi bi-info" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top" data-bs-title="<p>While typing, you will get suggestions from existing courses. Selecting one, will prefill the form.</p><p><strong>Important</strong>: Use the 'update course' switch, if you want to update the menu and course in the database.</p>"></i>
+                </label>
+            </div>
+            <div class="invalid-feedback">{{ menu_item_form.update_course.errors|first }}</div>
+        </div>
+    </div>
+</fieldset>
+<!-- Menu Item Form -->
+{% endwith %}

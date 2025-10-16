@@ -1,0 +1,9 @@
+<!-- Load ReCaptcha JavaScript API -->
+<script src="https://www.google.com/recaptcha/enterprise.js?render={{ recaptcha_site_key }}"></script>
+
+<!-- ReCaptcha callback function to handle the token -->
+<script nonce="{{ request.csp_nonce }}">
+   function onSubmit(token) {
+     document.getElementById("{{ form_id }}").submit();
+   }
+</script>

@@ -1,0 +1,15 @@
+{% load i18n %}
+
+{% if blog_post_form.instance.header_image_resized %}
+    <img id="blog-header-picture"
+         class="mt-5 img-fluid"
+         style="cursor: pointer;"
+         src="{{ blog_post_form.instance.header_image_resized.url }}"
+         title="{% translate 'Click to change' %}">
+{% else %}
+    <svg class="bd-placeholder-img bd-placeholder-img-lg img-fluid" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Responsive image" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <title>{% translate "Click to change" %}</title>
+        <rect x="0" y="0" width="100%" height="100%" fill="#868e96"></rect>
+        <text x="50%" y="50%" fill="#dee2e6" text-anchor="middle" alignment-baseline="middle">{% translate "Header Image" %}</text>
+    </svg>
+{% endif %}

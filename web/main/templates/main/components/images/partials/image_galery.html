@@ -1,0 +1,24 @@
+<div class="row">
+    {% for image in images %}
+        {% with img=image.instance|default:image %}
+        <div class="row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4">
+            <div class="col">
+                <div class="card image-card position-relative border-0 shadow-sm">
+                    <img id="img_{{ img.id }}" class="bd-placeholder-img bd-placeholder-img-lg img-fluid rounded shadow-sm"
+                         src="{{ img.pic_orig.url }}"
+                         alt="{{ img.pic_orig.alt_text|default:'Menu picture' }}"
+                         title="click to change"
+                         hx-target="#modal-placeholder-xl"
+                         {% if img.pic_orig %}
+                             hx-get="{% url 'upload-menu-picture' img.id %}"
+                         {% else %}
+                             hx-get="{% url 'upload-menu-picture' 'None' %}"
+                         {% endif %}
+                         hx-trigger="click"
+                         style="cursor: pointer;">
+                </div>
+            </div>
+        </div>
+        {% endwith %}
+    {% endfor %}
+</div>

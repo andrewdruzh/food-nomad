@@ -1,0 +1,58 @@
+{% load i18n %}
+
+<div class="container mt-4">
+    <h1 class="fw-light">{% translate "Manage your creations" %}</h1>
+
+    <!-- dinners -->
+    <div class="card mt-4">
+        <div class="card-header border-bottom-0 d-flex justify-content-between align-items-center">
+            <h4 class="card-title display-6">{% translate "Dinners" %}</h4>
+            <a href="{% url 'create-dinner-wizard' %}" class="btn btn-outline-primary px-3"><i class="fa fa-plus"></i></a>
+        </div>
+        <div class="card-body">
+            <div id="dinner-list-user"
+                 hx-get="{% url 'list-dinners-per-user' %}"
+                 hx-target="#dinner-list-user"
+                 hx-trigger="load, dinnerChanged from:body"
+                 hx-swap="innerHTML">
+            </div>
+        </div>
+    </div>
+
+    <!-- Menus -->
+    <div class="card mt-4">
+        <div class="card-header border-bottom-0 d-flex justify-content-between align-items-center">
+            <h4 class="card-title display-6">{% translate "Menus" %}</h4>
+            <a href="{% url 'create-menu' %}" class="btn btn-outline-primary px-3"><i class="fa fa-plus"></i></a>
+        </div>
+        <div class="card-body">
+            <div id="menu-list"
+                 hx-get="{% url 'list-menus' %}"
+                 hx-target="#menu-list"
+                 hx-trigger="load, menuChanged from:body"
+                 hx-swap="innerHTML">
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses -->
+    <div class="card mt-4">
+        <div class="card-header border-bottom-0 d-flex justify-content-between align-items-center">
+            <h4 class="card-title display-6">{% translate "Courses" %}</h4>
+            <button class="btn btn-outline-primary px-3"
+                    hx-get="{% url 'create-course-wizard' %}"
+                    hx-target="#modal-placeholder-xl"
+                    hx-trigger="click">
+                <i class="fa fa-plus"></i>
+            </button>
+        </div>
+        <div class="card-body">
+            <div id="courses-list"
+                 hx-trigger="load, courseChanged from:body, courseDeleted from:body"
+                 hx-targer="#courses-list"
+                 hx-get="{% url 'list-courses' %}"
+                 hx-swap="innerHTML">
+            </div>
+        </div>
+    </div>
+</div>

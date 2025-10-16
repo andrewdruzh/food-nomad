@@ -1,0 +1,2128 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Adrian Nagy <adrian@food-nomad.com>, 18.07.2025.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-28 16:24+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Adrian Nagy <adrian@food-nomad.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: German\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: blog/models.py:27
+msgid "draft"
+msgstr "Entwurf"
+
+#: blog/models.py:28
+msgid "publish"
+msgstr "Veröffentlicht"
+
+#: blog/models.py:35 courses/models.py:41
+msgid "tag"
+msgstr "Hashtag"
+
+#: blog/models.py:36 courses/models.py:42
+msgid "tags"
+msgstr "Hashtags"
+
+#: blog/models.py:43
+msgid "a good title decides, if your post is being opened"
+msgstr "Ein guter Titel entscheidet, ob dein Beitrag geöffnet wird"
+
+#: blog/models.py:44
+msgid "title is required"
+msgstr "Titel ist erforderlich"
+
+#: blog/models.py:45
+msgid "a blog post should have a unique title. Rename please!"
+msgstr ""
+"Ein Blogeintrag sollte einen einzigartigen Titel haben. Bitte umbenennen!"
+
+#: blog/models.py:56 courses/models.py:58 menus/models.py:60
+#: menus/models.py:150
+msgid "#Hashtags"
+msgstr "#Hashtags"
+
+#: blog/models.py:56 courses/models.py:58 menus/models.py:60
+#: menus/models.py:150
+msgid "List of hashtags, seperated by commas or spaces"
+msgstr "Liste von Hashtags, getrennt durch Kommas oder Leerzeichen"
+
+#: blog/models.py:81
+msgid "blog post"
+msgstr "Blogbeitrag"
+
+#: blog/models.py:150
+msgid "content picture"
+msgstr "Inhaltsbild"
+
+#: blog/models.py:151
+msgid "upload pictures for your blog post"
+msgstr "Lade Bilder für deinen Blogbeitrag hoch"
+
+#: blog/templates/blog/blog_post_detail.html:12
+msgid "By"
+msgstr "Von"
+
+#: blog/templates/blog/blog_post_detail.html:12
+#: blog/templates/blog/partials/blog_listing.html:13
+msgid "Reading time"
+msgstr "Lesezeit"
+
+#: blog/templates/blog/blog_post_detail.html:12
+#: blog/templates/blog/partials/blog_listing.html:13
+msgid "Minutes"
+msgstr "Minuten"
+
+#: blog/templates/blog/blog_post_detail.html:28
+msgid "Explore more stories..."
+msgstr "Entdecke weitere Storys"
+
+#: blog/templates/blog/create_blog_post.html:13
+msgid "Edit your Blog Post"
+msgstr "Bearbeite deinen Blogbeitrag"
+
+#: blog/templates/blog/create_blog_post.html:15
+msgid "Create a Blog Post"
+msgstr "Erstelle einen Blogbeitrag"
+
+#: blog/templates/blog/create_blog_post.html:17
+msgid ""
+"Let magic happen by creating an interesting and easy to read blog post. Aim "
+"for a read time of about 8 minutes."
+msgstr ""
+"Lasse Magie entstehen, indem du einen interessanten und leicht lesbaren "
+"Blogbeitrag verfasst. Strebe eine Lesezeit von etwa 8 Minuten an."
+
+#: blog/templates/blog/create_blog_post.html:20
+#: dinner/templates/dinner/create_dinner.html:174
+#: dinner/templates/dinner/partials/dinner_detail.html:16
+#: dinner/templates/dinner/partials/update_dinner.html:136
+#: dinner/templates/dinner/update_dinner.html:138
+#: main/templates/main/about.html:23
+#: menus/templates/menus/partials/menu_courses_form.html:118
+#: menus/templates/menus/partials/update_menu_courses_partial.html:100
+#: user/templates/user/password/partials/_change_password_form.html:56
+#: user/templates/user/password/password_reset.html:45
+#: user/templates/user/password/password_reset_form.html:50
+msgid "Return"
+msgstr "Zurück"
+
+#: blog/templates/blog/create_blog_post.html:23
+#: main/templates/main/components/listings/card.html:25
+msgid "New"
+msgstr "Neu"
+
+#: blog/templates/blog/create_blog_post.html:26
+#: blog/templates/blog/partials/blog_post_upload_header_image_modal_cropper.html:126
+#: courses/templates/courses/partials/wizard_course_create.html:63
+#: courses/templates/courses/partials/wizard_course_update_bak.html:67
+#: dining_table/templates/dining_table/create_dining_table.html:116
+#: dining_table/templates/dining_table/dining_venue/venue_modal.html:20
+#: dinner/templates/dinner/create_dinner.html:173
+#: dinner/templates/dinner/partials/update_dinner.html:135
+#: dinner/templates/dinner/update_dinner.html:137
+#: main/templates/main/components/modal.html:54
+#: menus/templates/menus/partials/menu_courses_form.html:117
+#: menus/templates/menus/partials/menu_form_modal.html:20
+#: menus/templates/menus/partials/update_menu_courses_partial.html:101
+#: user/templates/user/password/partials/_change_password_form.html:57
+#: user_profile/templates/user_profile/partials/profile_pic_upload_modal.html:24
+#: user_profile/templates/user_profile/partials/profile_pic_upload_modal_cropper.html:119
+#: user_profile/templates/user_profile/partials/user_information_form.html:106
+#: user_profile/templates/user_profile/user_address_modal.html:23
+msgid "Save"
+msgstr "Speichern"
+
+#: blog/templates/blog/manage_blog_posts.html:13
+msgid "Manage Blog Posts"
+msgstr "Blogbeitrag verwalten"
+
+#: blog/templates/blog/manage_blog_posts.html:15
+msgid "Let magic happen by writing down on our story"
+msgstr "Lassen Magie geschehen, indem Du deine Geschichte festhältst."
+
+#: blog/templates/blog/manage_blog_posts.html:18
+msgid "Create New Post"
+msgstr "Blogbeitrag erstellen"
+
+#: blog/templates/blog/partials/blog_post_form.html:56
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: blog/templates/blog/partials/blog_post_form.html:60
+msgid "Blog language"
+msgstr "Textsprache"
+
+#: blog/templates/blog/partials/blog_post_form.html:86
+msgid "Author"
+msgstr "Author"
+
+#: blog/templates/blog/partials/blog_post_form.html:89
+#: blog/templates/blog/partials/blog_post_render_header_image.html:13
+#: blog/templates/blog/partials/blog_post_upload_header_image_modal_cropper.html:102
+msgid "Header Image"
+msgstr "Frontbild"
+
+#: blog/templates/blog/partials/blog_post_form.html:105
+msgid "Tags"
+msgstr "Hashtags"
+
+#: blog/templates/blog/partials/blog_post_form.html:119
+msgid "Meta Description"
+msgstr "Meta Beschreibung"
+
+#: blog/templates/blog/partials/blog_post_render_header_image.html:8
+#: blog/templates/blog/partials/blog_post_render_header_image.html:11
+msgid "Click to change"
+msgstr "Klicke zum Bearbeiten"
+
+#: blog/templates/blog/partials/blog_post_upload_header_image_modal_cropper.html:89
+msgid "Crop & Upload Picture"
+msgstr "Bild zuschneiden und hochladen"
+
+#: blog/templates/blog/partials/blog_post_upload_header_image_modal_cropper.html:110
+msgid "Upload a header image"
+msgstr "Ein Frontbild hochladen"
+
+#: blog/templates/blog/partials/blog_post_upload_header_image_modal_cropper.html:125
+msgid "Close"
+msgstr "Schliessen"
+
+#: blog/views.py:67
+msgid "create blog post"
+msgstr "Blogbeitrag erstellen"
+
+#: core/settings/settings_base.py:237
+msgid "English"
+msgstr "Englisch"
+
+#: core/settings/settings_base.py:238
+msgid "German"
+msgstr "Deutsch"
+
+#: core/settings/settings_base.py:535
+msgid "Hospitality"
+msgstr "Gastfreundschaft"
+
+#: core/settings/settings_base.py:535
+msgid "Rate how welcoming and friendly the host was"
+msgstr "Bewerte, wie herzlich und freundlich der Gastgeber war"
+
+#: core/settings/settings_base.py:536
+msgid "Communication"
+msgstr "Kommunikation"
+
+#: core/settings/settings_base.py:536
+msgid "Assess the clarity and responsiveness of the host's communication"
+msgstr ""
+"Beurteile die Klarheit und Schnelligkeit der Kommunikation deines Gastgebers"
+
+#: core/settings/settings_base.py:537
+msgid "Cleanliness"
+msgstr "Sauberkeit"
+
+#: core/settings/settings_base.py:537
+msgid "Evaluate the cleanliness of the host's home or venue"
+msgstr ""
+"Bewerte die Sauberkeit des Zuhauses oder Veranstaltungsorts des Gastgebers"
+
+#: core/settings/settings_base.py:538
+msgid "Politeness"
+msgstr "Höflichkeit"
+
+#: core/settings/settings_base.py:538
+msgid ""
+"Assess the guest's manners and respect towards the host and other guests"
+msgstr ""
+"Beurteile das Benehmen und den Respekt des Gastes gegenüber Gastgeber und "
+"anderen Gästen"
+
+#: core/settings/settings_base.py:539
+msgid "Punctuality"
+msgstr "Pünktlichkeit"
+
+#: core/settings/settings_base.py:539
+msgid "Rate whether the guest arrived on time"
+msgstr "Bewerte, ob der Gast pünktlich angekommen ist"
+
+#: core/settings/settings_base.py:540
+msgid "Engagement"
+msgstr "Engagement"
+
+#: core/settings/settings_base.py:540
+msgid "Evaluate how interactive and involved the guest was during the event"
+msgstr "Bewerte, wie interaktiv und engagiert der Gast während des Events war"
+
+#: core/settings/settings_base.py:541
+msgid "Guest Feedback"
+msgstr "Gästerückmeldung"
+
+#: core/settings/settings_base.py:541
+msgid "Tell us about your host"
+msgstr "Erzähle uns von Deinem Gastgeber"
+
+#: core/settings/settings_base.py:542
+msgid "Host Feedback"
+msgstr "Gastgeber-Rückmeldung"
+
+#: core/settings/settings_base.py:542
+msgid "Tell us about your guest"
+msgstr "Erzähle uns von Deinem Gast"
+
+#: core/settings/settings_base.py:543
+msgid "Variety"
+msgstr "Vielfalt"
+
+#: core/settings/settings_base.py:543
+msgid "Assess the diversity of dishes and options available in the menu"
+msgstr ""
+"Bewerte die Vielfalt der Gerichte und Auswahlmöglichkeiten auf der "
+"Speisekarte"
+
+#: core/settings/settings_base.py:544
+msgid "Presentation"
+msgstr "Präsentation"
+
+#: core/settings/settings_base.py:544
+msgid "Evaluate the visual appeal and plating of the dishes"
+msgstr "Bewerte die optische Präsentation und das Anrichten der Gerichte"
+
+#: core/settings/settings_base.py:545
+msgid "Taste"
+msgstr "Geschmack"
+
+#: core/settings/settings_base.py:545
+msgid "Rate the flavor and overall quality of the dishes"
+msgstr "Bewerte den Geschmack und die Gesamtqualität der Gerichte"
+
+#: core/settings/settings_base.py:546
+msgid "Portion Size"
+msgstr "Portionsgrösse"
+
+#: core/settings/settings_base.py:546
+msgid "Assess whether the portion sizes were adequate"
+msgstr "Beurteile, ob die Portionsgrössen ausreichend waren"
+
+#: core/settings/settings_base.py:547
+msgid "Creativity"
+msgstr "Kreativität"
+
+#: core/settings/settings_base.py:547
+msgid "Evaluate the innovation and originality of the course"
+msgstr "Bewerte die Innovation und Originalität des Gangs"
+
+#: core/settings/settings_base.py:548
+msgid "Temperature"
+msgstr "Temperatur"
+
+#: core/settings/settings_base.py:548
+msgid "Rate if the course was served at the appropriate temperature"
+msgstr "Bewerte, ob der Gang bei der richtigen Temperatur serviert wurde"
+
+#: core/settings/settings_base.py:549
+msgid "Atmosphere"
+msgstr "Atmosphäre"
+
+#: core/settings/settings_base.py:549
+msgid "Evaluate the overall ambiance and setting of the dinner"
+msgstr "Bewerte das Ambiente und die Atmosphäre des Dinners insgesamt"
+
+#: core/settings/settings_base.py:551
+msgid "Overall Experience"
+msgstr "Gesamterlebnis"
+
+#: core/settings/settings_base.py:551
+msgid "Rate the general satisfaction with the dinner event as a whole"
+msgstr "Bewerte die allgemeine Zufriedenheit mit dem Dinner-Event insgesamt"
+
+#: core/settings/settings_base.py:552
+msgid "Overall Feedback"
+msgstr "Gesamtrückmeldung"
+
+#: core/settings/settings_base.py:552
+msgid "How did you experience the event? What do you want to point out?"
+msgstr "Wie hast du den Event erlebt? Was möchtest du hervorheben?"
+
+#: courses/models.py:48
+msgid "give your creation a creative name!"
+msgstr "Gebe Deiner Kreation einen kreativen Namen!"
+
+#: courses/models.py:49
+msgid "course slug"
+msgstr "Gericht-Slug"
+
+#: courses/models.py:50 menus/models.py:148
+msgid "course type"
+msgstr "Gerichttyp"
+
+#: courses/models.py:50
+msgid "this is a default course/dish type."
+msgstr "Dies ist ein Standardkurs-/Gerichtstyp."
+
+#: courses/models.py:53
+msgid "course description"
+msgstr "Gerichtbeschreibung"
+
+#: courses/models.py:54
+msgid "add a default course/dish description."
+msgstr "Füge eine Standardkurs-/Gerichtsbeschreibung hinzu."
+
+#: courses/models.py:57
+msgid "default course price"
+msgstr "Standardpreis d. Gerichts"
+
+#: courses/models.py:57
+msgid "set a default price. you can change it in the menu and event settings"
+msgstr ""
+"Lege einen Standardpreis fest. Du kannst ihn im Menü und in den Event-"
+"Einstellungen ändern"
+
+#: courses/models.py:62
+msgid "public item"
+msgstr "Öffentlich"
+
+#: courses/models.py:62
+msgid "make your course available for public or not"
+msgstr "Machen Dein Gericht öffentlich für andere"
+
+#: courses/models.py:141
+msgid "course picture original"
+msgstr "Originalbild des Gerichts"
+
+#: courses/models.py:145
+msgid "course picture resized"
+msgstr "Angepasstes Bild"
+
+#: courses/models.py:157
+msgid "course picture"
+msgstr "Gericht bild"
+
+#: courses/templates/courses/partials/wizard_course_update.html:11
+#: courses/templates/courses/partials/wizard_course_update_bak.html:24
+#: courses/templates/courses/partials/wizard_course_update_bak.html:33
+msgid "Edit Course"
+msgstr "Gericht bearbeiten"
+
+#: courses/templates/courses/partials/wizard_course_update.html:28
+#: courses/templates/courses/partials/wizard_course_update_bak.html:45
+msgid "Edit Course Image"
+msgstr "Gericht Bild bearbeiten"
+
+#: courses/views.py:58 courses/views.py:130 courses/views.py:202
+msgid "update course"
+msgstr "Gericht aktualisieren"
+
+#: courses/views.py:60 courses/views.py:132 courses/views.py:204
+#: courses/views.py:358
+msgid "create course"
+msgstr "Gericht erstellen"
+
+#: courses/views.py:77 menus/forms.py:166
+msgid "This name is already in use. Please choose a different one."
+msgstr "Dieser Name ist bereits vergeben. Bitte wähle einen anderen."
+
+#: courses/views.py:509 menus/views.py:451
+msgid "upload & crop images"
+msgstr "Bilder hochladen & zuschneiden"
+
+#: dining_table/models.py:29 dining_table/models.py:37 main/choices.py:18
+#: main/choices.py:26
+msgid "active"
+msgstr "aktiv"
+
+#: dining_table/models.py:30 main/choices.py:19
+msgid "cancelled by host"
+msgstr "Vom Gastgeber storniert"
+
+#: dining_table/models.py:31 main/choices.py:20
+msgid "cancelled by guest"
+msgstr "Vom Gast storniert"
+
+#: dining_table/models.py:32 dining_table/models.py:38 main/choices.py:21
+#: main/choices.py:27 main/choices.py:35
+msgid "suspended"
+msgstr "pausiert"
+
+#: dining_table/models.py:33 dining_table/models.py:39 main/choices.py:22
+#: main/choices.py:28 main/choices.py:48 reservation/models.py:146
+msgid "blocked"
+msgstr "blockiert"
+
+#: dining_table/models.py:51 dinner/views.py:480
+msgid "location"
+msgstr "Ort"
+
+#: dining_table/models.py:52
+msgid "select the address for your event"
+msgstr "Wähle die Adresse für Deinen Event"
+
+#: dining_table/models.py:54
+msgid "dining venue description"
+msgstr "Beschreibung des Veranstaltungsorts"
+
+#: dining_table/models.py:71
+msgid "dining table description"
+msgstr "Beschreibung des Esstischs"
+
+#: dining_table/models.py:89
+msgid "venue picture"
+msgstr "Bild des Veranstaltungsorts"
+
+#: dining_table/models.py:90
+msgid "upload pictures of the venue"
+msgstr "Lade Bilder vom Veranstaltungsort hoch"
+
+#: dining_table/templates/dining_table/setup_dinner_nav.html:64
+msgid "Add new"
+msgstr "Hinzufügen"
+
+#: dining_table/views.py:124
+msgid "update venue & add dining tables"
+msgstr "Veranstaltungsort aktualisieren & Tische hinzufügen"
+
+#: dinner/forms.py:39
+msgid "guests"
+msgstr "Gäste"
+
+#: dinner/models.py:34 main/choices.py:86
+msgid "no preperation time"
+msgstr "Keine Vorbereitungszeit"
+
+#: dinner/models.py:35 main/choices.py:87
+msgid "6 hours"
+msgstr "6 Stunden"
+
+#: dinner/models.py:36 main/choices.py:88
+msgid "12 hours"
+msgstr "12 Stunden"
+
+#: dinner/models.py:37 main/choices.py:89
+msgid "1 day"
+msgstr "1 Tag"
+
+#: dinner/models.py:38 main/choices.py:90
+msgid "2 days"
+msgstr "2 Tage"
+
+#: dinner/models.py:39 main/choices.py:91
+msgid "3 days"
+msgstr "3 Tage"
+
+#: dinner/models.py:48 rating_system/models.py:80
+msgid "host"
+msgstr "Gastgeber"
+
+#: dinner/models.py:49
+msgid "event name"
+msgstr "Eventname"
+
+#: dinner/models.py:49
+msgid "give your event a catchy name"
+msgstr "Gebe Deinem Event einen einprägsamen Namen"
+
+#: dinner/models.py:56
+msgid "event status"
+msgstr "Eventstatus"
+
+#: dinner/models.py:57
+msgid "Online = publish"
+msgstr "Online = veröffentlichen"
+
+#: dinner/models.py:63
+msgid "event description"
+msgstr "Eventbeschreibung"
+
+#: dinner/models.py:64
+msgid "provide a meaningful event description!"
+msgstr "Gebe eine aussagekräftige Eventbeschreibung an!"
+
+#: dinner/models.py:70
+msgid "preperation time"
+msgstr "Vorbereitungszeit"
+
+#: dinner/models.py:71
+msgid "set the time you need to prepare"
+msgstr "Gebe die benötigte Vorbereitungszeit an"
+
+#: dinner/models.py:305
+msgid "dinner picture original"
+msgstr "Originalbild vom Dinner"
+
+#: dinner/models.py:309
+msgid "dinner picture resized"
+msgstr "Dinnerbild in geänderter Grösse"
+
+#: dinner/models.py:322
+msgid "dinner picture"
+msgstr "Dinnerbild"
+
+#: dinner/models.py:339
+msgid "dinner price"
+msgstr "Dinnerpreis"
+
+#: dinner/models.py:351
+msgid "dining menu"
+msgstr "Speisekarte"
+
+#: dinner/models.py:363 main/templatetags/dictionary_functions.py:32
+msgid "monday"
+msgstr "Montag"
+
+#: dinner/models.py:364 main/templatetags/dictionary_functions.py:32
+msgid "tuesday"
+msgstr "Dienstag"
+
+#: dinner/models.py:365 main/templatetags/dictionary_functions.py:32
+msgid "wednesday"
+msgstr "Mittwoch"
+
+#: dinner/models.py:366 main/templatetags/dictionary_functions.py:32
+msgid "thursday"
+msgstr "Donnerstag"
+
+#: dinner/models.py:367 main/templatetags/dictionary_functions.py:32
+msgid "friday"
+msgstr "Freitag"
+
+#: dinner/models.py:368 main/templatetags/dictionary_functions.py:32
+msgid "saturday"
+msgstr "Samstag"
+
+#: dinner/models.py:369 main/templatetags/dictionary_functions.py:32
+msgid "sunday"
+msgstr "Sonntag"
+
+#: dinner/models.py:378
+msgid "remarks"
+msgstr "Bemerkungen"
+
+#: dinner/models.py:379
+msgid "name specific information for this date"
+msgstr "Gebe spezifische Informationen für dieses Datum an"
+
+#: dinner/models.py:384
+msgid "dinner schedule"
+msgstr "Dinner-Zeitplan"
+
+#: dinner/models.py:395
+msgid "dinner beginning"
+msgstr "Beginn des Dinners"
+
+#: dinner/models.py:396
+msgid "at which time do you wish to host your guests"
+msgstr "Zu welcher Zeit möchtest du deine Gäste empfangen"
+
+#: dinner/models.py:397
+msgid "dinner duration"
+msgstr "Dauer des Dinners"
+
+#: dinner/models.py:398
+msgid "how long do you intend to host your guests"
+msgstr "Wie lange möchtest Du Deine Gäste bewirten"
+
+#: dinner/templates/dinner/create_dinner_wizard.html:30
+msgid "Setup Dinner"
+msgstr "Dinner erstellen"
+
+#: dinner/templates/dinner/create_dinner_wizard.html:82
+msgid "Your great events start here"
+msgstr "Dein grossartiger Anlass startet hier"
+
+#: dinner/templates/dinner/create_dinner_wizard.html:83
+msgid ""
+"We'll help you through every step: setting the location, deciding what to "
+"do, and choosing a date and time. No need to worry about the process — we've "
+"got you covered."
+msgstr ""
+"Wir begleiten dich durch jeden Schritt: Den Ort festzulegen, entscheiden was "
+"zu tunund zu entscheiden an welchem Tag zu welcher Zeit. Sorge dich nicht um "
+"den Prozess: Wir kümmern uns um alles!"
+
+#: dinner/templates/dinner/create_dinner_wizard.html:84
+msgid "Just use the menu to navigate between each step."
+msgstr "Verwende die Navigationsleiste zwischen jedem Schritt"
+
+#: dinner/templates/dinner/create_dinner_wizard.html:85
+msgid ""
+"Remember, to save your dinner plans and make them accessible online, make "
+"sure to complete every step. Let's start now!"
+msgstr ""
+"Denke daran, dein Dinner zu speichern und mache es online zugänglich. Führe "
+"jeden dieser Schritte durchLass uns nun beginnen!"
+
+#: dinner/templates/dinner/create_dinner_wizard.html:86
+msgid "Attention: "
+msgstr "Vorsicht: "
+
+#: dinner/templates/dinner/create_dinner_wizard.html:86
+msgid ""
+"Time loops may occur. If you're stuck in a cycle and end up back on this "
+"page, keep hitting 'next' until you reach the 'submit' button again — your "
+"data will be securely saved then."
+msgstr ""
+"Es können Zeitschleifen auftreten. Wenn Du in einem Zyklus feststeckst und "
+"wieder auf dieser Seite landest, drücke so lange auf 'Weiter', bis Du wieder "
+"die Schaltfläche 'Abschicken' erreichst - Deine Daten werden dann sicher "
+"gespeichert."
+
+#: dinner/templates/dinner/create_dinner_wizard.html:93
+msgid "The heart of your event...."
+msgstr "Das Herzstück deines Anlasses...."
+
+#: dinner/templates/dinner/create_dinner_wizard.html:94
+msgid ""
+"Give your menu a catchy name and a meaningful description. If you want to "
+"make your menu accessible to other users, you can do so by making it "
+"'public'. They can adopt it in their events, but have no fear: Only you can "
+"edit it."
+msgstr ""
+"Gebe Deinem Menü einen einprägsamen Namen und eine aussagekräftige "
+"Beschreibung. Wenn Du Dein Menü für andere Benutzer zugänglich machen "
+"möchtest, kannst du dies tun, indem du es 'öffentlich' machst. Andere "
+"Benutzer können dann Deine Kreation für ihre Veranstaltungen übernehmen, "
+"aber keine Sorge: Nur Du kannst sie bearbeiten."
+
+#: dinner/templates/dinner/create_dinner_wizard.html:103
+msgid "Important:"
+msgstr "Wichtig:"
+
+#: dinner/templates/dinner/create_dinner_wizard.html:103
+msgid ""
+" 🐞 Oops! Our system's playing hide-and-seek with cropped images! Once "
+"you've cropped, our window gets camera shy. No worries, our tech wizards are "
+"on it! Expect a fix soon — till then, embrace the cropped life! 📸✂️😅"
+msgstr ""
+"🐞 Hoppla! Unser System spielt Verstecken mit zugeschnittenen Bildern! "
+"Sobald Du ein Bild zugeschnitten hast, wird unser Fenster kamerascheu. Keine "
+"Sorge, unsere Technik-Experten arbeiten daran! Rechnen bald mit einer Lösung "
+"– bis dahin geniesse das zugeschnittene Leben! 📸✂️😅"
+
+#: dinner/templates/dinner/create_dinner_wizard.html:256
+msgid "cancel"
+msgstr "Abbrechen"
+
+#: dinner/templates/dinner/create_dinner_wizard.html:256
+msgid "back"
+msgstr "Zurück"
+
+#: dinner/templates/dinner/create_dinner_wizard.html:258
+#: dinner/templates/dinner/create_dinner_wizard.html:260
+msgid "submit"
+msgstr "Absenden"
+
+#: dinner/templates/dinner/create_dinner_wizard.html:258
+#: dinner/templates/dinner/create_dinner_wizard.html:260
+msgid "next"
+msgstr "Weiter"
+
+#: dinner/templates/dinner/partials/_list_dinners_as_cards.html:17
+#: dinner/templates/dinner/partials/_list_dinners_as_table.html:24
+msgid "Set on-/offline"
+msgstr "On-/Offline setzen"
+
+#: dinner/templates/dinner/partials/_list_dinners_as_cards.html:30
+msgid "every"
+msgstr "jeden"
+
+#: dinner/templates/dinner/partials/_list_dinners_as_cards.html:43
+msgid "Delete"
+msgstr "Löschen"
+
+#: dinner/templates/dinner/partials/_list_dinners_as_cards.html:46
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: dinner/templates/dinner/partials/_list_dinners_as_table.html:9
+msgid "Online"
+msgstr "Online"
+
+#: dinner/templates/dinner/partials/_list_dinners_as_table.html:10
+#: reservation/templates/reservation/partials/host_list_events_table.html:8
+msgid "Dinner"
+msgstr "Dinner"
+
+#: dinner/templates/dinner/partials/_list_dinners_as_table.html:11
+#: main/templates/main/host/partials/manage_creations.html:25
+msgid "Menus"
+msgstr "Menüs"
+
+#: dinner/templates/dinner/partials/_list_dinners_as_table.html:12
+msgid "Event days"
+msgstr "Eventtage"
+
+#: dinner/templates/dinner/partials/_list_dinners_as_table.html:13
+#: reservation/templates/reservation/partials/host_list_events_table.html:11
+msgid "Action"
+msgstr "Aktion"
+
+#: dinner/templates/dinner/partials/dinner_detail.html:18
+msgid "by"
+msgstr "von"
+
+#: dinner/templates/dinner/partials/dinner_detail.html:37
+#: dinner/templates/dinner/partials/dinner_detail.html:74
+msgid "Pricing"
+msgstr "Pricing"
+
+#: dinner/templates/dinner/partials/dinner_detail.html:41
+#: dinner/templates/dinner/partials/dinner_detail.html:78
+msgid "Days"
+msgstr "Tage"
+
+#: dinner/templates/dinner/partials/dinner_detail.html:45
+#: dinner/templates/dinner/partials/dinner_detail.html:82
+msgid "Schedule"
+msgstr "Zeitplan"
+
+#: dinner/templates/dinner/partials/dinner_detail.html:64
+msgid "Max People"
+msgstr "Max. Gäste"
+
+#: dinner/templates/dinner/partials/dinner_detail.html:68
+#: user_profile/templates/user_profile/partials/user_details.html:16
+msgid "Location"
+msgstr "Ort"
+
+#: dinner/templates/dinner/partials/dinner_detail.html:95
+#: main/templates/main/contact/contact.html:11
+msgid "Contact"
+msgstr "Kontakt"
+
+#: dinner/templates/dinner/partials/dinner_detail.html:99
+#: dinner/templates/dinner/partials/dinner_detail.html:281
+msgid "Secure your seat"
+msgstr "Sichere Dir Deinen Platz"
+
+#: dinner/templates/dinner/partials/dinner_detail.html:229
+#: main/templates/main/host/_dining_room_control_center.html:110
+#: main/templates/main/host/_dining_room_control_center.html:231
+#: main/templates/main/host/_dining_room_control_center_backup.html:128
+#: main/templates/main/host/_dining_room_control_center_backup.html:214
+msgid "Upcoming Events"
+msgstr "Nächste Events"
+
+#: dinner/templates/dinner/partials/dinner_detail.html:254
+msgid "Schedules"
+msgstr "Zeitplan"
+
+#: dinner/templates/dinner/partials/dinner_detail.html:257
+msgid "days"
+msgstr "Tage"
+
+#: dinner/templates/dinner/partials/dinner_detail.html:261 dinner/views.py:482
+msgid "schedule"
+msgstr "Zeitplan"
+
+#: dinner/validators.py:8 user_profile/models/validators.py:13
+msgid "Your profile text should be between 80 and 500 characters."
+msgstr "Dein Profiltext sollte zwischen 80 und 500 Zeichen umfassen."
+
+#: dinner/views.py:112
+msgid "ManagementForm data is missing or has been tampered."
+msgstr "ManagementForm-Daten fehlen oder wurden manipuliert."
+
+#: dinner/views.py:158
+msgid "This name already exists. Choose another one."
+msgstr "Dieser Name existiert bereits. Bitte wähle einen anderen."
+
+#: dinner/views.py:478
+msgid "intro"
+msgstr "Intro"
+
+#: dinner/views.py:479 dinner/views.py:487
+msgid "menu"
+msgstr "Menü"
+
+#: dinner/views.py:481
+msgid "dinner"
+msgstr "Dinner"
+
+#: dinner/views.py:483
+msgid "preview"
+msgstr "Vorschau"
+
+#: dinner/views.py:488
+msgid "courses"
+msgstr "Gänge"
+
+#: dinner/views.py:490
+msgid "create dinner"
+msgstr "Dinner erstellen"
+
+#: main/choices.py:6 user_profile/models/user_addresses.py:23
+#: user_profile/models/user_addresses.py:30
+msgid "home address"
+msgstr "Wohnadresse"
+
+#: main/choices.py:7 user_profile/forms.py:76
+#: user_profile/models/user_addresses.py:24
+msgid "dining table"
+msgstr "Esstisch"
+
+#: main/choices.py:8 user_profile/forms.py:77
+#: user_profile/models/user_addresses.py:25
+msgid "invoice address"
+msgstr "Rechnungsadresse"
+
+#: main/choices.py:12 user_profile/models/user_profile.py:34
+msgid "male"
+msgstr "männlich"
+
+#: main/choices.py:13 user_profile/models/user_profile.py:35
+msgid "female"
+msgstr "weiblich"
+
+#: main/choices.py:14 user_profile/models/user_profile.py:36
+msgid "diverse"
+msgstr "divers"
+
+#: main/choices.py:33
+msgid "offline"
+msgstr "offline"
+
+#: main/choices.py:34
+msgid "online"
+msgstr "online"
+
+#: main/choices.py:40 reservation/choices.py:6
+msgid "pending"
+msgstr "ausstehend"
+
+#: main/choices.py:41 reservation/choices.py:7
+msgid "confirmed"
+msgstr "bestätigt"
+
+#: main/choices.py:42 reservation/choices.py:8
+msgid "declined"
+msgstr "abgelehnt"
+
+#: main/choices.py:46 reservation/models.py:144
+msgid "available"
+msgstr "verfügbar"
+
+#: main/choices.py:47 reservation/models.py:145
+msgid "reserved"
+msgstr "reserviert"
+
+#: main/choices.py:52 reservation/models.py:26
+msgid "credit card"
+msgstr "Kreditkarte"
+
+#: main/choices.py:53 reservation/models.py:27
+msgid "apple pay"
+msgstr "Apple Pay"
+
+#: main/choices.py:54 reservation/models.py:28
+msgid "cash"
+msgstr "Barzahlung"
+
+#: main/choices.py:60 menus/models.py:122
+msgid "appetizer"
+msgstr "Vorspeise"
+
+#: main/choices.py:61 menus/models.py:123
+msgid "starter"
+msgstr "Starter"
+
+#: main/choices.py:62 menus/models.py:124
+msgid "main course"
+msgstr "Hauptgang"
+
+#: main/choices.py:63 menus/models.py:125
+msgid "dessert"
+msgstr "Dessert"
+
+#: main/choices.py:65 menus/models.py:127
+msgid "soup"
+msgstr "Suppe"
+
+#: main/choices.py:66 menus/models.py:128
+msgid "salad"
+msgstr "Salat"
+
+#: main/choices.py:68 menus/models.py:130
+msgid "primo"
+msgstr "Primo"
+
+#: main/choices.py:69 menus/models.py:131
+msgid "pasta"
+msgstr "Pasta"
+
+#: main/choices.py:71 menus/models.py:133
+msgid "secondo"
+msgstr "Secondo"
+
+#: main/choices.py:72 menus/models.py:134
+msgid "fish"
+msgstr "Fisch"
+
+#: main/choices.py:73 menus/models.py:135
+msgid "meat"
+msgstr "Fleisch"
+
+#: main/choices.py:75 menus/models.py:137
+msgid "pizza"
+msgstr "Pizza"
+
+#: main/choices.py:76 menus/models.py:138
+msgid "hamburger"
+msgstr "Hamburger"
+
+#: main/choices.py:78 menus/models.py:140
+msgid "cheese"
+msgstr "Käse"
+
+#: main/choices.py:79 menus/models.py:141
+msgid "fruits"
+msgstr "Früchte"
+
+#: main/choices.py:80 menus/models.py:142
+msgid "cakes"
+msgstr "Kuchen"
+
+#: main/choices.py:81 menus/models.py:143
+msgid "ice cream"
+msgstr "Glacé"
+
+#: main/choices.py:82 menus/models.py:144
+msgid "digestive"
+msgstr "Digestif"
+
+#: main/forms.py:47 user/models/user.py:76
+msgid "email address"
+msgstr "E-Mail Adresse"
+
+#: main/forms.py:48
+msgid "first name"
+msgstr "Vorname"
+
+#: main/forms.py:49
+msgid "last name"
+msgstr "Nachname"
+
+#: main/forms.py:50
+msgid "subject"
+msgstr "Betreff"
+
+#: main/forms.py:51
+msgid "message"
+msgstr "Nachricht"
+
+#: main/forms.py:761
+msgid ""
+"You are trying to add nested data to a parent form that does not exist. "
+"Please provide the required data for the parent form and try again."
+msgstr ""
+"Du versuchst, verschachtelte Daten zu einem übergeordneten Formular "
+"hinzuzufügen, das nicht existiert. Bitte gebe die erforderlichen Daten für "
+"das übergeordnete Formular ein und versuche es erneut."
+
+#: main/templates/main/about.html:10
+msgid "Hi there..."
+msgstr "Hallo zusammen..."
+
+#: main/templates/main/about.html:12
+msgid ""
+"We are Sandrine and Adrian. Since summer 2021 we are working on our mutual "
+"vision, to create a platform for travelers who love food and social "
+"activities. We call them Food Nomads!"
+msgstr ""
+"Wir sind Sandrine und Adrian. Seit dem Sommer 2021 arbeiten wir an einer "
+"gemeinsamen Vision, eine Platform für Reisende zu erschaffen, die Essen "
+"lieben und Freude an sozialen Aktivitäten haben. Wir nennen sie Food Nomads!"
+
+#: main/templates/main/about.html:13
+msgid ""
+"This is a complex project and we have already experienced many moments of "
+"joy and frustration. So, we gladly invite you to accompany us on our journey "
+"and share our experiences on:"
+msgstr ""
+"Dies ist ein komplexes Projekt und wir haben bereits viele Momente der "
+"Frustration und Freude erlebt. Also laden wir euch gerne ein, uns auf "
+"unserer Reise zu begleiten, wenn wir unsere Erlebnisse teilen:"
+
+#: main/templates/main/about.html:14
+msgid "#travels: we talk about our most memorable experiences of our travels."
+msgstr ""
+"#reisen: wir sprechen über unsere tollsten Erinnerungen und Erfahrungen, die "
+"wir auf unseren Reisen sammelten."
+
+#: main/templates/main/about.html:15
+msgid ""
+"#project: we document the development process, important decisions and "
+"milestones."
+msgstr ""
+"#projekt: wir dokumentieren den Fortschritt der Webseite, wichtige "
+"entscheide und Meilensteine."
+
+#: main/templates/main/about.html:16
+msgid "#foodnomad: we talk about Food Nomads."
+msgstr "#foodnomad: wir sprechen über Food Nomads."
+
+#: main/templates/main/about.html:17
+msgid "We are happy to see you again soon! Contact us and stay tuned!"
+msgstr ""
+"Wir freuen uns dich bald wieder zusehen! Kontaktiere uns und bleibe dran!"
+
+#: main/templates/main/components/listings/card.html:30
+#: user_profile/templates/user_profile/partials/user_details.html:36
+msgid "Ratings"
+msgstr "Bewertungen"
+
+#: main/templates/main/components/listings/card.html:44
+msgid "Tips"
+msgstr "Trinkgeld"
+
+#: main/templates/main/components/navigation/footer.html:6
+msgid "about"
+msgstr "Über uns"
+
+#: main/templates/main/components/navigation/footer.html:7
+msgid "contact"
+msgstr "Kontakt"
+
+#: main/templates/main/components/navigation/footer.html:8 main/views.py:248
+msgid "privacy statement"
+msgstr "Datenschutzerklärung"
+
+#: main/templates/main/components/navigation/navbar.html:37
+msgid "Invite Guests"
+msgstr "Lade ein"
+
+#: main/templates/main/components/navigation/navbar.html:44
+#: main/templates/main/host/_dining_room_control_center.html:156
+msgid "Profile"
+msgstr "Benutzerprofil"
+
+#: main/templates/main/components/navigation/navbar.html:46
+#: main/templates/main/host/_dining_room_control_center.html:158
+msgid "Dining Room"
+msgstr "Esszimmer"
+
+#: main/templates/main/components/navigation/navbar.html:47
+#: main/templates/main/host/_dining_room_control_center.html:159
+msgid "Inbox"
+msgstr "Posteingang"
+
+#: main/templates/main/components/navigation/navbar.html:49
+#: main/templates/main/host/_dining_room_control_center.html:161
+msgid "Host Management"
+msgstr "Gastgeber Kontrollraum"
+
+#: main/templates/main/components/navigation/navbar.html:50
+#: main/templates/main/host/_dining_room_control_center.html:162
+msgid "Manage Blog Post"
+msgstr "Blogbeitrag verwalten"
+
+#: main/templates/main/components/navigation/navbar.html:53
+#: main/templates/main/host/_dining_room_control_center.html:165
+msgid "Admin Page"
+msgstr "Adminseite"
+
+#: main/templates/main/components/navigation/navbar.html:58
+#: main/templates/main/host/_dining_room_control_center.html:170
+msgid "Logout"
+msgstr "Abmelden"
+
+#: main/templates/main/components/navigation/navbar.html:65
+#: user/templates/user/login.html:18 user/templates/user/login.html:95
+#: user/templates/user/partials/_login.html:15
+#: user/templates/user/partials/_login.html:92
+#: user/templates/user/register.html:102
+msgid "Login"
+msgstr "Anmelden"
+
+#: main/templates/main/components/navigation/navbar.html:66
+#: user/templates/user/register.html:91
+msgid "Register"
+msgstr "Registrieren"
+
+#: main/templates/main/contact/contact.html:12
+msgid ""
+"Get in touch with us using Instagram, Linked in or e-mail. We are happy to "
+"receive any type of feedback, ideas, inspirations or questions."
+msgstr ""
+"Kontaktiere uns via Instagram, LinkedIn oder E-Mail. Wir freuen uns über "
+"Dein Feedback, deine Ideen, Inspirationen oder Fragen."
+
+#: main/templates/main/cookie_consent/_cookie_group.html:12
+msgid "Accepted"
+msgstr "Akzeptiert"
+
+#: main/templates/main/cookie_consent/_cookie_group.html:16
+msgid "Accept"
+msgstr "Akzeptieren"
+
+#: main/templates/main/cookie_consent/_cookie_group.html:21
+msgid "Declined"
+msgstr "Abgelehnt"
+
+#: main/templates/main/cookie_consent/_cookie_group.html:25
+msgid "Decline"
+msgstr "Ablehnen"
+
+#: main/templates/main/home.html:20
+msgid "Local Vibes: Eat, Chat, Connect!"
+msgstr "Local Vibes: Esse, plaudere, lache!"
+
+#: main/templates/main/home.html:30
+msgid "The Blog"
+msgstr "Unsere Geschichte"
+
+#: main/templates/main/home.html:32
+msgid ""
+"This is the story of two enthusiasts who love traveling, good food and great "
+"experiences. So why not combine those things into a project. Read more about "
+"our journey, our project and what we think a Food Nomad is.... Thanks for "
+"your visit."
+msgstr ""
+"Dies ist die Geschichte von zwei Enthusiasten, die das Reisen, gutes Essen "
+"und tolle Erlebnisse lieben. Warum also nicht all das in einem Projekt "
+"vereinen? Lese weiter und erfahre mehr über unsere Reise, unser Projekt und "
+"was für uns ein Food Nomad ist ... Vielen Dank für Deinen Besuch."
+
+#: main/templates/main/home.html:33
+msgid "Stay tuned!"
+msgstr "Bleib dran!"
+
+#: main/templates/main/host/_dining_room_control_center.html:92
+#: main/templates/main/host/_dining_room_control_center.html:211
+#: main/templates/main/host/_dining_room_control_center_backup.html:110
+#: main/templates/main/host/_dining_room_control_center_backup.html:194
+msgid "Cockpit"
+msgstr "Cockpit"
+
+#: main/templates/main/host/_dining_room_control_center.html:127
+#: main/templates/main/host/_dining_room_control_center.html:247
+#: main/templates/main/host/_dining_room_control_center_backup.html:142
+#: main/templates/main/host/_dining_room_control_center_backup.html:230
+#: reservation/templates/reservation/partials/_host_event_detail.html:40
+msgid "Reservations"
+msgstr "Reservationen"
+
+#: main/templates/main/host/_dining_room_control_center.html:145
+#: main/templates/main/host/_dining_room_control_center.html:263
+#: main/templates/main/host/_dining_room_control_center_backup.html:156
+#: main/templates/main/host/_dining_room_control_center_backup.html:246
+msgid "Kitchen"
+msgstr "Küche"
+
+#: main/templates/main/host/_dining_room_control_center.html:187
+#: main/templates/main/host/_dining_room_control_center.html:193
+#: main/templates/main/host/_dining_room_control_center_backup.html:170
+#: main/templates/main/host/_dining_room_control_center_backup.html:176
+msgid "Show menu"
+msgstr "Menü einblenden"
+
+#: main/templates/main/host/host_cockpit.html:71
+msgid "My Reservations"
+msgstr "Meine Reservationen"
+
+#: main/templates/main/host/host_cockpit.html:86
+msgid "Venues"
+msgstr "Eventorte"
+
+#: main/templates/main/host/host_cockpit.html:100
+msgid "Creations"
+msgstr "Kreationen"
+
+#: main/templates/main/host/host_cockpit.html:116
+msgid "Manage All"
+msgstr "Alles verwalten"
+
+#: main/templates/main/host/partials/manage_creations.html:4
+msgid "Manage your creations"
+msgstr "Verwalte deine Kreationen"
+
+#: main/templates/main/host/partials/manage_creations.html:9
+#: user_profile/templates/user_profile/partials/user_details.html:24
+msgid "Dinners"
+msgstr "Dinner"
+
+#: main/templates/main/host/partials/manage_creations.html:41
+msgid "Courses"
+msgstr "Gerichte"
+
+#: main/templates/main/partials/fn_in_a_nutshell.html:5
+msgid "Food Nomad in a Nutshell"
+msgstr "Food Nomad kurz erklärt"
+
+#: main/templates/main/partials/fn_in_a_nutshell.html:6
+msgid ""
+"Experience amazing dinners, engage in social interactions, connect with "
+"diverse cultures, and craft unforgettable stories to share. Place your "
+"reservation now!"
+msgstr ""
+"Erlebe fantastische Mahlzeiten, nehme an sozialen Kontakten teil, lerne "
+"verschiedene Kulturen kennen und schreibe unvergessliche Geschichten, die du "
+"mit anderen teilen kannst. Reserviere jetzt einen Anlass!"
+
+#: main/templatetags/datetime_functions.py:26
+msgid "Yesterday"
+msgstr "Gestern"
+
+#: main/templatetags/dictionary_functions.py:30
+msgid "mon"
+msgstr "Mo"
+
+#: main/templatetags/dictionary_functions.py:30
+msgid "tue"
+msgstr "Di"
+
+#: main/templatetags/dictionary_functions.py:30
+msgid "wed"
+msgstr "Mi"
+
+#: main/templatetags/dictionary_functions.py:30
+msgid "thu"
+msgstr "Do"
+
+#: main/templatetags/dictionary_functions.py:30
+msgid "fri"
+msgstr "Fr"
+
+#: main/templatetags/dictionary_functions.py:30
+msgid "sat"
+msgstr "Sa"
+
+#: main/templatetags/dictionary_functions.py:30
+msgid "sun"
+msgstr "So"
+
+#: main/views.py:41
+msgid "Discover our offerings"
+msgstr "Entdecke unser Angebot"
+
+#: main/views.py:42
+msgid "Create an account"
+msgstr "Konto erstellen"
+
+#: main/views.py:43
+msgid "Share user information"
+msgstr "Benutzerinformationen teilen"
+
+#: main/views.py:43
+msgid "Share some user information"
+msgstr "Teile einige Benutzerinformationen"
+
+#: main/views.py:44
+msgid "Make a reservation"
+msgstr "Reservation vornehmen"
+
+#: main/views.py:45
+msgid "Connect and socialize"
+msgstr "Vernetzen und austauschen"
+
+#: main/views.py:45
+msgid "Connect with locals, dine with company and socialize"
+msgstr ""
+"Vernetze dich mit Einheimischen, speise in Gesellschaft und knüpfe Kontakte"
+
+#: main/views.py:46
+msgid "Enjoy unforgettable moments"
+msgstr "Geniesse unvergessliche Momente"
+
+#: main/views.py:50
+msgid "host memorable dining experiences"
+msgstr "Unvergessliche Dining-Erlebnisse anbieten"
+
+#: main/views.py:51
+msgid "local dining, global socializing"
+msgstr "Lokal essen, global vernetzen"
+
+#: main/views.py:192
+msgid "dining room cockpit"
+msgstr "Esszimmer-Cockpit"
+
+#: main/views.py:256
+msgid "about us"
+msgstr "Über uns"
+
+#: main/views.py:266
+msgid "contact form"
+msgstr "Kontaktformular"
+
+#: menus/forms.py:104
+msgid "search, add or create course ..."
+msgstr "Gericht suchen oder erstellen ..."
+
+#: menus/forms.py:105
+msgid ""
+"Search for existing courses or add a new one. <br><strong>Warning</strong>: "
+"When selecting an item from the dropdown menu, the form will be "
+"automatically filled, and any existing data will be replaced with the "
+"selected course's information from the database."
+msgstr ""
+"Suche nach bestehenden Gerichten oder füge ein neues hinzu. "
+"<br><strong>Achtung</strong>: Wenn Du einen Eintrag aus dem Dropdown-Menü "
+"auswählst, wird das Formular automatisch ausgefüllt und alle bestehenden "
+"Daten überschrieben."
+
+#: menus/forms.py:159
+msgid "Can't create course: user not logged in."
+msgstr "Kann Gericht nicht erstellen: Benutzer ist nicht eingeloggt."
+
+#: menus/forms.py:190
+msgid "You must select or create a course."
+msgstr "Gericht suchen oder erstellen ..."
+
+#: menus/models.py:41
+msgid "menu tag"
+msgstr "Menü-Tag"
+
+#: menus/models.py:42
+msgid "menu tags"
+msgstr "Menü-Tags"
+
+#: menus/models.py:48
+msgid "menu item tag"
+msgstr "Menüpunkt-Tag"
+
+#: menus/models.py:49
+msgid "menu item tags"
+msgstr "Menüpunkt-Tags"
+
+#: menus/models.py:56 menus/models.py:146
+msgid "menu name"
+msgstr "Menüname"
+
+#: menus/models.py:56
+msgid "i.e. saturday night fajita night"
+msgstr "z.B. Samstagabend Fajita-Nacht"
+
+#: menus/models.py:58
+msgid "menu description"
+msgstr "Menübeschreibung"
+
+#: menus/models.py:58
+msgid "describe the menu."
+msgstr "Beschreibe das Menü."
+
+#: menus/models.py:65
+msgid "creation date"
+msgstr "Erstellungsdatum"
+
+#: menus/models.py:68
+msgid "public menu"
+msgstr "Öffentliches Menü"
+
+#: menus/models.py:68
+msgid "if set to public, other useres can add your menu to their events"
+msgstr ""
+"Wenn auf öffentlich gesetzt, können andere Nutzer Dein Menü zu ihren Events "
+"hinzufügen"
+
+#: menus/models.py:106
+msgid "menu picture original"
+msgstr "Originalbild des Menüs"
+
+#: menus/models.py:111
+msgid "menu picture resized"
+msgstr "Grösse des Menübildes geändert"
+
+#: menus/models.py:147
+msgid "course name"
+msgstr "Name des Gangs"
+
+#: menus/models.py:149
+msgid ""
+"when selecting a course, the referring description is suggested. You can "
+"override it here, the original description of the dish remains unchanged."
+msgstr ""
+"Beim Auswählen eines Gangs wird die dazugehörige Beschreibung vorgeschlagen. "
+"Du kannst diese hier überschreiben; die Originalbeschreibung des Gerichts "
+"bleibt unverändert."
+
+#: menus/models.py:151
+msgid "course position"
+msgstr "Gang-Position"
+
+#: menus/models.py:152
+msgid "take the default price or override to your needs"
+msgstr "Standardpreis übernehmen oder nach Bedarf anpassen"
+
+#: menus/models.py:152
+msgid "course price"
+msgstr "Gangpreis"
+
+#: menus/templates/menus/partials/menu_detail_presentation.html:8
+msgid "The menu in a nutshell"
+msgstr "Das Menü kurz erklärt"
+
+#: menus/views.py:366
+msgid "Menu not found"
+msgstr "Menü nicht gefunden"
+
+#: menus/views.py:378
+msgid "menu details"
+msgstr "Menüdetails"
+
+#: messaging/templates/messaging/partials/chatbox.html:7
+msgid "Open inbox"
+msgstr "Posteingang öffnen"
+
+#: messaging/templates/messaging/partials/chatbox.html:19
+msgid "Leave a review"
+msgstr "Schreibe ein Review"
+
+#: messaging/templates/messaging/partials/chatbox.html:20
+msgid "Review"
+msgstr "Review"
+
+#: messaging/templates/messaging/partials/chatbox.html:38
+msgid "Reserve"
+msgstr "Reserviere"
+
+#: messaging/views.py:34
+msgid "inbox"
+msgstr "Posteingang"
+
+#: messaging/views.py:145
+msgid "chatroom"
+msgstr "Chatraum"
+
+#: rating_system/forms.py:34
+msgid "Request is not available in form processing."
+msgstr "Die Anfrage ist bei der Formularverarbeitung nicht verfügbar."
+
+#: rating_system/forms.py:37
+msgid "You must be logged in to submit a review."
+msgstr "Logge dich ein, um eine Bewertung abzugeben."
+
+#: rating_system/forms.py:78
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
+
+#: rating_system/models.py:79
+msgid "guest"
+msgstr "Gast"
+
+#: rating_system/models.py:84
+msgid "True if the attribute is for textual feedback."
+msgstr "Wahr, wenn das Attribut für textuelles Feedback ist."
+
+#: rating_system/models.py:85
+msgid "Rated user is host."
+msgstr "Bewerteter Nutzer ist Gastgeber."
+
+#: rating_system/models.py:100
+msgid "Text of the review"
+msgstr "Bewertungstext"
+
+#: rating_system/models.py:109
+msgid "Rating score from 1.0 to 5.0"
+msgstr "Bewertung von 1.0 bis 5.0"
+
+#: rating_system/models.py:159
+msgid "ContentType is missing 'review_sum' and 'review_count' attributes"
+msgstr "ContentType fehlen die Attribute 'review_sum' und 'review_count'"
+
+#: rating_system/templates/rating_system/review_form.html:10
+msgid "How was the event?"
+msgstr "Wie war das Event?"
+
+#: rating_system/templates/rating_system/review_form.html:11
+msgid "Your review helps us to improve the experience."
+msgstr "Deine Bewertung hilft uns, das Erlebnis zu verbessern."
+
+#: rating_system/templates/rating_system/review_form.html:23
+msgid "Tell us about"
+msgstr "Erzähle uns über"
+
+#: rating_system/templates/rating_system/review_form.html:25
+msgid "How was the"
+msgstr "Wie war der/die/das"
+
+#: rating_system/templates/rating_system/review_form.html:68
+msgid "Submit Feedback"
+msgstr "Feedback absenden"
+
+#: reservation/models.py:34
+msgid "personal message"
+msgstr "Persönliche Nachricht"
+
+#: reservation/models.py:36
+msgid ""
+"Write something about yourself. Why are you interested in this event. What "
+"are you expecting."
+msgstr ""
+"Schreibe etwas über dich selbst. Warum interessierst du dich für dieses "
+"Event? Was erwartest du?"
+
+#: reservation/models.py:40
+msgid "welcome text"
+msgstr "Begrüssungstext"
+
+#: reservation/models.py:43
+msgid "Write something nice to welcome your guest."
+msgstr "Schreibe eine nette Begrüssung für Deinen Gast."
+
+#: reservation/models.py:47
+msgid "your seat"
+msgstr "Dein Platz"
+
+#: reservation/models.py:47
+msgid "choose your seat"
+msgstr "Wähle Deinen Platz"
+
+#: reservation/models.py:48
+msgid "event date"
+msgstr "Eventdatum"
+
+#: reservation/models.py:48
+msgid "date of the event"
+msgstr "Datum des Events"
+
+#: reservation/models.py:49
+msgid "reservation from hour"
+msgstr "Reservation ab Uhrzeit"
+
+#: reservation/models.py:50
+msgid "reservation to hour"
+msgstr "Reservation bis Uhrzeit"
+
+#: reservation/models.py:52
+msgid "net price"
+msgstr "Nettopreis"
+
+#: reservation/models.py:53
+msgid "tips"
+msgstr "Trinkgeld"
+
+#: reservation/models.py:53
+msgid "offer your host a coffee"
+msgstr "Lade Deinen Gastgeber auf einen Kaffee ein"
+
+#: reservation/models.py:54
+msgid "service fee"
+msgstr "Servicegebühr"
+
+#: reservation/models.py:54
+msgid "thanks for choosing food nomad"
+msgstr "Danke, dass Du Food Nomad gewählt haben"
+
+#: reservation/models.py:55
+msgid "vat"
+msgstr "MwSt"
+
+#: reservation/models.py:161
+msgid "seat reservation"
+msgstr "Sitzplatzreservierung"
+
+#: reservation/templates/reservation/confirm_reservation.html:16
+#: reservation/templates/reservation/partials/_host_event_detail.html:12
+msgid "Event Information"
+msgstr "Event Informationen"
+
+#: reservation/templates/reservation/confirm_reservation.html:29
+#: reservation/templates/reservation/partials/_host_event_detail.html:25
+#: reservation/templates/reservation/partials/guest_event_detail.html:92
+msgid "Confirmed Guests"
+msgstr "Bestätigte Gäste"
+
+#: reservation/templates/reservation/confirm_reservation.html:33
+#: reservation/templates/reservation/partials/_host_event_detail.html:29
+msgid "Available Seats"
+msgstr "Verfügbare Plätze"
+
+#: reservation/templates/reservation/confirm_reservation.html:37
+#: reservation/templates/reservation/partials/_host_event_detail.html:33
+#: reservation/templates/reservation/partials/guest_event_detail.html:100
+#: reservation/templates/reservation/partials/host_list_events_table.html:9
+msgid "Pending Reservations"
+msgstr "Offene Anfragen"
+
+#: reservation/templates/reservation/confirm_reservation.html:58
+msgid "Message from"
+msgstr "Nachricht von"
+
+#: reservation/templates/reservation/email/host_notification_email.html:4
+#, python-format
+msgid ""
+"\n"
+"    Hi %(host_name)s\n"
+"  "
+msgstr ""
+"\n"
+"    Hallo %(host_name)s\n"
+"  "
+
+#: reservation/templates/reservation/email/host_notification_email.html:10
+#, python-format
+msgid ""
+"\n"
+"    Your event %(event_name)s is getting attention from potential guests.\n"
+"  "
+msgstr ""
+"\n"
+"    Dein Event %(event_name)s weckt die Aufmerksamkeit von möglichen "
+"Gästen.\n"
+"  "
+
+#: reservation/templates/reservation/email/host_notification_email.html:17
+#, python-format
+msgid ""
+"\n"
+"      Message from %(guest_name)s\n"
+"    "
+msgstr ""
+"\n"
+"      Nachricht von %(guest_name)s\n"
+"    "
+
+#: reservation/templates/reservation/email/host_notification_email.html:24
+msgid "Make sure to confirm the reservation within 24 hours."
+msgstr "Bestätige die Reservationsanfrage innert 24 Stunden."
+
+#: reservation/templates/reservation/email/host_notification_email.html:27
+msgid "Event Name"
+msgstr "Eventname"
+
+#: reservation/templates/reservation/email/host_notification_email.html:28
+#: reservation/templates/reservation/partials/host_list_events_table.html:7
+msgid "Date"
+msgstr "Datum"
+
+#: reservation/templates/reservation/email/host_notification_email.html:29
+#: reservation/templates/reservation/partials/host_list_events_table.html:10
+msgid "Guests"
+msgstr "Gäste"
+
+#: reservation/templates/reservation/email/host_notification_email.html:34
+msgid "Click on this link to confirm"
+msgstr "Klicke auf den Link zum Bestätigen"
+
+#: reservation/templates/reservation/email/host_notification_email.html:37
+msgid "Warm regards,"
+msgstr "Liebe Grüsse"
+
+#: reservation/templates/reservation/email/host_notification_email.html:38
+msgid "The Food Nomad Team"
+msgstr "Dein Food Nomad Team"
+
+#: reservation/templates/reservation/partials/host_list_events_table.html:9
+msgid ""
+"Displays pending reservation requests and already confirmed reservations."
+msgstr ""
+"Zeigt ausstehende Reservierungsanfragen und bereits bestätigte "
+"Reservierungen an."
+
+#: reservation/templates/reservation/partials/host_list_events_table.html:10
+msgid "Displays confirmed guests and total available seats"
+msgstr "Zeigt bestätigte Gäste und die Gesamtzahl der verfügbaren Plätze an."
+
+#: reservation/views.py:150
+msgid "reservation detail"
+msgstr "Reservierungsdetails"
+
+#: reservation/views.py:185
+msgid "Sign in to reserve"
+msgstr "Melde Dich an, um zu reservieren"
+
+#: reservation/views.py:272
+msgid "make reservation"
+msgstr "Reservation vornehmen"
+
+#: reservation/views.py:332
+msgid "your seat is reserved"
+msgstr "Dein Platz ist reserviert"
+
+#: reservation/views.py:477
+msgid "Confirm Reservation"
+msgstr "Reservation bestätigen"
+
+#: user/decorators/decorators.py:11
+msgid "Please log in to continue."
+msgstr "Logge Dich ein, um fortzufahren"
+
+#: user/forms.py:18
+msgid "E-Mail"
+msgstr "E-Mail"
+
+#: user/forms.py:18
+msgid "Enter a valid e-mail address."
+msgstr "Gebe eine gültige E-Mail Adresse an ein."
+
+#: user/forms.py:19
+msgid "First Name"
+msgstr "Vorname"
+
+#: user/forms.py:20
+msgid "Last Name"
+msgstr "Nachname"
+
+#: user/forms.py:22 user/forms.py:56
+msgid "Password"
+msgstr "Passwort"
+
+#: user/forms.py:25
+msgid "Password confirmation"
+msgstr "Passwort bestätigen"
+
+#: user/forms.py:58
+msgid "E-mail"
+msgstr "E-Mail"
+
+#: user/forms.py:72
+msgid "invalid login credentials!"
+msgstr "Ungültige Login-Daten!"
+
+#: user/models/session_manager.py:41
+msgid "session key"
+msgstr "Sitzungsschlüssel"
+
+#: user/models/session_manager.py:43
+msgid "session data"
+msgstr "Sitzungsdaten"
+
+#: user/models/session_manager.py:44
+msgid "expiry date"
+msgstr "Ablaufdatum"
+
+#: user/models/session_manager.py:48
+msgid "session"
+msgstr "Sitzung"
+
+#: user/models/session_manager.py:49
+msgid "sessions"
+msgstr "Sitzungen"
+
+#: user/models/user.py:29
+msgid "Users must have a last name"
+msgstr "Benutzer müssen einen Nachnamen angeben"
+
+#: user/models/user.py:31
+msgid "Users must have a first name"
+msgstr "Benutzer müssen einen Vornamen angeben"
+
+#: user/models/user.py:33
+msgid "Users must provide an email address"
+msgstr "Benutzer müssen eine E-Mail-Adresse angeben"
+
+#: user/templates/user/login.html:28
+#: user/templates/user/partials/_login.html:25
+msgid "Your account is not yet verified."
+msgstr "Dein Konto ist noch nicht verifiziert."
+
+#: user/templates/user/login.html:29
+#: user/templates/user/partials/_login.html:26
+msgid "Click below to resend the verification email."
+msgstr "Klicke unten, um die Bestätigungsmail erneut zu senden."
+
+#: user/templates/user/login.html:34
+#: user/templates/user/partials/_login.html:31
+msgid "Resend Verification Email"
+msgstr "Bestätigungsmail erneut senden"
+
+#: user/templates/user/login.html:80
+#: user/templates/user/partials/_login.html:77
+msgid "Remember me"
+msgstr "Angemeldet bleiben"
+
+#: user/templates/user/login.html:103
+#: user/templates/user/partials/_login.html:100
+msgid "Need an account? "
+msgstr "Konto erstellen? "
+
+#: user/templates/user/login.html:103
+#: user/templates/user/partials/_login.html:100
+msgid "Register here"
+msgstr "Hier registrieren"
+
+#: user/templates/user/login.html:105
+#: user/templates/user/partials/_login.html:102
+msgid "Forgot password? "
+msgstr "Passwort vergessen? "
+
+#: user/templates/user/login.html:105
+#: user/templates/user/partials/_login.html:102
+msgid "Reset password"
+msgstr "Passwort hier zurücksetzen"
+
+#: user/templates/user/password/partials/_change_password_form.html:13
+msgid "Change Password "
+msgstr "Passwort ändern"
+
+#: user/templates/user/password/partials/_change_password_form.html:20
+msgid "Old Password"
+msgstr "Altes Passwort"
+
+#: user/templates/user/password/partials/_change_password_form.html:30
+msgid "New password"
+msgstr "Neues Passwort"
+
+#: user/templates/user/password/partials/_change_password_form.html:40
+msgid "Confirm password"
+msgstr "Passwort bestätigen"
+
+#: user/templates/user/register.html:17 user/templates/user/register.html:96
+msgid "Sign Up"
+msgstr "Registrieren"
+
+#: user/templates/user/register.html:55
+msgid "Set Password "
+msgstr "Passwort festlegen"
+
+#: user/templates/user/register.html:102
+msgid "Already registered? "
+msgstr "Bereits registriert?"
+
+#: user/views.py:38
+msgid "You need to log out before registering a new account."
+msgstr "Bitte logge dich aus, bevor Du ein neues Konto erstellst."
+
+#: user/views.py:44
+msgid "register"
+msgstr "Registrieren"
+
+#: user/views.py:88
+msgid "Verify Your Email Address"
+msgstr "Bestätige Deine E-Mail-Adresse"
+
+#: user/views.py:118
+msgid "Verification email resent. Please check your inbox or spam."
+msgstr ""
+"Bestätigungsmail erneut gesendet. Bitte prüfe Dein Postfach oder Deinen Spam-"
+"Ordner."
+
+#: user/views.py:121
+msgid "No inactive account with that email exists."
+msgstr "Es existiert kein inaktives Konto mit dieser E-Mail."
+
+#: user/views.py:199 user/views.py:217
+msgid "login"
+msgstr "Anmelden"
+
+#: user/views.py:250
+msgid "Password reset email sent successfully."
+msgstr "E-Mail zum Zurücksetzen des Passworts erfolgreich gesendet."
+
+#: user/views.py:254
+msgid "Failed to reset password. Please correct the errors and try again."
+msgstr ""
+"Passwort konnte nicht zurückgesetzt werden. Bitte korrigiere die Fehler und "
+"versuche es erneut."
+
+#: user_profile/forms.py:97
+msgid "Provide complete address information."
+msgstr "Gebe die vollständige Adressinformationen an."
+
+#: user_profile/models/user_addresses.py:30
+msgid "set your home address"
+msgstr "Lege Deine Wohnadresse fest"
+
+#: user_profile/models/user_addresses.py:31
+msgid "set your billing address"
+msgstr "Lege Deine Rechnungsadresse fest"
+
+#: user_profile/models/user_addresses.py:31
+msgid "billing address"
+msgstr "Rechnungsadresse"
+
+#: user_profile/models/user_addresses.py:32
+msgid "set your dining address"
+msgstr "Lege Deine Essadresse fest"
+
+#: user_profile/models/user_addresses.py:32
+msgid "dining address"
+msgstr "Essadresse"
+
+#: user_profile/models/user_addresses.py:34
+msgid "choose the type of the address"
+msgstr "Wähle den Adresstyp"
+
+#: user_profile/models/user_addresses.py:34
+msgid "address type"
+msgstr "Adresstyp"
+
+#: user_profile/models/user_addresses.py:35
+msgid "address"
+msgstr "Adresse"
+
+#: user_profile/models/user_addresses.py:35
+msgid "enter the address"
+msgstr "Adresse eingeben"
+
+#: user_profile/models/user_addresses.py:36
+msgid "enter the house number"
+msgstr "Hausnummer eingeben"
+
+#: user_profile/models/user_addresses.py:36
+msgid "nr."
+msgstr "Nr."
+
+#: user_profile/models/user_addresses.py:37
+msgid "enter floor, apartment no., etc."
+msgstr "Stockwerk, Wohnungsnummer etc. eingeben"
+
+#: user_profile/models/user_addresses.py:37
+msgid "address suffix"
+msgstr "Adresszusatz"
+
+#: user_profile/models/user_addresses.py:38
+msgid "enter a valid postal code"
+msgstr "Gültige Postleitzahl eingeben"
+
+#: user_profile/models/user_addresses.py:38
+msgid "post code"
+msgstr "PLZ"
+
+#: user_profile/models/user_addresses.py:39
+msgid "city"
+msgstr "Ort"
+
+#: user_profile/models/user_addresses.py:40
+msgid "select country"
+msgstr "Land auswählen"
+
+#: user_profile/models/user_addresses.py:40
+msgid "country"
+msgstr "Land"
+
+#: user_profile/models/user_addresses.py:62
+msgid "user address"
+msgstr "Benutzeradresse"
+
+#: user_profile/models/user_profile.py:44
+msgid "Gender"
+msgstr "Geschlecht"
+
+#: user_profile/models/user_profile.py:46
+msgid "Spoken languages"
+msgstr "Gesprochene Sprachen"
+
+#: user_profile/models/user_profile.py:46
+msgid "Which languages do you speak?"
+msgstr "Welche Sprachen sprichst du?"
+
+#: user_profile/models/user_profile.py:48
+msgid "Birthdate"
+msgstr "Geburtsdatum"
+
+#: user_profile/models/user_profile.py:49
+msgid "Enter your birthdate"
+msgstr "Gebe Dein Geburtsdatum ein"
+
+#: user_profile/models/user_profile.py:57
+msgid "Telephone number"
+msgstr "Telefonnummer"
+
+#: user_profile/models/user_profile.py:66
+msgid "Keep the information compact and less than 500 characters."
+msgstr "Halte die Angaben kompakt und unter 500 Zeichen."
+
+#: user_profile/models/user_profile.py:70
+msgid "Tell us about yourself"
+msgstr "Erzähle uns von dir"
+
+#: user_profile/models/user_profile.py:71
+msgid "Provide information"
+msgstr "Informationen angeben"
+
+#: user_profile/models/user_profile.py:78
+msgid "profile picture original"
+msgstr "Originalbild des Profils"
+
+#: user_profile/models/user_profile.py:83
+msgid "profile picture resized"
+msgstr "Profilbild (veränderte Grösse)"
+
+#: user_profile/models/user_profile.py:91 user_profile/views.py:115
+msgid "user profile"
+msgstr "Benutzerprofil"
+
+#: user_profile/templates/user_profile/partials/user_information_form.html:13
+#: user_profile/templates/user_profile/partials/user_profile_form.html:10
+msgid "Profile Details"
+msgstr "Benutzerprofil"
+
+#: user_profile/templates/user_profile/partials/user_information_form.html:18
+msgid "Personal Information"
+msgstr "Personalien"
+
+#: user_profile/templates/user_profile/partials/user_information_form.html:82
+#: user_profile/templates/user_profile/partials/user_profile_form.html:43
+msgid "Phone Number"
+msgstr "Telefonnummer"
+
+#: user_profile/templates/user_profile/partials/user_information_form.html:97
+#: user_profile/templates/user_profile/partials/user_profile_form.html:58
+msgid "Home Address"
+msgstr "Wohnadresse"
+
+#: user_profile/templates/user_profile/user_address.html:4
+msgid "Manage your Addresses"
+msgstr "Verwalte deine Adressen"
+
+#: user_profile/templates/user_profile/user_address.html:8
+msgid "Add Address"
+msgstr "Adresse hinzufügen"
+
+#: user_profile/templates/user_profile/user_address.html:14
+msgid "Address Type"
+msgstr "Adresstyp"
+
+#: user_profile/templates/user_profile/user_address.html:15
+msgid "Address"
+msgstr "Adresse"
+
+#: user_profile/templates/user_profile/user_address.html:16
+msgid "Address Suffix"
+msgstr "Adresszusatz"
+
+#: user_profile/templates/user_profile/user_address.html:17
+msgid "Post Code"
+msgstr "PLZ"
+
+#: user_profile/templates/user_profile/user_address.html:18
+msgid "City"
+msgstr "Ort"
+
+#: user_profile/templates/user_profile/user_address.html:19
+msgid "Country"
+msgstr "Land"
+
+#: user_profile/templates/user_profile/user_address.html:20
+msgid "Remove"
+msgstr "Löschen"
+
+#: user_profile/templates/user_profile/user_address.html:21
+msgid "Update"
+msgstr "Update"
+
+#: user_profile/templates/user_profile/user_profile_cockpit.html:42
+msgid "Profile Settings"
+msgstr "Benutzerprofil"
+
+#: user_profile/templates/user_profile/user_profile_cockpit.html:52
+msgid "Skills & Interests"
+msgstr "Fähigkeiten & Interessen"
+
+#: user_profile/templates/user_profile/user_profile_cockpit.html:61
+msgid "Login & Security"
+msgstr "Anmeldung & Sicherheit"
+
+#: user_profile/views.py:32
+msgid "Update User Profile"
+msgstr "Benutzerprofil aktualisieren"
+
+#: user_profile/views.py:34
+msgid ""
+"Action required: Share insights and details about yourself to deepen "
+"understanding between you and your host or guest. Sharing this information "
+"enriches the connection and communication within your hosting or guest "
+"experience."
+msgstr ""
+"Aktion erforderlich: Teile Einblicke und Details über dich selbst, um das "
+"Verständnis zwischen Ihnen und Deinem Gastgeber oder Gast zu vertiefen. Das "
+"Teilen dieser Informationen bereichert die Verbindung und Kommunikation im "
+"Rahmen Deines Gastgebers- oder Gasterlebnisses."

@@ -1,0 +1,40 @@
+{% extends 'main/base.html' %}
+{% load widget_tweaks %}
+{% load static %}
+{% load i18n %}
+
+<!-- Meta Tags -->
+{% block meta_tag %}
+<meta name="description" content="{{ meta_description }}">
+<meta name="author" content="{{ author.full_name }}">
+<meta name="keywords" content="{{ tags }}">
+{% endblock meta_tag %}
+<!-- Meta Tags -->
+
+{% block content %}
+{% with WIDGET_ERROR_CLASS='is-invalid' %}
+<!-- Header -->
+<div class="px-4 pt-1 pt-md-5 my-1 my-md-5 text-center border-bottom">
+    <h1 class="display-4">Food Nomad</h1>
+    <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">{% translate "Local Vibes: Eat, Chat, Connect!" %}</p>
+    </div>
+</div>
+<!-- Header -->
+
+<!-- Dinners, events -->
+{% include 'dinner/partials/list_dinners_as_map+list.html' %}
+
+<!-- Blog posts -->
+<div class="px-4 pt-5 my-5 text-center">
+    <h1 class="display-6 my-5">{% translate "The Blog" %}</h1>
+    <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">{% translate "This is the story of two enthusiasts who love traveling, good food and great experiences. So why not combine those things into a project. Read more about our journey, our project and what we think a Food Nomad is.... Thanks for your visit." %}</p>
+        <p class="lead">{% translate "Stay tuned!" %}</p>
+    </div>
+</div>
+
+{% include 'blog/partials/list_blog_posts.html' with blog_post=blog_post %}
+
+{% endwith %}
+{% endblock content %}

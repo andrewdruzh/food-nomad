@@ -1,0 +1,17 @@
+{% extends 'main/base.html' %}
+
+{% load widget_tweaks %}
+{% load static %}
+
+{% block content %}
+<div class="success-container">
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+    <div class="image-container">
+        <img src="{{ image_url }}" alt="Success Image" style="max-width: 100%; height: auto;">
+    </div>
+    <div class="button-container">
+        <a href="{{ redirect_url }}">Continue</a>
+    </div>
+</div>
+{% endblock content %}

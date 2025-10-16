@@ -1,0 +1,110 @@
+{% load static %}
+{% load widget_tweaks %}
+{% load i18n %}
+
+{% block content %}
+<h1>Add Dining Table</h1>
+
+<div class="container">
+    <div class="row">
+        <!-- dynamic formset js -->
+        {{ dining_table_formset.media }}
+        <!-- dynamic formset js -->
+
+        <form action='.' method="POST">
+            {% csrf_token %}
+            {% load formset_tags %}
+
+            <fieldset class="col-md-6 mt-2">
+                <div id="formset" data-formset-prefix="{{ dining_table_formset.prefix }}">
+                {{ dining_table_formset.management_form }}
+
+                    {% if dining_table_selection %}
+                        <!-- select from existing dining tables or add new -->
+                        {{ dining_table_selection }}
+                        <!-- select from existing dining tables or add new -->
+                    {% else %}
+                        <!-- add new dining table -->
+                        <label for="{{ dining_table_formset.0.dining_venue.id_for_label }}" class="form-label">{{ dining_table_formset.0.dining_venue.label|title }}</label>
+                        {% render_field dining_table_formset.0.dining_venue class+="form-control" %}
+                        <!-- add new dining table -->
+                    {% endif %}
+
+                    <!-- Space holder for formset -->
+                    <div data-formset-body>
+                        {% for dining_table_form in dining_table_formset %}
+                        <div data-formset-form>
+                            {{ dining_table_form.id }}
+                            <div class="d-none">{{ dining_table_form.DELETE }}</div>
+                            <div class="d-none">{{ dining_table_form.ORDER }}</div>
+
+                            <div class="row">
+                                <div class="col-md-5 mt-2">
+                                    <label for="{{ dining_table_form.total_seats.id_for_label }}" class="form-label">{{ dining_table_form.total_seats.label|title }}</label>
+                                    {% render_field dining_table_form.total_seats class+="form-control" %}
+                                </div>
+
+                                <div class="col-md-5 mt-2">
+                                    <label for="{{ dining_table_form.status.id_for_label }}" class="form-label">{{ dining_table_form.status.label|title }}</label>
+                                    {% render_field dining_table_form.status class+="form-control" %}
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="d-none">{{ dining_table_form.DELETE }}</div>
+                                    <button class="btn btn-outline-primary" type="button" data-formset-delete-button>
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <!-- Space holder for formset -->
+
+                    <!-- Empty form template -->
+                    <script nonce="{{ request.csp_nonce }}" type="form-template" data-formset-empty-form>
+                        {% escapescript %}
+                            <div data-formset-form>
+                                <div class="row">
+                                    <div class="col-md-5 mt-2">
+                                        <label for="{{ dining_table_formset.empty_form.total_seats.if_for_label }}" class="form-label">{{ dining_table_formset.empty_form.total_seats.label|title }}</label>
+                                        {% render_field dining_table_formset.empty_form.total_seats class+="form-control" %}
+                                    </div>
+
+                                    <div class="col-md-5 mt-2">
+                                        <label for="{{ dining_table_formset.empty_form.dining_table_status.id_for_label }}" class="form-label">{{ dining_table_formset.empty_form.status.label|title }}</label>
+                                        {% render_field dining_table_formset.empty_form.status class+="form-control" %}
+                                    </div>
+                                    {% if dining_table_formset.empty_form.help_text %}
+                                        <small>{{ dining_table_formset.empty_form.help_text }}</small>
+                                    {% endif %}
+
+                                    {% for error in dining_table_formset.empty_form.errors %}
+                                        <p>{{ error }}</p>
+                                    {% endfor %}
+
+                                    <div class="col-md-2">
+                                        <div class="d-none">{{ dining_table_formset.empty_form.DELETE }}</div>
+                                        <button id="delete-form" class="btn btn-outline-primary" type="button" data-formset-delete-button>
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endescapescript %}
+                    </script>
+                    <!-- Empty form template -->
+
+                    <!-- Add new button -->
+                    <input class="btn btn-outline-primary mt-2" type="button" value="Add table" data-formset-add>
+                    <!-- Add new button -->
+                    <script nonce="{{ request.csp_nonce }}" src="{% static 'src/js/scripts/init_django-formset-js-improved.js' %}"></script>
+                </div>
+            </fieldset>
+
+            <button class="btn btn-outline-primary mt-2" type="submit">{% translate "Save" %}</button>
+        </form>
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,129 @@
+{% extends 'main/base.html' %}
+{% load widget_tweaks %}
+{% load datetime_functions %}
+
+{% block content %}
+<div class="container">
+    <div class="row shadow-sm rounded-lg overflow-hidden">
+        <!-- Offcanvas Inbox for Mobile -->
+        <div id="offcanvasInbox" class="offcanvas offcanvas-start" tabindex="-1" aria-labelledby="offcanvasInboxLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="offcanvasInboxLabel">Inbox</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <div class="list-group list-group-flush scrollarea" style="max-height: 75vh; overflow-y: auto;">
+                    {% for chatroom in chat_rooms %}
+                        <div class="list-group-item list-group-item-action {% if forloop.first %}active{% endif %} py-3 lh-sm"
+                             hx-trigger="click{% if forloop.first %}, load{% endif %}"
+                             {% if chatroom.reservation %}
+                                 hx-get="{% url 'load-chatroom' chatroom.dinner.id chatroom.reservation.id %}"
+                             {% else %}
+                                 hx-get="{% url 'load-chatroom-no-reservation' chatroom.dinner.id %}"
+                             {% endif %}
+                             hx-target="#chatbox"
+                             data-bs-dismiss="offcanvas"
+                             onclick="activateListItem(this)"
+                             style="cursor: pointer;">
+
+                            <div class="d-flex w-100 align-items-center justify-content-between">
+                                <strong class="mb-1">
+                                    {% if chatroom.guest == request.user %}
+                                        {{ chatroom.host.first_name }}
+                                    {% else %}
+                                        {{ chatroom.guest.first_name }}
+                                    {% endif %}
+                                </strong>
+                                <small class="text-muted">
+                                    {{ chatroom.messages.last.created_at|datetime_display }}
+                                </small>
+                            </div>
+                            <div class="d-flex w-100 align-items-center justify-content-between">
+                                <p class="text-truncate">Event '{{ chatroom.dinner.name }}'</p>
+                            </div>
+                            <div class="col-10 mb-1 small">{{ chatroom.messages.last.content }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Mailbox Sidebar (Visible only on desktop) -->
+        <div class="col-md-4 p-0 bg-light d-none d-md-block">
+            <div class="d-flex flex-column flex-shrink-0" style="width: 100%;">
+                <div class="d-flex align-items-center p-3 border-bottom bg-light p-3">
+                    <span class="fs-5 fw-bold">Inbox</span>
+                </div>
+                <div class="list-group list-group-flush scrollarea" style="max-height: 75vh; overflow-y: auto;">
+                    {% for chatroom in chat_rooms %}
+                        <div class="list-group-item list-group-item-action {% if forloop.first %}active{% endif %} py-3 lh-sm"
+                             hx-trigger="click{% if forloop.first %}, load{% endif %}"
+                             {% if chatroom.reservation %}
+                                 hx-get="{% url 'load-chatroom' chatroom.dinner.id chatroom.reservation.id %}"
+                             {% else %}
+                                 hx-get="{% url 'load-chatroom-no-reservation' chatroom.dinner.id %}"
+                             {% endif %}
+                             hx-target="#chatbox"
+                             onclick="activateListItem(this)"
+                             style="cursor: pointer;">
+
+                            <div class="d-flex w-100 align-items-center justify-content-between">
+                                <strong class="mb-1">
+                                    {% if chatroom.guest == request.user %}
+                                        {{ chatroom.host.first_name }}
+                                    {% else %}
+                                        {{ chatroom.guest.first_name }}
+                                    {% endif %}
+                                </strong>
+                                <small class="text-muted">
+                                    {{ chatroom.messages.last.created_at|datetime_display }}
+                                </small>
+                            </div>
+                            <div class="d-flex w-100 align-items-center justify-content-between">
+                                <p class="text-truncate">Event '{{ chatroom.dinner.name }}'</p>
+                            </div>
+                            <div class="col-10 mb-1 small">{{ chatroom.messages.last.content }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Chatbox Column -->
+        <div id="chatbox" class="col-md-8 p-0 bg-white d-flex flex-column" style="min-height: 75vh;">
+            <div class="flex-grow-1 d-flex justify-content-center align-items-center h-100">
+                <span class="text-muted m-0 p-0">Select a conversation to start chatting</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block javascript_body %}
+<script nonce="{{ request.csp_nonce }}">
+    $(document).ready(function () {
+        // Use a flag to ensure this runs only once
+        let offcanvasShown = false;
+
+        // Check if the screen size is small (less than 768px)
+        if (window.matchMedia("(max-width: 767px)").matches && !offcanvasShown) {
+            var offcanvas = new bootstrap.Offcanvas(document.getElementById('offcanvasInbox'));
+            offcanvas.show();
+
+            // Set the flag to true after running once
+            offcanvasShown = true;
+        }
+    });
+
+    // Function to activate the clicked list item
+    function activateListItem(element) {
+        // Remove active class from all list items
+        document.querySelectorAll('.list-group-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        // Add active class to the clicked item
+        element.classList.add('active');
+    }
+
+</script>
+{% endblock javascript_body %}

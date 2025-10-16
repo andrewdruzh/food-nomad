@@ -1,0 +1,11 @@
+{% for _ in stars_full %}
+    <i class="bi bi-star-fill full-star text-primary"></i>  <!-- Full star -->
+{% endfor %}
+
+{% if has_half %}
+    <i class="bi bi-star-half half-star text-primary"></i>  <!-- Half star -->
+{% endif %}
+
+{% for _ in stars_empty %}
+    <i class="bi bi-star empty-star text-primary"></i>  <!-- Empty star -->
+{% endfor %}

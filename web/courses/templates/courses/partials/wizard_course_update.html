@@ -1,0 +1,81 @@
+{% load widget_tweaks %}
+
+<div class="row justify-content-center">
+    <div class="row">
+        <!-- Navbar column -->
+        <div class="col-lg-1 col-md-2 mb-3">
+            <ul id="nav-tab" class="nav nav-pills nav-fill nav-flush flex-lg-column flex-row mb-auto text-center" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link formTab active py-3 border-bottom rounded-0 col"
+                        id="courseFormTab"
+                        title="{% translate 'Edit Course' %}"
+                        type="button"
+                        role="tab"
+                        aria-controls="nav-edit"
+                        aria-selected="true"
+                        aria-current="page"
+                        aria-label="Course"
+                        data-bs-toggle="tab"
+                        data-bs-placement="right"
+                        data-bs-target="#nav-content-tab"
+                        data-bs-original-title="Course Content">
+                    <i class="bi bi-cup-hot-fill"></i>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link formTab py-3 border-bottom rounded-0 {% if not course.id %}disabled{% endif %}"
+                        id="coursePictureFormTab"
+                        title="{% translate 'Edit Course Image' %}"
+                        type="button"
+                        role="tab"
+                        aria-controls="nav-image"
+                        aria-selected="false"
+                        aria-label="Course Images"
+                        data-bs-toggle="tab"
+                        data-bs-placement="right"
+                        data-bs-target="#nav-image-tab"
+                        data-bs-original-title="Course Images">
+                    <i class="bi bi-image-fill"></i>
+                </button>
+              </li>
+            </ul>
+        </div>
+        <!-- Form column -->
+        <div class="col-lg-11 col-md-10 mb-3">
+            <div class="tab-content" id="nav-tabContent">
+              <div class="tab-pane fade show active" id="nav-content-tab" role="tabpanel" aria-labelledby="nav-content-tab" tabindex="0">
+                  {% include 'courses/partials/course_form.html' with course_form=course_form %}
+              </div>
+              <div class="tab-pane fade" id="nav-image-tab" role="tabpanel" aria-labelledby="nav-image-tab" tabindex="0">
+                  {% include 'main/components/images/image_cropping_form.html' with image_form=course_picture_form %}
+              </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- JavaScript to Handle Form Submission -->
+<script nonce="{{ request.csp_nonce }}">
+    $(document).ready(function() {
+        // Save button click event
+        $('#save-button').click(function() {
+            // Get the active tab
+            var activeTabId = $('.nav-link.formTab.active').attr('id');
+
+            // Handle form submission based on the active tab
+            if (activeTabId === 'courseFormTab') {
+                // Submit the text form
+                htmx.trigger("#course-form", "submit");
+            } else if (activeTabId === 'coursePictureFormTab') {
+                // Extract cropper dimensions
+                var $image = $("#image");
+                getCropData($image, "");
+
+                // Submit the picture form
+                htmx.trigger("#picture-cropper-form", "submit");
+            }
+            // Add more conditions for additional tabs as needed
+        });
+    });
+</script>

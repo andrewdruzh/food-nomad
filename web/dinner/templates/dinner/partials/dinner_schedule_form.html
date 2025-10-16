@@ -1,0 +1,80 @@
+{% load dictionary_functions %}
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th scope="col">Weekday</th>
+            <th scope="col" class="text-end">From</th>
+            <th scope="col" class="text-end">To</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for form in weekdays %}
+        {% if form.0 in dict_schedules %}
+            <tr>
+                <td>
+                    <div class="form-check">
+                        <input class="form-check-input toggle_active"
+                               type="checkbox"
+                               checked
+                               value="{{ form.0 }}"
+                               id="weekday_{{ form.1 }}"
+                               name="weekday_{{ form.0 }}">
+                        <label class="form-check-label" for="weekday_{{ form.1 }}">
+                            {{ form.1|title }}
+                        </label>
+                    </div>
+                </td>
+                <td class="text-end">
+                    <input type="time"
+                           class="timepicker"
+                           step="900"
+                           for="weekday_{{ form.1 }}"
+                           name="from_hour_{{ form.0 }}"
+                           value="{{ dict_schedules|get_from_hour:form.0|time:"H:i" }}">
+                </td>
+                <td class="text-end">
+                    <input type="time"
+                           class="timepicker"
+                           step="900"
+                           for="weekday_{{ form.1 }}"
+                           name="to_hour_{{ form.0 }}"
+                           value="{{ dict_schedules|get_to_hour:form.0|time:"H:i" }}">
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td>
+                    <div class="form-check">
+                        <input class="form-check-input toggle_active"
+                               type="checkbox"
+                               value="{{ form.0 }}"
+                               id="weekday_{{ form.1 }}"
+                               name="weekday_{{ form.0 }}">
+                        <label class="form-check-label"
+                               for="weekday_{{ form.1 }}">
+                            {{ form.1|title }}
+                        </label>
+                    </div>
+                </td>
+                <td class="text-end">
+                    <input type="time"
+                           class="timepicker"
+                           step="900"
+                           for="weekday_{{ form.1 }}"
+                           name="from_hour_{{ form.0 }}"
+                           disabled="">
+                </td>
+                <td class="text-end">
+                    <input type="time"
+                           class="timepicker"
+                           step="900"
+                           for="weekday_{{ form.1 }}"
+                           name="to_hour_{{ form.0 }}"
+                           disabled="">
+                </td>
+            </tr>
+        {% endif %}
+    {% endfor %}
+    </tbody>
+</table>

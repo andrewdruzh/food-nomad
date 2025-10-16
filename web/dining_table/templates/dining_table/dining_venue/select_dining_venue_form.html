@@ -1,0 +1,35 @@
+{% load widget_tweaks %}
+{% load dictionary_functions %}
+
+{% get_environment as current_environment %}
+
+<!-- Select venue -->
+{% with WIDGET_ERROR_CLASS='is-invalid' %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <h4 class="mb-4">Select Location</h4>
+            <div class="form-floating mb-4">
+                {% get_environment_url "/dining-venue/query-dining-venue/" as modified_url %}
+                {% render_field form.dining_venue class+="form-select" aria-label="Floating label select" hx-get=modified_url hx-trigger="load, change" hx-target="#dining_table_seats" hx-swap="outerHTML" %}
+                <label for="{{ form.dining_venue.id_for_label }}">{{ form.dining_venue.label|title }}</label>
+                <div class="invalid-feedback">{{ form.dining_venue.errors|first }}</div>
+            </div>
+            {% if form.dining_venue.help_text %}
+                <small>{{ form.dining_venue.help_text|capfirst }}</small>
+            {% endif %}
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <h4 class="mb-3">Available Seats <i class="bi bi-info" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top"
+            data-bs-title="<p>If you setup a location with 3 seats, this number will apply for every dinner, which is taking place at that location.</p><p><strong>Important</strong>: You can increase the number of seats at anytime. Reducing the number might be restricted, if there are pending reservations.</p>"></i></h4>
+            <p>Set the amount of seats you offer. This value is tied to the location and not to the event.</p>
+            <p>You can increase the number of seats at anytime. Reducing the number might be restricted, if there are pending reservations.</p>
+            <div id="dining_table_seats" class="row">
+                <!-- htmx placeholder -->
+            </div>
+        </div>
+    </div>
+
+{% endwith %}
+<!-- Select venue -->

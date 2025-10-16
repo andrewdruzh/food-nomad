@@ -1,0 +1,68 @@
+<div class="row">
+    <!-- dinners on a map -->
+    <div class="col col-lg-7 mb-3">
+        <div id="map" class="leaflet-map"></div>
+    </div>
+    <!-- dinners in a list -->
+    <div class="col col-lg-5">
+        <div class="mb-5">
+            {% include 'dinner/partials/list_dinners_as_listings.html' with dinners=dinners %}
+        </div>
+    </div>
+</div>
+
+
+<script nonce="{{ request.csp_nonce }}">
+    // Default center (Zurich) if user geolocation fails
+    var defaultLat = 47.3814046;
+    var defaultLng = 8.5007378;
+    var defaultZoomLvl = 13
+
+    var map = L.map('map',
+            {scrollWheelZoom: false}
+    ).setView([defaultLat, defaultLng], defaultZoomLvl);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+
+    // Only allow scroll wheel zoom when Ctrl is held
+    map.getContainer().addEventListener('wheel', function(e) {
+        if (e.ctrlKey) {
+            map.scrollWheelZoom.enable();
+        } else {
+            map.scrollWheelZoom.disable();
+        }
+    });
+
+    // Try to get user location
+    if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const userLat = position.coords.latitude;
+                const userLng = position.coords.longitude;
+                map.setView([userLat, userLng], defaultZoomLvl); // Center map on user
+            },
+            function(error) {
+            // Optionally, notify the user or log (but not required)
+            console.warn("Geolocation not available or permission denied.");
+            // Map remains at default center (Zurich or your preferred location)
+            }
+        );
+    }
+
+    const dinners = {{ dinners_json|safe }};
+    dinners.forEach(function(dinner) {
+        var popup = L.popup({
+            minWidth: 250,
+            maxWidth: 250,
+            maxHeight: 400,
+            closeButton: false,
+            closeOnEscapeKey: true,
+            className: 'card card-body card-title card-text',
+            })
+            .setLatLng([dinner.lat, dinner.lng])
+            .setContent(dinner.popup_html);
+
+        L.marker([dinner.lat, dinner.lng]).addTo(map)
+            .bindPopup(popup);
+    });
+</script>

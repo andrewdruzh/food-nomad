@@ -1,0 +1,56 @@
+{% load dictionary_functions %}
+{% load widget_tweaks %}
+{% load i18n %}
+
+<div class="row">
+    <div class="col row-cols">
+        {% for dinner in dinners %}
+            <a href="{% url 'dinner-detail' dinner.slug dinner.id %}" style="text-decoration: none; color: inherit">
+                <div class="card{% if dinner.is_completed %} border-secondary{% elif dinner.confirmation_status == 1 %} border-primary{% endif %}" style="cursor: pointer; width: 18rem;">
+              <div class="card-body{% if dinner.is_completed %} text-secondary{% elif dinner.confirmation_status == 1 %} text-primary{% endif %}">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h5 class="card-title mb-0">{{ dinner.name }}</h5>
+                  {% with form_idx=forloop.counter0 %}
+                    <div class="form-check form-switch">
+                      <input id="id_dinner-status-{{ forloop.counter0 }}"
+                             name="dinner-status-{{ forloop.counter0 }}"
+                             title="{% translate 'Set on-/offline' %}"
+                             {% if dinner.status == 1 %}checked{% endif %}
+                             hx-post="{% url 'update-dinner-online-status' dinner.pk %}"
+                             hx-trigger="change"
+                             hx-target="#id_dinner-status-{{ forloop.counter0 }}"
+                             hx-vals='{"form-id": "{{ form_idx }}"}'
+                             class="form-check-input"
+                             type="checkbox"
+                             role="switch">
+                    </div>
+                  {% endwith %}
+                </div>
+                <h6 class="card-subtitle mb-2 text-body-secondary">
+                  {% translate "every" %}
+                  {% for dinner_schedule in dinner.schedule.all %}
+                    {{ dinner_schedule.weekday|number_to_weekday|capfirst }}{% if not forloop.last %}, {% endif %}
+                  {% endfor %}
+                </h6>
+                {% for dining_menu in dinner.diningmenu.all %}
+                  <p class="card-text">{{ dining_menu.menu.name }}</p>
+                {% endfor %}
+                <div class="btn-group mt-3" role="group">
+                  <button class="btn btn-outline-danger btn-sm"
+                          hx-target="#modal-placeholder"
+                          hx-get="{% url 'delete-dinner' dinner.id %}"
+                          hx-trigger="click"
+                          title="{% translate 'Delete' %}">
+                    <i class="bi bi-trash3"></i>
+                  </button>
+                  <a href="{% url 'update-dinner-wizard' dinner.id %}" class="btn btn-outline-success btn-sm" title="{% translate 'Edit' %}">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            </a>
+        {% endfor %}
+    </div>
+</div>

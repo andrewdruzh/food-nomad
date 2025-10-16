@@ -1,0 +1,6 @@
+run within docker container:
+
+#static/src/css/scss/ -> source folder to watch for changes
+#static/src/css/bootstrap-main -> target folder to copy the compiled css file
+
+sass --watch static/src/css/scss/:static/src/css/bootstrap-main

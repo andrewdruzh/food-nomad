@@ -1,0 +1,14 @@
+{% autoescape off %}
+Dear {{ user }},
+
+Please click on the link to complete your registration:
+
+Activate: https://{{ domain }}{% url 'activate-email-address' uidb64=uid token=token %}
+
+If you have not register on food-nomad.com, you can ignore this email.
+
+Sincerely,
+
+
+Your Food Nomad Team
+{% endautoescape %}

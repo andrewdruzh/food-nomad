@@ -1,0 +1,151 @@
+{% load widget_tweaks %}
+{% load i18n %}
+
+<!-- Chat Header (matching inbox style) -->
+<div class="d-flex align-items-center p-3 bg-light border-bottom">
+    <div class="d-md-none pe-2">
+        <h2 title="{% translate 'Open inbox' %}" data-bs-toggle="offcanvas" data-bs-target="#offcanvasInbox">
+            <i class="bi bi-arrow-left"></i>
+        </h2>
+    </div>
+    {% if chat_room.host == request.user %}
+        <img src="{{ chat_room.guest.userprofile.pic_1x1.url }}" width="60px" class="img-fluid rounded-circle mx-2" alt="User Image">
+    {% else %}
+        <img src="{{ chat_room.host.userprofile.pic_1x1.url }}" width="60px" class="img-fluid rounded-circle mx-2" alt="User Image">
+    {% endif %}
+    {% if chat_room.reservation %}
+        <h5 class="mb-0 me-3">{{ chat_room.dinner.name }}: Dinner @ {{ chat_room.reservation.date }}</h5>
+        {% if not chat_room.reservation.can_review %}
+            <a class="btn btn-primary d-flex align-items-center rounded-pill shadow-sm px-3 py-2 ms-auto" href="{% url 'create-review' %}?content_type=reservation&object_id={{ chat_room.reservation.id }}&content_types=user,dinner,menu&object_ids={{ request.user.id }},{{ chat_room.reservation.dinner.id }},{{ chat_room.reservation.dinner.diningmenu.first.menu.id }}&role=guest" title="{% translate "Leave a review" %}">
+                <i class="bi bi-pen"></i>{% translate "Review" %}
+            </a>
+        {% endif %}
+    {% else %}
+        <h5 class="mb-0 me-3">
+            {{ chat_room.dinner.name }}
+            {% if chat_room.host == request.user %}
+                {{ chat_room.guest.first_name }}
+            {% else %}
+                {{ chat_room.host.first_name }}
+            {% endif %}
+        </h5>
+        <button class="btn btn-secondary text-third d-flex align-items-center rounded-pill shadow-sm px-3 py-2 ms-auto"
+                title="Secure your seat"
+                hx-trigger="click, userProfileUpdated from:body delay:1s"
+                hx-get="{% url 'create-reservation' dinner.id %}"
+                hx-target="#modal-placeholder">
+            <i class="bi bi-cup-hot" style="font-size: 1.2rem;"></i>
+            <span class="d-none d-md-inline ms-2">{% translate "Reserve" %}</span>
+        </button>
+    {% endif %}
+</div>
+
+<!-- Chat Body: Scrollable and with padding -->
+<div id="chat-body" class="p-3" style="height: 70vh; overflow-y: auto;">
+    <!-- Chat Messages -->
+    <div id="chat-messages">
+        {% for message in chat_messages %}
+            {% include 'messaging/partials/chat_message.html' %}
+        {% endfor %}
+    </div>
+</div>
+<div class="p-2">
+    <form id="chat-form"
+          data-input-id="{{ chat_form.content.id_for_label }}"
+          hx-ext="ws"
+          ws-connect="/ws/messaging/chatroom/{{ chat_room.dinner.id }}/{{ chat_room.reservation.id|default:'' }}"
+          ws-send
+          hx-on="htmx:wsAfterSend: resetForm()">
+        {% csrf_token %}
+        <div class="input-group">
+            <!-- Render the 'content' field of the chat_form -->
+            {% render_field chat_form.content class+="form-control" rows="1" style="resize: none; overflow-y: auto; max-height: calc(1.75em * 3); line-height: 1.75em;" placeholder="Start typing..." %}
+            <!-- Submit button for sending messages -->
+            <button class="btn btn-secondary text-third" title="send" type="submit"><i class="bi bi-send"></i></button>
+        </div>
+    </form>
+</div>
+
+<script nonce="{{ request.csp_nonce }}">
+    (function() {
+        const chatbox = document.getElementById("{{ chat_form.content.id_for_label }}");
+
+        chatbox.addEventListener("input", function() {
+            this.style.height = "auto";
+            this.style.height = (this.scrollHeight) + "px";
+        });
+    }) ();
+</script>
+
+<script nonce="{{ request.csp_nonce }}">
+    function resetForm() {
+        const formElement = document.getElementById("chat-form");
+        const inputId = formElement.getAttribute("data-input-id");
+        document.getElementById(inputId).value = '';
+        scrollChatToBottom();
+    }
+
+    function scrollChatToBottom() {
+        const chatBody = document.getElementById('chat-body');
+        if (chatBody) {
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+    }
+
+    document.addEventListener('htmx:wsAfterMessage', function() {
+        resetForm();
+        scrollChatToBottom();
+    });
+
+    document.addEventListener('htmx:afterSwap', function() {
+        const element = document.getElementById("chat-form");
+        htmx.process(element);
+        scrollChatToBottom();
+    });
+
+    document.addEventListener('htmx:afterSettle', function(event) {
+    // Check if new messages were rendered
+    const newMessages = document.querySelectorAll('.chat-message[data-unread="true"]');
+
+    if (newMessages.length > 0) {
+        const messageIds = Array.from(newMessages).map(msg => msg.dataset.messageId);
+
+        // Ensure the WebSocket connection exists
+        const socketPath = '/ws/messaging/chatroom/{{ chat_room.dinner.id }}/{{ chat_room.reservation.id|default:"" }}';
+        const socket = htmx.find(document).hxws[socketPath];
+
+        socket.onerror = (event) => {
+            console.error('WebSocket error:', event);
+            // Handle reconnection logic or notify the user
+        };
+
+        console.log("socket: " + socket)
+
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({
+                action: 'mark_as_read',
+                message_ids: messageIds,
+                user_id: "{{ request.user.id }}"
+            }));
+        } else {
+            console.error('WebSocket connection not available or not open.');
+        }
+
+        // Update DOM to remove "unread" marker
+        newMessages.forEach(msg => msg.dataset.unread = "false");
+        }
+    });
+
+    // console Log the WebSocket connection status
+    document.body.addEventListener('htmx:wsError', (event) => {
+        console.error('HTMX WebSocket Error:', event.detail);
+    });
+
+    document.body.addEventListener('htmx:wsOpen', () => {
+        console.log('WebSocket connection opened');
+    });
+
+    document.body.addEventListener('htmx:wsClose', () => {
+        console.warn('WebSocket connection closed');
+    });
+</script>

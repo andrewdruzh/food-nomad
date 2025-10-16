@@ -1,0 +1,12 @@
+{% load i18n %}
+
+<!-- Footer -->
+<footer class="py-3 my-4">
+    <ul class="nav justify-content-center border-bottom pb-3 mb-3">
+      <li class="nav-item"><a href="{% url 'about' %}" class="nav-link px-2 text-muted">{% translate "about" %}</a></li>
+      <li class="nav-item"><a href="{% url 'contact' %}" class="nav-link px-2 text-muted">{% translate "contact" %}</a></li>
+      <li class="nav-item"><a href="{% url 'privacy' %}" class="nav-link px-2 text-muted">{% translate "privacy statement" %}</a></li>
+    </ul>
+    <p class="text-center text-muted">© 2022 - {% now "Y" %} food-nomad.com</p>
+</footer>
+<!-- Footer -->

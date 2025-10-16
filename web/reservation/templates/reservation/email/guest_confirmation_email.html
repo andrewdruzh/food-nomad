@@ -1,0 +1,33 @@
+<h4>Hi {{ reservation.guest.first_name }},</h4>
+
+<p>We are thrilled to share some exciting news with you! Your reservation for <strong>"{{ reservation.dinner.name }}"</strong> has been approved.</p>
+
+{% if reservation.message_host %}
+    <p>{{ reservation.dinner.host.full_name }}, your host, hast left you this message: {{ reservation.message_host }}</p>
+{% endif %}
+
+<p>Prepare to embark on a delightful culinary journey hosted by the wonderful {{ reservation.dinner.host.full_name }}. Get ready to savor exquisite flavors and create beautiful memories!</p>
+<p>Your rendezvous awaits at the enchanting location situated at {{ reservation.dinner.dining_venue.dining_venue.full_address }}. It's not just a dinner; it's an experience to remember!</p>
+
+<br>
+
+{% if instance.guest.userprofile.pic_1x1.url %}
+<img src="{{ reservation.guest.userprofile.pic_1x1.url }}" class="card-img-top" alt="{{ reservation.guest.first_name }} Profile Picture" >
+{% endif %}
+
+<p>Mark your calendar for this special evening on {{ reservation.date }}.</p>
+
+<ul>
+    <li><strong>Event Name: </strong>{{ reservation.dinner.name }}</li>
+    <li><strong>Date: </strong>{{ reservation.date }}</li>
+    <li><strong>Time: </strong>{{ reservation.from_hour }} - {{ reservation.to_hour }}</li>
+
+    <li><strong>Host Name: </strong>{{ reservation.dinner.host.full_name }}</li>
+    <li><strong>Email: </strong>{{ reservation.dinner.host.email }}</li>
+    <li><strong>Phone: </strong>{{ reservation.dinner.host.phone_number }}</li>
+    <li><strong>Venue Address: </strong>{{ reservation.dinner.dining_venue.dining_venue.full_address }}</li>
+</ul>
+
+<p>See you at the dining table,</p>
+
+<p><strong>The Food Nomad Team</strong></p>

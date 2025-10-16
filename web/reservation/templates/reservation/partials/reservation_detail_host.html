@@ -1,0 +1,34 @@
+<div class="row mb-4">
+    <div class="col-12 col-md-4 text-center">
+        <div class="d-flex justify-content-center">
+            {% if request.user == reservation.dinner.host %}
+                {% if reservation.guest.userprofile.pic_1x1.url %}
+                    <img src="{{ reservation.guest.userprofile.pic_1x1.url }}" class="rounded-circle img-fluid mb-3 shadow" alt="guest profile picture" style="width: 150px;">
+                {% endif %}
+            {% elif request.user == reservation.guest %}
+                <img src="{{ reservation.dinner.host.userprofile.pic_1x1.url }}" class="rounded-circle img-fluid mb-3 shadow" alt="host profile picture" style="width: 150px;">
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-12 col-md-8">
+        <!-- Message Guest -->
+        <h2 class="lead">Message from {{ reservation.guest.first_name }}</h2>
+        <p>{{ reservation.message_guest }}</p>
+    </div>
+</div>
+<!-- Dinner Date & Time -->
+<div class="row my-4">
+    <div class="col">
+        <div class="row row-cols row-cols-md-2 text-center">
+            <div class="col">
+                <p><i class="bi bi-person"></i></p>
+                <p>{{ reservation.guest.first_name }}</p>
+                <p>{{ reservation.guest.useraddress_set.first.city }}</p>
+            </div>
+            <div class="col">
+                <p><i class="bi bi-people"></i></p>
+                <p>{{ reservation.amount_guests }}</p>
+            </div>
+        </div>
+    </div>
+</div>

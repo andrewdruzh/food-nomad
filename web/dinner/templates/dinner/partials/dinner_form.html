@@ -1,0 +1,34 @@
+{% load widget_tweaks %}
+<!-- Dinner form -->
+<div class="row">
+    <div class="col-12 mb-3">
+        <div class="form-floating">
+            {% render_field dinner_form.name class+="form-control" placeholder=dinner_form.name.help_text %}
+            <label for="{{ dinner_form.name.id_for_label }}" class="form-label">{{ dinner_form.name.label|title }}</label>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 mb-3">
+        <div class="form-floating">
+            {% render_field dinner_form.description class+="form-control" style="height: 125px" placeholder=dinner_form.description.help_text %}
+            <label for="{{ dinner_form.description.id_for_label }}" class="form-label">{{ dinner_form.description.label|title }}</label>
+        </div>
+    </div>
+</div>
+
+<div class="row my-md-1 my-md-3 mb-lg-5">
+    <h5 class="mb-4">Event Status</h5>
+    <div class="col-12">
+        <div class="form-floating">
+            {% render_field dinner_form.status class+="form-select" aria-label="Floating label select" %}
+            <label for="{{ dinner_form.status.id_for_label }}">{{ dinner_form.status.label|title }}</label>
+        </div>
+        {% if form.prep_time.help_text %}
+            <small>{{ dinner_form.status.help_text|capfirst }}</small>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Dinner form -->

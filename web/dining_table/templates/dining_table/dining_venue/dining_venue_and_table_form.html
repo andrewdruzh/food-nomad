@@ -1,0 +1,46 @@
+<!-- Dining venue form and associated dining table formset -->
+
+<form id="form-group" hx-post="{% url 'update-dining-venue' dining_venue.id %}">
+    {% load formset_tags %}
+
+    <h2 class="lead mb-3">Dining Venue</h2>
+
+    {% include 'dining_table/dining_venue/dining_venue_form.html' %}
+
+    <h2 class="lead mb-3">Dining Tables</h2>
+
+    <!-- dynamic formset js -->
+    {{ dining_table_formset.media }}
+
+    <div id="formset" data-formset-prefix="{{ dining_table_formset.prefix }}">
+        {{ dining_table_formset.management_form }}
+
+        <!-- Space holder for formset -->
+        <div data-formset-body>
+            {% for dining_table_form in dining_table_formset %}
+            <div data-formset-form>
+                {{ dining_table_form.id }}
+                <div class="d-none">{{ dining_table_form.DELETE }}</div>
+
+                {% include 'dining_table/partials/dining_table_form.html' with dining_table_form=dining_table_form formset=True %}
+
+            </div>
+            {% endfor %}
+        </div>
+        <!-- Space holder for formset -->
+
+        <!-- Empty form template -->
+        <script nonce="{{ request.csp_nonce }}" type="form-template" data-formset-empty-form>
+            {% escapescript %}
+            <div data-formset-form>
+                {% include 'dining_table/partials/dining_table_form.html' with dining_table_form=dining_table_formset.empty_form formset=True %}
+            </div>
+            {% endescapescript %}
+        </script>
+        <!-- Empty form template -->
+
+        <!-- Add new button -->
+        <input class="btn btn-outline-primary mt-2" type="button" value="Add table" data-formset-add>
+        <script nonce="{{ request.csp_nonce }}" src="{% static 'src/js/scripts/init_django-formset-js-improved.js' %}"></script>
+    </div>
+</form>

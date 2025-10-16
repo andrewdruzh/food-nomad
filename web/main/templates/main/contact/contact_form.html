@@ -1,0 +1,94 @@
+{% if not DISABLE_RECAPTCHA %}
+    {% block javascript_head %}
+        {% include 'main/components/recaptcha/grecaptcha_form_button.html' with recaptcha_site_key=recaptcha_site_key form_id=form_id %}
+    {% endblock javascript_head %}
+{% endif %}
+
+{% load widget_tweaks %}
+{% with WIDGET_ERROR_CLASS='is-invalid' %}
+<div class="container justify-content-center">
+    <form method="POST" id="{{ form_id }}" >
+        {% csrf_token %}
+        <fieldset class="form-group">
+            <div class="row">
+                <div class="col mb-2">
+                    <div class="form-floating">
+                        {% render_field contact_form.from_email class+="form-control" placeholder="" %}
+                        <label for="{{ contact_form.from_email.id_for_label }}" class="form-label">{{ contact_form.from_email.label|title }}</label>
+                        <div class="invalid-feedback">{{ contact_form.from_email.errors|first }}</div>
+
+                        {% if contact_form.from_email.help_text %}
+                        <small>{{ contact_form.from_email.help_text }}</small>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 mb-2 mb-md-5 border-bottom">
+                <div class="col mb-2">
+                    <div class="form-floating">
+                        {% render_field contact_form.first_name class+="form-control" placeholder="" %}
+                        <label for="{{ contact_form.first_name.id_for_label }}" class="form-label">{{ contact_form.first_name.label|title }}</label>
+                        <div class="invalid-feedback">{{ contact_form.first_name.errors|first }}</div>
+
+                        {% if contact_form.first_name.help_text %}
+                        <small>{{ contact_form.first_name.help_text }}</small>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col mb-2">
+                    <div class="form-floating">
+                        {% render_field contact_form.last_name class+="form-control" placeholder="" %}
+                        <label for="{{ contact_form.last_name.id_for_label }}" class="form-label">{{ contact_form.last_name.label|title }}</label>
+                        <div class="invalid-feedback">{{ contact_form.last_name.errors|first }}</div>
+
+                        {% if contact_form.last_name.help_text %}
+                        <small>{{ contact_form.last_name.help_text }}</small>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col mb-2">
+                <div class="form-floating">
+                    {% render_field contact_form.subject class+="form-control" placeholder="" %}
+                    <label for="{{ contact_form.subject.id_for_label }}" class="form-label">{{ contact_form.subject.label|title }}</label>
+                    <div class="invalid-feedback">{{ contact_form.subject.errors|first }}</div>
+
+                    {% if contact_form.subject.help_text %}
+                    <small>{{ contact_form.subject.help_text }}</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col mb-3">
+                <div class="form-floating">
+                    {% render_field contact_form.message class+="form-control" style="height: 200px" placeholder="" %}
+                    <label for="{{ contact_form.message.id_for_label }}" class="form-label">{{ contact_form.message.label|title }}</label>
+                    <div class="invalid-feedback">{{ contact_form.message.errors|first }}</div>
+
+                    {% if contact_form.message.help_text %}
+                    <small>{{ contact_form.message.help_text }}</small>
+                    {% endif %}
+                </div>
+            </div>
+        </fieldset>
+
+        {% if not DISABLE_RECAPTCHA %}
+            <button class="g-recaptcha btn btn-primary form-group"
+                    type="submit"
+                    data-sitekey="{{ recaptcha_site_key }}"
+                    data-callback='onSubmit'
+                    data-action='{{ recaptcha_action }}'>
+                Send
+            </button>
+        {% else %}
+            <button class="btn btn-primary form-group"
+                    type="submit"
+                Send
+            </button>
+        {% endif %}
+
+    </form>
+</div>
+{% endwith %}

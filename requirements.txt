@@ -1,0 +1,58 @@
+### uncomment packages if needed ###
+
+### Django Backend
+Django
+gunicorn==22.0.0  # wsgi web server (synchronous http)
+daphne>=4.1.2  # asgi web server (asynchronous WebSocket)
+channels  # websockets for django
+celery
+opentelemetry-api  # needed by celery
+opentelemetry-instrumentation  # needed by celery
+django-cleanup  # cleanup imagefiles after update
+Pillow
+nltk  # natural language processing
+psycopg2-binary
+gevent  # todo: what is using this?
+six  # todo: what is using this?
+django-redis  # todo: is this needed? I have a dedicated redis server in container
+channels-redis  # redis server for channels # todo: does redis rely on this?
+django-ipware  # read IP data from the request
+django-environ  # manage environment variables
+django-meta  # SEO, structured data, JSON-LD
+deepl  # translation api
+django-modeltranslation  # for making translations persisting
+
+### Security
+django-defender  # block brute force login attempts
+#django-cookie-consent  # not compatible with Django 4.0
+django[argon2]  # password hasher
+argon2-cffi  # password hasher
+google-cloud-recaptcha-enterprise  # google library for reCaptcha V3
+google-api-python-client  # google library for reCaptcha V3
+google-cloud-storage  # google library for reCaptcha V3
+#django-admin-honeypot  # not compatible with Django 4.0
+
+### Django tools
+django_htmx
+django-widget-tweaks  # adding html tags+attributes to form fields
+django-ckeditor>=6.5.1  # wysiwyg editor
+django-formset-js-improved
+django-forms-dynamic  # todo: do I use this package?
+django-formtools  # tool to build wizards and complex forms
+django-debug-toolbar
+django-taggit
+django-countries  # todo: do I use this package?
+django-cities  # todo: do I use this package?
+#django-waffle
+#folium  # requires numpy
+beautifulsoup4
+
+### GeoCoding
+geopy
+
+### Data Analysis
+#pandas
+#django-user-visit
+#numpy
+
+### Database

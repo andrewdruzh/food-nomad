@@ -1,0 +1,34 @@
+{% load static %}
+{% load widget_tweaks %}
+
+<div class="row g-2 mb-2">
+    <div class="col">
+        <div class="form-floating">
+            {% render_field venue_form.dining_venue class+="form-control" disabled="True" %}
+            <label for=venue_form.dining_venue.id_for_label class="form-label">{{ venue_form.dining_venue.label|title }}</label>
+            <div class="invalid-feedback">{{ venue_form.dining_venue.errors|first }}</div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="form-floating">
+            {% render_field venue_form.status class+="form-select" %}
+            <label for=venue_form.status.id_for_label class="form-label">{{ venue_form.status.label|title }}</label>
+            {% if venue_form.status.help_text %}
+                <small>{{ venue_form.status.help_text }}</small>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row g-2 mb-5">
+    <div class="col">
+        <div class="form-floating">
+            {% render_field venue_form.description class+="form-control" placeholder="" %}
+            <label for=venue_form.description.id_for_label class="form-label">{{ venue_form.description.label|title }}</label>
+            <div class="invalid-feedback">{{ venue_form.description.errors|first }}</div>
+            {% if venue_form.description.help_text %}
+                <small>{{ venue_form.description.help_text }}</small>
+            {% endif %}
+        </div>
+    </div>
+</div>

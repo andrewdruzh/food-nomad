@@ -1,0 +1,38 @@
+{% load i18n %}
+
+<h4>
+  {% blocktrans with host_name=reservation.dinner.host.first_name %}
+    Hi {{ host_name }}
+  {% endblocktrans %}
+</h4>
+
+<p>
+  {% blocktrans with event_name=reservation.dinner.name %}
+    Your event {{ event_name }} is getting attention from potential guests.
+  {% endblocktrans %}
+</p>
+
+{% if reservation.message_guest %}
+  <h5>
+    {% blocktrans with guest_name=reservation.guest.first_name %}
+      Message from {{ guest_name }}
+    {% endblocktrans %}
+  </h5>
+  <p>{{ reservation.message_guest }}</p>
+{% endif %}
+
+<p>{% translate "Make sure to confirm the reservation within 24 hours." %}</p>
+
+<ul>
+  <li><strong>{% translate "Event Name" %}: </strong>{{ reservation.guest.first_name }}</li>
+  <li><strong>{% translate "Date" %}: </strong>{{ reservation.date }}</li>
+  <li><strong>{% translate "Guests" %}: </strong>{{ reservation.amount_guests }}</li>
+</ul>
+
+
+<a href="https://{{ domain }}/{{ secure_link }}">
+  {% translate "Click on this link to confirm" %}
+</a>
+
+<p>{% translate "Warm regards," %}</p>
+<p><strong>{% translate "The Food Nomad Team" %}</strong></p>

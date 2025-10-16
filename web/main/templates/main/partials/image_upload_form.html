@@ -1,0 +1,43 @@
+{% load widget_tweaks %}
+
+<div class="row mb-4">
+    <div class="col-12 col-xl-4">
+        <h4>Upload a picture</h4>
+    </div>
+    <div class="col-12 col-xl-8 mb-4">
+        <img class="bd-placeholder-img bd-placeholder-img-lg img-fluid rounded shadow-sm"
+             id="image-preview_{{ form.prefix }}"
+             src="{% if form.instance and form.instance.pic_orig %}{{ form.instance.pic_orig.url }}{% endif %}"
+             style="cursor: pointer;"
+             data-bs-toggle="modal" data-bs-target="#imageModal_{{ form.prefix }}" />
+
+        <!-- Modal -->
+        <div class="modal fade" id="imageModal_{{ form.prefix }}" tabindex="-1" aria-labelledby="modalLabel_{{ form.prefix }}" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalLabel_{{ form.prefix }}">Crop Image</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div>
+                            <img id="crop-image_{{ form.prefix }}" src="{% if form.instance and form.instance.pic_orig %}{{ form.instance.pic_orig.url }}{% endif %}" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" id="crop-submit_{{ form.prefix }}">Crop & Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% render_field form.pic_orig class+="d-none" %}
+    <div class="invalid-feedback">{{ form.pic_orig.errors }}</div>
+
+    <!-- hidden fields to store cropping information -->
+    {% render_field form.x %}
+    {% render_field form.y %}
+    {% render_field form.width %}
+    {% render_field form.height %}
+</div>

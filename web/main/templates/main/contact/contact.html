@@ -1,0 +1,23 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block content %}
+
+
+<!-- header -->
+<section class="py-5 text-left container">
+    <div class="row py-lg-0 justify-content-center">
+        <div class="col-12 col-md-8 col-lg-5">
+            <h1 class="fw-light">{% translate "Contact" %}</h1>
+            <p>{% translate "Get in touch with us using Instagram, Linked in or e-mail. We are happy to receive any type of feedback, ideas, inspirations or questions." %}</p>
+        </div>
+    </div>
+</section>
+<!-- header -->
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+        {% include 'main/contact/contact_form.html' %}
+    </div>
+</div>
+{% endblock content %}

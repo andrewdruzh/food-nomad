@@ -1,0 +1,121 @@
+{% with reservation=reservation_form.instance %}
+<div id="dinner-partial" class="container mt-3">
+    <h3 class="mb-5">{{ reservation.dinner.name }}</h3>
+    <div class="row">
+        <!-- Column 1: Schedule, Contact Details, Reservation Status in Accordions -->
+        <div class="col-12 col-md-4">
+            <div class="accordion mb-5" id="eventDetailsAccordion">
+                {% if reservation.can_review %}
+                <!-- Review Accordion -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="reviewHeading">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reviewCollapse" aria-expanded="false" aria-controls="reviewCollapse">
+                            Review
+                        </button>
+                    </h2>
+                    <div id="reviewCollapse" class="accordion-collapse collapse" aria-labelledby="reviewHeading" data-bs-parent="#eventDetailsAccordion">
+                        <div class="accordion-body text-center">
+                            <a class="btn btn-primary text-secondary" href="{% url 'create-review' %}?reviewed_content_type=reservation&reviewed_object_id={{ reservation.id }}&content_types=user,dinner,menu&object_ids={{ request.user.id }},{{ reservation.dinner.id }},{{ reservation.dinner.diningmenu.first.menu.id }}&role=guest" title="Write a review"><i class="bi bi-pen"></i> Click to Review</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                <!-- Host Accordion -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="hostHeading">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#hostCollapse" aria-expanded="true" aria-controls="hostCollapse">
+                            Host
+                        </button>
+                    </h2>
+                    <div id="hostCollapse" class="accordion-collapse collapse show" aria-labelledby="hostHeading" data-bs-parent="#eventDetailsAccordion">
+                        <div class="accordion-body text-center">
+                            {% if reservation.confirmation_status == 1 %}
+                                <p class="lead">{{ reservation.dinner.host.full_name }}</p>
+                            {% else %}
+                                <p class="lead">{{ reservation.dinner.host.first_name }}</p>
+                            {% endif %}
+                            <div class="text-center mb-4">
+                                <img src="{{ reservation.dinner.host.userprofile.pic_1x1.url }}" width="65%" class="img-fluid rounded-circle mb-3" alt="{{ reservation.dinner.host.first_name }} profile picture">
+                                <p class="lead">{{ reservation.dinner.host.userprofile.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Accordion -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="scheduleHeading">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#scheduleCollapse" aria-expanded="false" aria-controls="scheduleCollapse">
+                            Schedule
+                        </button>
+                    </h2>
+                    <div id="scheduleCollapse" class="accordion-collapse collapse" aria-labelledby="scheduleHeading" data-bs-parent="#eventDetailsAccordion">
+                        <div class="accordion-body text-center">
+                            <p><i class="bi bi-calendar"></i> {{ reservation.date|date:"d M Y" }}</p>
+                            <p><i class="bi bi-clock"></i> {{ reservation.from_hour }} - {{ reservation.to_hour }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Details Accordion -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="contactHeading">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#contactCollapse" aria-expanded="false" aria-controls="contactCollapse">
+                            Location and Contact
+                        </button>
+                    </h2>
+                    <div id="contactCollapse" class="accordion-collapse collapse" aria-labelledby="contactHeading" data-bs-parent="#eventDetailsAccordion">
+                        <div class="accordion-body text-center">
+                            {% if reservation.confirmation_status == 1 %}
+                                <p>{{ reservation.dinner.dining_venue.dining_venue.address_1 }} {{ reservation.dinner.dining_venue.dining_venue.address_1_house_nr }}</p>
+                                <p>{{ reservation.dinner.dining_venue.dining_venue.zip_code }} {{ reservation.dinner.dining_venue.dining_venue.city }}</p>
+                                <p>{{ reservation.dinner.dining_venue.dining_venue.country.name }}</p>
+                                <p>{{ reservation.dinner.host.userprofile.phone_number }}</p>
+                            {% else %}
+                                <p>{{ reservation.dinner.dining_venue.dining_venue.city }}, {{ reservation.dinner.dining_venue.dining_venue.country.name }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Status Accordion -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="reservationHeading">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reservationCollapse" aria-expanded="false" aria-controls="reservationCollapse">
+                            Event Status
+                        </button>
+                    </h2>
+                    <div id="reservationCollapse" class="accordion-collapse collapse" aria-labelledby="reservationHeading" data-bs-parent="#eventDetailsAccordion">
+                        <div class="accordion-body text-center">
+                            <div class="row row-cols-1">
+                                <div class="col">
+                                    <p><strong>{% translate "Confirmed Guests" %}</strong></p>
+                                    <p>{{ reservation.count_reserved_seats }}</p>
+                                </div>
+                                <div class="col">
+                                    <p><strong>Available Seats</strong></p>
+                                    <p>{{ reservation.count_available_seats }}</p>
+                                </div>
+                                <div class="col">
+                                    <p><strong>{% translate "Pending Reservations" %}</strong></p>
+                                    <p>{{ reservation.count_pending_reservations }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Column 2: Host Image & Description + Menu -->
+        <div class="col-12 col-md-8">
+            <!-- Reserved Menu -->
+            <div class="row">
+                {% for dining_menu in form.instance.dinner.dining_menu.all %}
+                    {% include 'menus/partials/menu_detail_presentation.html' with menu=dining_menu %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endwith %}

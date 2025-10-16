@@ -1,0 +1,16 @@
+{% load i18n %}
+
+<!-- In a Nutshell -->
+<div class="mb-5">
+    <h2 class="fw-light mb-3">{% translate "Food Nomad in a Nutshell" %}</h2>
+    <p>{% translate "Experience amazing dinners, engage in social interactions, connect with diverse cultures, and craft unforgettable stories to share. Place your reservation now!" %}</p>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 mb-3 text-center">
+    {% for step in steps %}
+    <div class="col mb-4">
+        <p style="font-size: 40px;" title="{{ step.title }}"><i class="bi bi-{{ step.icon }}"></i></p>
+        <p>{{ forloop.counter }}. {{ step.description }}</p>
+    </div>
+    {% endfor %}
+</div>

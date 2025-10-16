@@ -1,0 +1,45 @@
+{% load i18n %}
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>{% translate "Date" %}</th>
+                <th>{% translate "Dinner" %}</th>
+                <th>{% translate "Pending Reservations" %} <i class="bi bi-info" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top" data-bs-title="<p>{% translate 'Displays pending reservation requests and already confirmed reservations.' %}</p>"></i></th>
+                <th>{% translate "Guests" %}<i class="bi bi-info" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top" data-bs-title="{% translate 'Displays confirmed guests and total available seats' %}"></i></th>
+                <th>{% translate "Action" %}</th>
+            </tr>
+        </thead>
+        <tbody class="table-group-divider">
+            {% for event in events %}
+            <tr {% if event.is_completed %}class=" text-muted"{% elif event.confirmation_status == 1 %}class="table-success"{% endif %} style="cursor: pointer;">
+                <td hx-get="{% url 'event-detail-host' event.dinner event.date|date:'Y' event.date|date:'m' event.date|date:'d' %}"
+                            hx-target="#nav-tabContent"
+                            hx-trigger="click"
+                            hx-select="#dinner-partial">{{ event.date|date:"d.m.Y" }}</td> <!-- date -->
+                <td hx-get="{% url 'event-detail-host' event.dinner event.date|date:'Y' event.date|date:'m' event.date|date:'d' %}"
+                            hx-target="#nav-tabContent"
+                            hx-trigger="click"
+                            hx-select="#dinner-partial">{{ event.dinner__name }}</td> <!-- dinner -->
+                <td hx-get="{% url 'event-detail-host' event.dinner event.date|date:'Y' event.date|date:'m' event.date|date:'d' %}"
+                            hx-target="#nav-tabContent"
+                            hx-trigger="click"
+                            hx-select="#dinner-partial">{{ event.pending_reservations }} / {{ event.reservation_count }}</td> <!-- price -->
+                <td hx-get="{% url 'event-detail-host' event.dinner event.date|date:'Y' event.date|date:'m' event.date|date:'d' %}"
+                            hx-target="#nav-tabContent"
+                            hx-trigger="click"
+                            hx-select="#dinner-partial">{{ event.guests_count }} / {{ event.total_seats }}</td> <!-- guests -->
+                <td>
+                    <button type="button" class="btn btn-primary"
+                            hx-get="{% url 'event-detail-host' event.dinner event.date|date:'Y' event.date|date:'m' event.date|date:'d' %}"
+                            hx-target="#nav-tabContent"
+                            hx-trigger="click"
+                            hx-select="#dinner-partial"
+                            title="View event detail"><i class="bi bi-eye"></i></button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

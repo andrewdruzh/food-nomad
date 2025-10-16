@@ -1,0 +1,67 @@
+{% load i18n %}
+
+<!-- NavBar -->
+<nav class="navbar navbar-expand-md navbar-light sticky-top mb-0 bg-white" {% if false %}style='background-color: #A9D1BE;'{% endif %}>
+    <div class="container-fluid">
+        {% if not request.user.is_authenticated %}
+            {% include 'main/components/navigation/_brand_name.html' %}
+        {% endif %}
+        <button aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"
+                class="navbar-toggler"
+                data-bs-target="#navbarSupportedContent" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <!-- Localization & Internationalization -->
+                    <li class="nav-item dropdown">
+                      <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-globe2"></i>
+                      </a>
+                      <ul class="dropdown-menu">
+                          {% get_current_language as LANGUAGE_CODE %}
+                          {% get_available_languages as LANGUAGES %}
+                          {% get_language_info_list for LANGUAGES as languages %}
+                          {% for lang in languages %}
+                            {% with fullpath=request.get_full_path script=request.META.SCRIPT_NAME %}
+                              {% with relativepath=fullpath|cut:script %}
+                                <li><a class="dropdown-item" href="{{ script }}/{{ lang.code }}{{ relativepath|slice:'3:' }}">{{ lang.name_local }}</a></li>
+                              {% endwith %}
+                            {% endwith %}
+                          {% endfor %}
+                        </ul>
+                    </li>
+                {% if request.user.is_authenticated %}
+                    <!-- User logged in -->
+                    {% if request.user.is_superuser %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'create-dinner-wizard' %}">{% translate "Invite Guests" %}</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item dropdown">
+                        <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#"
+                           id="navbarDropdown" role="button">{{ request.user.first_name }}</a>
+                        <ul aria-labelledby="navbarDropdown" class="dropdown-menu">
+                            <li><a class="dropdown-item" title="Manage events and reservations" href="{% url 'dining-room-control-center' %}">{% translate "Dining Room" %}</a></li>
+                            {% if request.user.is_superuser %}
+                                <li><a class="dropdown-item" href="{% url 'host-cockpit' %}">{% translate "Host Management" %}</a></li>
+                            {% endif %}
+
+                        </ul>
+                    </li>
+                {% else %}
+                <!-- User NOT logged in -->
+                <li class="nav-item">
+                    <div class="btn-group">
+                        <a class="nav-link btn btn-outline-primary border-primary" href="{% url 'login' %}">{% translate "Login" %}</a>
+                        <a class="nav-link btn btn-primary text-third" href="{% url 'register' %}">{% translate "Register" %}</a>
+                    </div>
+                </li>
+                {% endif %}
+                <!-- Customization: User Account -->
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- NavBar -->

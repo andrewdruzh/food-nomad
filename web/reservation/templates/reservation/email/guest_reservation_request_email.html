@@ -1,0 +1,32 @@
+<h4>Hi {{ reservation.guest.first_name }},</h4>
+
+<p>Thank you for your reservation for the dinner <strong>"{{ reservation.dinner.name }}"</strong>.</p>
+
+{% if reservation.message_guest %}
+    <p>You included this message with your reservation:</p>
+    <p>{{ reservation.message_host }}</p>
+{% endif %}
+
+<p>These are the next steps: Your reservation request has been sent to {{ reservation.dinner.host.first_name }}. You can expect a confirmation within 24 hours.</p>
+<p>Get ready for an unforgettable event. Dinner at Food Nomad is more than just a meal; it's an experience to remember!</p>
+
+<br>
+
+<p>Please, mark your calendar for this special evening on {{ reservation.date }}.</p>
+
+<ul>
+    <li><strong>Event Name: </strong>{{ reservation.dinner.name }}</li>
+    <li><strong>Date: </strong>{{ reservation.date }}</li>
+    <li><strong>Time: </strong>{{ reservation.from_hour }} - {{ reservation.to_hour }}</li>
+
+    <li><strong>Host Name: </strong>{{ reservation.dinner.host.first_name }}</li>
+    <li><strong>Venue Address: </strong>{{ reservation.dinner.dining_venue.dining_venue.zip_code }}, {{ reservation.dinner.dining_venue.dining_venue.city }}</li>
+</ul>
+
+<p>If you have any questions or need to update your reservation, please contact us at contact@food-nomad.com.</p>
+
+<p>We are excited to have you as a guest!</p>
+
+<p>Talk later,</p>
+
+<p><strong>The Food Nomad Team</strong></p>

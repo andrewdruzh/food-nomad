@@ -1,0 +1,139 @@
+{% load widget_tweaks %}
+{% load i18n %}
+
+{% with WIDGET_ERROR_CLASS='is-invalid' %}
+<!-- Blog Post Form -->
+<form id="blog-post" method="POST" action="{{ request.path }}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <fieldset class="form-group">
+        <div class="row">
+            <div class="col-md-8 col-12">
+                <!-- Blog Content -->
+                <div class="row">
+                    <div class="col-lg-12 mb-3">
+                        <div class="form-floating">
+                            {% render_field blog_post_form.title class+="form-control" placeholder=blog_post_form.title.help_text %}
+                            <label for="{{ blog_post_form.title.id_for_label }}" class="form-label">{{ blog_post_form.title.label|title }}</label>
+                            <div class="invalid-feedback">{{ blog_post_form.title.errors|first }}</div>
+
+                            {% if blog_post_form.title.help_text %}
+                            <small>{{ blog_post_form.title.help_text }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12 mb-3">
+                        <div class="form-floating">
+                            {% render_field blog_post_form.subtitle class+="form-control" placeholder=blog_post_form.subtitle.help_text %}
+                            <label for="{{ blog_post_form.subtitle.id_for_label }}" class="form-label">{{ blog_post_form.subtitle.label|title }}</label>
+                            <div class="invalid-feedback">{{ blog_post_form.subtitle.errors|first }}</div>
+
+                            {% if blog_post_form.subtitle.help_text %}
+                            <small>{{ blog_post_form.subtitle.help_text }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12 mb-3">
+                        <div class="form-floating">
+                            {% render_field blog_post_form.content class+="form-control" placeholder=blog_post_form.content.help_text %}
+                            <div class="invalid-feedback">{{ course_form.content.errors|first }}</div>
+
+                            {% if blog_post_form.content.help_text %}
+                            <small>{{ blog_post_form.content.help_text }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Blog Content -->
+            <!-- Blog Settings -->
+            <div class="col-md-4 mt-md-0 col-12 mt-5">
+                <h5 class="border-bottom mb-3">{% translate "Settings" %}</h5>
+                <div class="row my-3 g-2">
+                    <div class="col-12">
+                        <div class="form-floating">
+                             <p class="form-label">{% translate "Blog language" %}: {{ blog_post_form.instance.get_language_display }}</p>
+                        </div>
+                       <div class="col-12">
+                            {% if blog_post_form.status.help_text %}
+                                <small>{{ blog_post_form.status.help_text }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-2">
+                    <div class="col-12">
+                        <div class="form-floating">
+                            {% render_field blog_post_form.status class+="form-select mb-3" aria-label="Floating label select" %}
+                             <label for="{{ blog_post_form.status.id_for_label }}" class="form-label">{{ blog_post_form.status.label|title }}</label>
+                        </div>
+                       <div class="col-12">
+                            {% if blog_post_form.status.help_text %}
+                                <small>{{ blog_post_form.status.help_text }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    {% if request.user.is_admin or request.user.is_superuser %}
+                    <h5 class="border-bottom mt-3">{% translate "Author" %}</h5>
+                        {% render_field blog_post_form.author class+="form-select mb-3" %}
+                    {% endif %}
+                    <h5 class="border-bottom mt-3">{% translate "Header Image" %}</h5>
+
+                    <div id="header-image"
+                         style="cursor: pointer;"
+                         hx-get="{% url 'hx-blog-upload-header-image' blog_post_form.instance.pk %}"
+                         hx-target="#modal-placeholder-xl"
+                         hx-trigger="click">
+                        {% include 'blog/partials/blog_post_render_header_image.html' with blog_post_form=blog_post_form %}
+
+                        {% render_field blog_post_form.header_image_orig class+='d-none' %}
+                        {% render_field blog_post_form.x %}
+                        {% render_field blog_post_form.y %}
+                        {% render_field blog_post_form.width %}
+                        {% render_field blog_post_form.height %}
+                    </div>
+
+                    <h5 class="border-bottom mt-5">{% translate "Tags" %}</h5>
+
+                    <div class="col-12">
+                        <div class="form-floating">
+                            {% render_field blog_post_form.tags class+="form-control" placeholder=blog_post_form.tags.help_text %}
+                            <label for="{{ blog_post_form.tags.id_for_label }}" class="form-label">{{ blog_post_form.tags.label|title }}</label>
+                            <div class="invalid-feedback">{{ blog_post_form.tags.errors|first }}</div>
+
+                            {% if blog_post_form.tags.help_text %}
+                            <small>{{ blog_post_form.tags.help_text }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <h5 class="border-bottom mt-5">{% translate "Meta Description" %}</h5>
+
+                    <div class="col-12">
+                        <div class="form-floating">
+                            {% render_field blog_post_form.meta_description class+="form-control" style="height:125px" placeholder=blog_post_form.meta_description.help_text %}
+                            <label for="{{ blog_post_form.meta_description.id_for_label }}" class="form-label">{{ blog_post_form.meta_description.label|title }}</label>
+                            <div class="invalid-feedback">{{ blog_post_form.meta_description.errors|first }}</div>
+
+                            {% if blog_post_form.meta_description.help_text %}
+                            <small>{{ blog_post_form.meta_description.help_text }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Blog Settings -->
+        </div>
+    </fieldset>
+</form>
+<!-- Blog Post Form -->
+{% endwith %}

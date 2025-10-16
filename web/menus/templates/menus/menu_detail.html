@@ -1,0 +1,45 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<!-- Menu summary -->
+<div id="modal-content-xl" class="modal-content">
+    <div class="row mb-5 border-bottom">
+        <div class="col mx-auto">
+            <h3 class="mb-3">{{ menu.name }}</h3>
+            <p class="lead mb-5">{{ menu.description }}</p>
+            <p class="lead mb-5">{{ menu.language }}</p>
+            {% if menu.pic_1x1 %}
+                <img src="{{ menu.pic_1x1.url }}" class="img-fluid shadow-sm" alt="Menu Image">
+            {% endif %}
+            <ul class="list-group">
+                <li class="list-group-item" title="scheduled days"><i class="bi bi-calendar-day"></i></li>
+                <li class="list-group-item" title="cost per person"><i class="bi bi-cash-coin"></i> CHF {{ menu.price }}</li>
+                <li class="list-group-item">{% for tag in menu.tags.all %}<i class="bi bi-hash"></i>{{ tag }} {% endfor %} </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Menu Summary -->
+    <div class="row">
+        <h4 class="mb-3">Courses</h4>
+    </div>
+
+    {% for menu_item in menu.menuitem_set.all %}
+        <div class="row mb-5">
+            <h5 class="mb-4 pb-2 border-bottom">{{ menu_item.get_course_type_display|title }}</h5>
+            <!-- Course Picture-->
+            <div class="col-4 col-lg-3">
+                <img src="{{ menu_item.course.coursepicture_set.first.pic_1x1.url }}" class="img-fluid rounded shadow-sm" alt="Course Image">
+            </div>
+            <!-- Course Description-->
+            <div class="col-8 col-lg-9">
+
+                <p class="lead">{{ menu_item.course.name }}</p>
+                <p class="">{{ menu_item.description }}</p>
+                <small>{% for tag in menu_item.course.tags.names %}<i class="bi bi-hash"></i>{{ tag }} {% endfor %}</small>
+            </div>
+        </div>
+    {% endfor %}
+    <!-- Menu Summary -->
+</div>
+{% endblock content %}

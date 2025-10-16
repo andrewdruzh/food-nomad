@@ -1,0 +1,103 @@
+{% load static %}
+{% load widget_tweaks %}
+{% load i18n %}
+
+{% load formset_tags %}
+
+<form method="POST" action="{{ request.path }}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <!-- Formset -->
+    <fieldset class="form-group">
+        <!-- Setup menu title & description -->
+        <div class="row">
+            <div class="col">
+                <h2 class="mb-5 mt-5 mt-lg-0 fw-light border-bottom">Menu</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                {% include 'menus/partials/menu_form.html' %}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <h4 class="mb-5 mt-5 mt-lg-0 fw-light border-bottom">Menu Pictures</h4>
+            </div>
+        </div>
+        <!-- Menu Pictures Galery -->
+        <div class="row row-cols-1 row-cols-md-2">
+            {% if menu_form.instance.menupicture_set.exists %}
+                {% for image in menu_form.instance.menupicture_set.all %}
+                    <div class="col">
+                        <img src="{{ image.pic_1x1.url }}" title="click to change" class="rounded img-fluid shadow-sm mb-5" alt="menu image"
+                             style="cursor: pointer;"
+                             hx-target="#modal-placeholder-xl"
+                             {% if menu_form.instance %}
+                                 hx-get="{% url 'upload-menu-picture' menu_form.instance.id %}"
+                             {% else %}
+                                 hx-get="{% url 'upload-menu-picture' 'None' %}"
+                             {% endif %}
+                             hx-trigger="click">
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col">
+                    <svg class="bd-placeholder-img bd-placeholder-img-lg img-fluid rounded shadow-sm" id="image-placeholder" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Responsive image" preserveAspectRatio="xMidYMid slice" focusable="false"
+                         style="cursor: pointer;"
+                         hx-target="#modal-placeholder-xl"
+                         {% if menu_form.instance %}
+                             hx-get="{% url 'upload-menu-picture' menu_form.instance.id %}"
+                         {% else %}
+                             hx-get="{% url 'upload-menu-picture' 'None' %}"
+                         {% endif %}
+                         hx-trigger="click">
+                        <title>click to change</title>
+                        <rect x="0" y="0" width="100%" height="100%" fill="#868e96"></rect>
+                        <text x="50%" y="50%" fill="#dee2e6" text-anchor="middle" alignment-baseline="middle">Menu Image</text>
+                    </svg>
+                </div>
+            {% endif %}
+        </div>
+        <!-- Menu Pictures Galery -->
+        <!-- Add/Update Courses -->
+        <div id="formset" data-formset-prefix="{{ menu_item_formset.prefix }}">
+            <div class="row my-5">
+                <div class="col-8">
+                    <!-- Setup menu title & description -->
+                    <h2 class="fw-light pb-3">Courses</h2>
+                </div>
+                <div class="col-4">
+                    <div class="btn-group d-flex justify-content-end">
+                        <!-- This button will add a new form when clicked -->
+                        <input class="btn btn-outline-primary" type="button" value="Add" data-formset-add>
+                        <button class="btn btn-outline-primary" type="button" hx-trigger="click" hx-get="{% url 'create-course-wizard' %}" hx-target="#modal-placeholder-xl">Create</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Space holder for formset -->
+            {{ menu_item_formset.management_form }}
+            <div data-formset-body>
+                    {% for menu_item_form in menu_item_formset %}
+                        {% include 'menus/partials/menu_item_form.html' with menu_item_form=menu_item_form %}
+                    {% endfor %}
+            </div>
+            <!-- Space holder for formset -->
+            <!-- The empty form template  -->
+            <script nonce="{{ request.csp_nonce }}" type="form-template" data-formset-empty-form>
+                {% escapescript %}
+                    <!-- Empty Course Formset-->
+                    {% include 'menus/partials/menu_item_form.html' with menu_item_form=menu_item_formset.empty_form %}
+                    <!-- Empty Course Formset-->
+                {% endescapescript %}
+            </script>
+            <!-- The empty form template  -->
+            <script src="{% static 'src/js/scripts/formset_js.js' %}"></script>
+        </div>
+        <!-- Add/Update Courses -->
+    </fieldset>
+    <!-- Formset -->
+    <div class="form-group">
+        <a href="{{ request.META.HTTP_REFERER }}" class="btn btn-outline-secondary mt-3">{% translate "Return" %}</a>
+        <button class="btn btn-primary mt-3" type="submit">{% translate "Save" %}</button>
+    </div>
+</form>

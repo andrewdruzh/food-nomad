@@ -1,0 +1,126 @@
+{% load i18n %}
+
+<!-- Sidebar: only on desktop -->
+<div id="sidebar" class="sidebar sidebar-collapsed d-none d-md-block p-0">
+    <div class="sidebar-shell">
+        <div class="sidebar-header">
+            {% include 'main/components/navigation/_brand_name.html' %}
+        </div>
+
+        <div class="sidebar-body">
+            <ul class="siteNav nav nav-pills flex-column">
+                <!-- Messaging / Inbox -->
+                <li class="nav-item">
+                    <button
+                       id="nav-messaging-tab"
+                       class="nav-link py-3 rounded-0"
+                       type="button"
+                       title="{% translate 'Messages' %}"
+                       data-bs-toggle="tab"
+                       hx-get="{% url 'load-inbox' %}"
+                       hx-target="#nav-sidebarContent"
+                       hx-trigger="click"
+                       hx-swap="innerHTML"
+                       aria-current="page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-envelope" viewBox="0 0 16 16">
+                          <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
+                        </svg>
+                        <span>{% translate "Inbox" %}</span>
+                    </button>
+                </li>
+                <!-- Manage Upcoming Events (as Host) -->
+                <li class="nav-item">
+                    <button
+                       id="nav-upcoming-events-host-tab"
+                       class="nav-link py-3 rounded-0"
+                       type="button"
+                       data-bs-toggle="tab"
+                       hx-get="{% url 'list-events-host' %}"
+                       hx-target="#nav-sidebarContent"
+                       hx-trigger="click"
+                       hx-swap="innerHTML"
+                       aria-current="page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-fork-knife" viewBox="0 0 16 16">
+                          <path d="M13 .5c0-.276-.226-.506-.498-.465-1.703.257-2.94 2.012-3 8.462a.5.5 0 0 0 .498.5c.56.01 1 .13 1 1.003v5.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5zM4.25 0a.25.25 0 0 1 .25.25v5.122a.128.128 0 0 0 .256.006l.233-5.14A.25.25 0 0 1 5.24 0h.522a.25.25 0 0 1 .25.238l.233 5.14a.128.128 0 0 0 .256-.006V.25A.25.25 0 0 1 6.75 0h.29a.5.5 0 0 1 .498.458l.423 5.07a1.69 1.69 0 0 1-1.059 1.711l-.053.022a.92.92 0 0 0-.58.884L6.47 15a.971.971 0 1 1-1.942 0l.202-6.855a.92.92 0 0 0-.58-.884l-.053-.022a1.69 1.69 0 0 1-1.059-1.712L3.462.458A.5.5 0 0 1 3.96 0z"/>
+                        </svg>
+                        <span>{% translate "Upcoming Events" %}</span>
+                    </button>
+                </li>
+                <!-- Manage Reservations (as Guest) -->
+                <li class="nav-item">
+                    <button
+                       id="nav-reservation-guest-tab"
+                       class="nav-link py-3 rounded-0"
+                       type="button"
+                       data-bs-toggle="tab"
+                       hx-get="{% url 'list-reservations-guest' %}"
+                       hx-target="#nav-sidebarContent"
+                       hx-trigger="click"
+                       hx-swap="innerHTML">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-calendar-day" viewBox="0 0 16 16">
+                          <path d="M4.684 11.523v-2.3h2.261v-.61H4.684V6.801h2.464v-.61H4v5.332zm3.296 0h.676V8.98c0-.554.227-1.007.953-1.007.125 0 .258.004.329.015v-.613a2 2 0 0 0-.254-.02c-.582 0-.891.32-1.012.567h-.02v-.504H7.98zm2.805-5.093c0 .238.192.425.43.425a.428.428 0 1 0 0-.855.426.426 0 0 0-.43.43m.094 5.093h.672V7.418h-.672z"/>
+                          <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
+                        </svg>
+                        <span>{% translate "Reservations" %}</span>
+                    </button>
+                </li>
+                <!-- Manage Creations (as Host) -->
+                <li class="nav-item">
+                    <button
+                       id="nav-creations-tab"
+                       class="nav-link py-3 rounded-0"
+                       type="button"
+                       data-bs-toggle="tab"
+                       hx-get="{% url 'manage-creations' %}"
+                       hx-target="#nav-sidebarContent"
+                       hx-trigger="click"
+                       hx-swap="innerHTML">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-cloud-fog" viewBox="0 0 16 16">
+                              <path d="M3 13.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m10.405-9.473a5.001 5.001 0 0 0-9.499-1.004A3.5 3.5 0 1 0 3.5 12H13a3 3 0 0 0 .405-5.973M8.5 3a4 4 0 0 1 3.976 3.555.5.5 0 0 0 .5.445H13a2 2 0 0 1 0 4H3.5a2.5 2.5 0 1 1 .605-4.926.5.5 0 0 0 .596-.329A4 4 0 0 1 8.5 3"/>
+                            </svg>
+                        <span>{% translate "Kitchen" %}</span>
+                    </button>
+                </li>
+                {% if request.user.is_admin %}
+                    <li class="nav-item">
+                        <button
+                           id="nav-blog-post-tab"
+                           class="nav-link py-3 rounded-0"
+                           type="button"
+                           data-bs-toggle="tab"
+                           hx-get="{% url 'manage-blog-posts' %}"
+                           hx-target="#nav-sidebarContent"
+                           hx-trigger="click"
+                           hx-swap="innerHTML">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-file-earmark-richtext" viewBox="0 0 16 16">
+                              <path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5z"/>
+                              <path d="M4.5 12.5A.5.5 0 0 1 5 12h3a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5m0-2A.5.5 0 0 1 5 10h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5m1.639-3.708 1.33.886 1.854-1.855a.25.25 0 0 1 .289-.047l1.888.974V8.5a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V8s1.54-1.274 1.639-1.208M6.25 6a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5"/>
+                            </svg>
+                            <span>{% translate "Manage Blog Posts" %}</span>
+                        </button>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+
+        <!-- Fixed visible footer (profile section) -->
+        <div class="sidebar-footer">
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#"
+                 id="navbarDropdown" role="button">{{ request.user.first_name }}</a>
+              <ul aria-labelledby="navbarDropdown" class="dropdown-menu">
+                <li><a class="dropdown-item" href="{% url 'user-profile-cockpit' %}">{% translate "Profile" %}</a></li>
+                <li><a class="dropdown-item" title="Manage events and reservations" href="{% url 'dining-room-control-center' %}">{% translate "Dining Room" %}</a></li>
+
+                {% if request.user.is_admin %}
+                  <li><a class="dropdown-item" href='/{{ ADMIN_URL }}'>{% translate "Admin Page" %}</a></li>
+                {% endif %}
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="{% url 'logout' %}">{% translate "Logout" %}</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+    </div>
+</div>

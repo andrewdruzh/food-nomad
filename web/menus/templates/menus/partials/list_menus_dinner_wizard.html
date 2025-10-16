@@ -1,0 +1,121 @@
+<div class="">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 my-3 justify-content-start">
+        {% for menu in user_menus %}
+            <div class="col g-5 g-md-3 g-lg-4">
+                {% if menu %}
+                    {% include 'menus/partials/menu_listing_dinner_wizard.html' with menu=menu show_edit_button=show_edit_button %}
+                {% else %}
+                    <p>no menus... please add one</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script nonce="{{ request.csp_nonce }}">
+$(function() {
+    const cardClassesSelected = 'selected border border-bottom-0 border-top-0 border-5 border-primary'
+
+    // When page loads, all the <select> elements within the data-formset-form elements are selected
+    // The respective cards are found and marked as selected.
+    var selectFields = $('[data-formset-form] select');
+
+    // Loop through each select element
+    selectFields.each(function(index, selectElement) {
+        // Get the selected option's value for each select field
+        var selectedValue = $(selectElement).val();
+        var badge = $('<span>', {
+            class: 'badge bg-primary text-third',
+            text: 'selected'
+        });
+
+        // Add the course-id to the value attribute, so it can be deleted by clicking on the card
+        $(selectElement).attr("value", selectedValue);
+
+        // Output the selected value (you can use it as needed)
+        var $card = $('[data-course-id=' + selectedValue + ']');
+
+        // Card is not selected, mark it as selected
+        $card.addClass(cardClassesSelected);
+        $card.append(badge);
+
+        console.log("Selected value for select " + index + ": " + selectedValue);
+        console.log("print card: " + $card);
+
+        // Position the badge to the top right corner
+        badge.css({
+            position: 'absolute',
+            top: '0',
+            right: '0'
+        });
+    });
+
+  // By clicking on a card, a menu is added or removed to a dinner.
+  $('.card').on('click', function() {
+    var $card = $(this);
+    var courseId = $card.data('course-id'); // Assuming you have a data attribute for course id
+    var badge = $('<span>', {
+        class: 'badge bg-primary text-third',
+        text: 'selected'
+    });
+
+    // Check if the card is selected
+    if ($card.hasClass('selected')) {
+      // Card is already selected, unselect it and remove the formset item
+      $card.removeClass(cardClassesSelected);
+
+      // Remove the badge element
+      var badge = $card.find('.badge');
+      badge.remove();
+
+      // remove hidden formset element
+      var $formset = $('[data-formset-body]');
+      var elements = $formset.find('[value="' + courseId + '"]');
+
+      elements.siblings('button[data-formset-delete-button]').trigger('click');
+      console.log("log closest element: " + elements.closest('[data-formset-form]'))
+      // Trigger a click event on the hidden button to remove the formset item
+      // $('[data-formset-delete-button]').trigger('click');
+    } else {
+        // Card is not selected, mark it as selected
+        $card.addClass(cardClassesSelected);
+
+        $card.append(badge)
+        // Position the badge to the top right corner
+        badge.css({
+            position: 'absolute',
+            top: '0',
+            right: '0'
+        });
+
+        var $formset = $('#formset');
+        var idxLastFormAdded = $formset.find('input[name$="-TOTAL_FORMS"]').val();
+        var formsetPrefix = $formset.attr('data-formset-prefix');
+        var formsetIdentifier = ("id_" + formsetPrefix + "-" + idxLastFormAdded + "-")
+
+        // Trigger a click event on the hidden button to add the formset item
+        $('[data-formset-add]').trigger('click');
+
+        var $menuItemCourseId = $('#' + formsetIdentifier + 'menu')
+        $menuItemCourseId.val(courseId)
+        $menuItemCourseId.attr("value", courseId)
+    }
+  });
+
+  // Add click event handler for the hidden formset add button
+  $('[data-formset-add]').on('click', function(event, courseId) {
+    // Add your code to create a new formset item and populate it with courseId
+    // For example, you can use AJAX to add the item to the formset
+    // You'll need to implement this part based on your specific Django setup
+    console.log('Add formset item for course ID:', courseId);
+  });
+
+  // Add click event handler for the hidden formset remove button
+  $('[data-formset-delete-button]').on('click', function(event, courseId) {
+    // Add your code to remove the formset item associated with courseId
+    // For example, you can use AJAX to remove the item from the formset
+    // You'll need to implement this part based on your specific Django setup
+    console.log('Remove formset item for course ID:', courseId);
+  });
+});
+</script>

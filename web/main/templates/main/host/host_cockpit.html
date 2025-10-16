@@ -1,0 +1,140 @@
+{% extends 'main/base.html' %}
+{% load widget_tweaks %}
+{% load i18n %}
+
+{% block content %}
+<div class="container rounded bg-light">
+    <div class="row">
+        <!-- Main Column left (account) -->
+        <div class="col-lg-2 border-end">
+            <div class="d-flex flex-column align-items-center text-center p-3 py-5">
+                <img class="rounded-circle mt-5 img-fluid" width="150px" src="{{ request.user.userprofile.pic_200.url }}">
+                <span class="font-weight-bold">{{ request.user.full_name }}</span>
+                <span class="text-black-50">{{ request.user.email }}</span>
+                <span> </span>
+            </div>
+        </div>
+        <!-- Main Column left (account) -->
+
+        <!-- Main Column right -->
+        <div class="col-lg-10">
+            <!-- Nav Tabs -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="p-md-1 p-lg-3">
+                        <nav>
+                            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                <!-- Dinner Tab -->
+                                <button id="nav-dinners-tab"
+                                        class="nav-link active"
+                                        data-bs-toggle="tab"
+                                        hx-get="{% url 'list-dinners-as-table' %}"
+                                        hx-target="#nav-tabContent"
+                                        hx-trigger="load, click, dinnerChanged from:body"
+                                        hx-swap="innerHTML"
+                                        type="button"
+                                        role="tab"
+                                        aria-controls="nav-dinners"
+                                        aria-selected="false">
+                                    Dinners
+                                </button>
+                                <!-- Dinner Tab -->
+
+                                <!-- Reservation Host Tab -->
+                                <button id="nav-reservation-tab"
+                                        class="nav-link"
+                                        data-bs-toggle="tab"
+                                        hx-get="{% url 'list-events-host' %}"
+                                        hx-target="#nav-tabContent"
+                                        hx-trigger="click"
+                                        hx-swap="innerHTML"
+                                        type="button"
+                                        role="tab"
+                                        aria-controls="nav-reservation-host"
+                                        aria-selected="false">
+                                    Reservations Host
+                                </button>
+                                <!-- Reservation Host Tab -->
+
+                                <!-- Reservation Guest Tab -->
+                                <button id="nav-reservation-guest-tab"
+                                        class="nav-link"
+                                        data-bs-toggle="tab"
+                                        hx-get="{% url 'list-reservations-guest' %}"
+                                        hx-target="#nav-tabContent"
+                                        hx-trigger="click"
+                                        hx-swap="innerHTML"
+                                        type="button"
+                                        role="tab"
+                                        aria-controls="nav-reservation-guest"
+                                        aria-selected="false">
+                                    {% translate "My Reservations" %}
+                                </button>
+                                <!-- Reservation Guest Tab -->
+
+                                <!-- Venues Tab -->
+                                <button class="nav-link"
+                                        id="nav-venue-tab"
+                                        hx-get="{% url 'manage-venues' %}"
+                                        hx-target="#nav-tabContent"
+                                        hx-trigger="click"
+                                        hx-swap="innerHTML"
+                                        data-bs-toggle="tab"
+                                        data-bs-target="#nav-venue"
+                                        type="button" role="tab"
+                                        aria-controls="nav-venue"
+                                        aria-selected="false">{% translate "Venues" %}</button>
+                                <!-- Venues Tab -->
+
+                                <!-- Creations Tab -->
+                                <button id="nav-creations-tab"
+                                        class="nav-link"
+                                        data-bs-toggle="tab"
+                                        hx-get="{% url 'manage-creations' %}"
+                                        hx-target="#nav-tabContent"
+                                        hx-trigger="click"
+                                        hx-swap="innerHTML"
+                                        type="button"
+                                        role="tab"
+                                        aria-controls="nav-creations"
+                                        aria-selected="false">{% translate "Creations" %}
+                                </button>
+                                <!-- Creations Tab -->
+
+
+                                <!-- Settings Tab -->
+                                <button id="nav-manage-all-tab"
+                                        class="nav-link"
+                                        data-bs-toggle="tab"
+                                        hx-get="{% url 'manage-all' %}"
+                                        hx-target="#nav-tabContent"
+                                        hx-trigger="click"
+                                        hx-swap="innerHTML"
+                                        type="button"
+                                        role="tab"
+                                        aria-controls="nav-manage-all"
+                                        aria-selected="false">{% translate "Manage All" %}
+                                </button>
+                                <!-- Settings Tab -->
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <!-- Nav Tabs -->
+
+            <!-- NavTab content -->
+            <div class="row">
+                <div class="tab-content" id="nav-tabContent">
+                    <!-- Default Page -->
+                    {% include 'dinner/partials/_list_dinners_as_table.html' with dinners=dinners %}
+                    <!-- Default Page -->
+                </div>
+            </div>
+            <!-- NavTab content -->
+        </div>
+        <!-- Main Column right -->
+    </div>
+
+</div>
+{% endblock content %}

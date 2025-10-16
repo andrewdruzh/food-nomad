@@ -1,0 +1,8 @@
+{% if request.user.userprofile.pic_1x1 %}
+<img id="profile-picture" class="rounded-circle mt-5 img-fluid shadow-sm"
+                             style="cursor: pointer;"
+                             src="{{ request.user.userprofile.pic_1x1.url }}"
+                             hx-get="{% url 'hx-upload-profile-picture' %}"
+                             hx-target="#modal-placeholder-xl"
+                             hx-trigger="click">
+{% endif %}

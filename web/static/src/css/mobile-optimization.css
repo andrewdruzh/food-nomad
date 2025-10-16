@@ -1,0 +1,196 @@
+/* Mobile-First Responsive Design for Menu Wizard */
+/* Complementary styles to Bootstrap for enhanced mobile optimization */
+
+/* Minimal custom properties - using Bootstrap variables where possible */
+:root {
+    --menu-wizard-transition: 0.15s ease-in-out;
+}
+
+/* Menu Wizard specific: Nav tabs improvements */
+#nav-tab.nav-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+/* Menu Wizard specific: Tab with close button spacing */
+#nav-tab .nav-link {
+    position: relative;
+    padding-right: 2rem;
+}
+
+#nav-tab .nav-link .tab-title {
+    margin-right: 0.5rem;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Menu Wizard specific: Close button in tabs */
+#nav-tab .nav-link .btn-close-sm {
+    position: absolute;
+    top: 50%;
+    right: 0.25rem;
+    transform: translateY(-50%);
+    z-index: 10;
+    opacity: 0.7;
+    transition: opacity var(--menu-wizard-transition);
+}
+
+#nav-tab .nav-link:hover .btn-close-sm {
+    opacity: 1;
+}
+
+/* Drag and drop styles - using Bootstrap variables */
+.sortable-ghost {
+    opacity: 0.4;
+    background: var(--bs-light, #f8f9fa);
+    border: 2px dashed var(--bs-secondary, #6c757d);
+    border-radius: var(--bs-border-radius, 0.375rem);
+    transition: all var(--menu-wizard-transition);
+}
+
+.sortable-chosen {
+    cursor: grabbing;
+    transform: scale(1.02);
+    box-shadow: var(--bs-box-shadow, 0 0.5rem 1rem rgba(0, 0, 0, 0.15));
+    z-index: 1000;
+    transition: all var(--menu-wizard-transition);
+}
+
+.sortable-drag {
+    opacity: 0.8;
+    transform: rotate(2deg) scale(1.05);
+    box-shadow: var(--bs-box-shadow-lg, 0 1rem 3rem rgba(0, 0, 0, 0.175));
+    z-index: 1001;
+    transition: all var(--menu-wizard-transition);
+}
+
+.sortable-fallback {
+    display: none;
+}
+
+/* Dragging state */
+body.is-dragging {
+    user-select: none;
+    cursor: grabbing;
+}
+
+body.is-dragging * {
+    cursor: grabbing;
+}
+
+/* Drag handle */
+.sortable-handle {
+    cursor: grab;
+    transition: background-color var(--menu-wizard-transition);
+}
+
+.sortable-handle:hover {
+    background-color: var(--bs-light, #f8f9fa);
+}
+
+.sortable-handle:active {
+    cursor: grabbing;
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+    /* Menu Wizard tabs: horizontal scroll on mobile */
+    #nav-tab.nav-tabs {
+        flex-wrap: nowrap;
+    }
+    
+    /* Touch-friendly minimum size for touch targets */
+    #nav-tab .nav-link {
+        min-height: 44px;
+    }
+    
+    /* Close button for mobile */
+    #nav-tab .nav-link .btn-close-sm {
+        right: 0.125rem;
+        opacity: 0.8;
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+    
+    #nav-tab .nav-link:active .btn-close-sm {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.1);
+    }
+    
+    /* Prevent zoom on iOS when focusing on input - Menu Wizard only */
+    #nav-tab ~ #nav-tabContent .form-control,
+    #nav-tab ~ #nav-tabContent .form-select {
+        font-size: 16px;
+    }
+    
+    /* Button group for mobile (if needed) */
+    .btn-group-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+    
+    .btn-group-mobile .btn {
+        width: 100%;
+    }
+}
+
+/* Tablet adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+    #nav-tab .nav-link .btn-close-sm {
+        right: 0.25rem;
+        opacity: 0.6;
+    }
+    
+    #nav-tab .nav-link:hover .btn-close-sm {
+        opacity: 1;
+    }
+}
+
+/* Desktop enhancements */
+@media (min-width: 1025px) {
+    #nav-tab .nav-link .btn-close-sm {
+        right: 0.375rem;
+        opacity: 0.5;
+    }
+    
+    #nav-tab .nav-link:hover .btn-close-sm {
+        opacity: 1;
+    }
+}
+
+/* Accessibility - Bootstrap already has these styles, keeping only specific ones */
+
+/* Reduced motion - for drag and drop */
+@media (prefers-reduced-motion: reduce) {
+    .sortable-ghost,
+    .sortable-drag,
+    .sortable-chosen {
+        transition: none;
+        animation: none;
+        transform: none;
+    }
+}
+
+/* Landscape orientation for Menu Wizard tabs */
+@media (max-width: 768px) and (orientation: landscape) {
+    #nav-tab.nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+    
+    #nav-tab.nav-tabs::-webkit-scrollbar {
+        height: 4px;
+    }
+    
+    #nav-tab.nav-tabs::-webkit-scrollbar-track {
+        background: var(--bs-light, #f8f9fa);
+    }
+    
+    #nav-tab.nav-tabs::-webkit-scrollbar-thumb {
+        background: var(--bs-secondary, #6c757d);
+        border-radius: 2px;
+    }
+}

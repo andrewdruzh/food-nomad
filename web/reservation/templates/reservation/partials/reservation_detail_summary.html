@@ -1,0 +1,96 @@
+<div class="row mb-3">
+    <div class="row border-bottom mb-2">
+        <div class="col-12">
+            <h1 class="mb-4">{{ form.instance.dinner.name }}</h1>
+        </div>
+    </div>
+    <!-- Reservation Overview -->
+    <div class="col">
+        <!-- Guest Info -->
+        <div class="row border-bottom">
+            {% if request.user == form.instance.guest %}
+                <p class="lead">Host</p>
+            {% elif request.user == form.instance.dinner.host %}
+                <p class="lead">Guests</p>
+            {% endif %}
+            <!-- Profile image -->
+            <div class="col-12 col-md-2">
+                {% if request.user == form.instance.dinner.host %}
+                    {% if form.instance.guest.userprofile.pic_1x1.url %}
+                        <img src="{{ form.instance.guest.userprofile.pic_1x1.url }}" width="150px" class="shadow rounded img-fluid mb-3" alt="guest profile picture">
+                        <p>{{ form.instance.guest.full_name }}</p>
+                    {% endif %}
+                {% elif request.user == form.instance.guest %}
+                    <img src="{{ form.instance.dinner.host.userprofile.pic_1x1.url }}" width="150px" class="img-fluid mb-3" alt="host profile picture">
+                    <p>{{ form.instance.dinner.host.full_name }}</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="row border-bottom">
+            <p class="lead">Location</p>
+            <div class="col-3">
+                <i class="bi bi-person-vcard"></i>
+            </div>
+
+            <div class="col-9">
+                {% if form.instance.confirmation_status == 1 %}
+                    <p>{{ form.instance.dinner.dining_venue.dining_venue.full_address }}</p>
+                {% else  %}
+                    <p>{{ form.instance.dinner.dining_venue.dining_venue.zip_code }} {{ form.instance.dinner.dining_venue.dining_venue.city }}, {{ form.instance.dinner.dining_venue.dining_venue.country.name }} }}</p>
+                {% endif  %}
+            </div>
+        </div>
+        <!-- Dinner Date -->
+        <div class="row">
+            <p class="lead">Schedule</p>
+            <div class="col-3">
+                <i class="bi bi-calendar"></i>
+            </div>
+            <div class="col-9">
+                <p>{{ form.instance.date|date:"d M Y" }}</p>
+            </div>
+        </div>
+        <!-- Dinner Time -->
+        <div class="row border-bottom">
+            <div class="col-3">
+                <i class="bi bi-clock"></i>
+            </div>
+            <div class="col-9">
+                <p>{{ schedule.from_hour }} - {{ schedule.to_hour }}</p>
+            </div>
+        </div>
+        <!-- Price & Payment-->
+        <div class="row">
+            <p class="lead">Price & Payment</p>
+            <div class="col-3">
+                <i class="bi bi-cash-coin"></i>
+            </div>
+            <div class="col-9">
+                <p>CHF {{ form.instance.net_price }}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-3">
+                <label class="form-check-label" for="dinnerPaid">Paid</label>
+            </div>
+            <div class="col-9">
+                <input class="form-check-input" type="checkbox" value="" id="dinnerPaid" {% if form.instance.paid %}checked{% endif %} disabled>
+            </div>
+        </div>
+        <div class="row border-bottom">
+            <div class="col-3">
+                <p>Payment Method</p>
+            </div>
+            <div class="col-9">
+                {{ form.instance.payment_method }}
+            </div>
+        </div>
+        <!-- Reserved Menu -->
+        <div class="row">
+            <p class="lead">Menu</p>
+            {% for dining_menu in form.instance.dinner.dining_menu.all %}
+                {% include 'menus/partials/menu_detail_presentation.html' with menu=dining_menu %}
+            {% endfor %}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+<div id="modal-content-xl" class="modal-content" xmlns="http://www.w3.org/1999/html">
+    <div class="modal-header bg-light">
+        <h5 class="modal-title">{{ dinner.name }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+        {% if method == 'detail' %}
+            {% include 'dinner/partials/dinner_detail.html' %}
+        {% elif method == 'create' %}
+        {% elif method == 'delete' %}
+        {% elif method == 'update' %}
+            {% include 'dinner/partials/update_dinner.html' %}
+        {% endif %}
+    </div>
+
+    <div class="modal-footer">
+        <div class="btn-group">
+            <button type="button" class="btn btn-outline-primary" hx-trigger="click" hx-target="#modal-placeholder-xl" hx-get="{% url 'update-dinner-wizard' dinner.id %}">Edit</button>
+            <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal" aria-label="Close">Close</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,98 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="d-flex align-items-start">
+        <div class="col-2 pt-5 border-end me-sm-2 me-lg-3">
+            <div aria-orientation="vertical" class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist">
+                <button aria-controls="v-pills-dinner" aria-selected="false" class="nav-link active" data-bs-target="#v-pills-dinner"
+                        data-bs-toggle="pill" id="v-pills-dinner-tab" role="tab" type="button">
+                Setup Dinner
+                </button>
+
+                <button aria-controls="v-pills-venue" aria-selected="false" class="nav-link" data-bs-target="#v-pills-venue"
+                        data-bs-toggle="pill" id="v-pills-venue-tab" role="tab" type="button">
+                Setup Venue
+                </button>
+
+                <button aria-controls="v-pills-courses" aria-selected="false" class="nav-link" data-bs-target="#v-pills-courses"
+                        data-bs-toggle="pill" id="v-pills-courses-tab" role="tab" type="button">
+                Create Menus
+                </button>
+
+                <button aria-controls="v-pills-listmenus" aria-selected="true" class="nav-link" data-bs-target="#v-pills-listmenus"
+                        data-bs-toggle="pill" id="v-pills-listmenus-tab" role="tab" type="button"
+                        hx-target="#v-pills-listmenus"
+                        hx-get="{% url 'list-menus' %}"
+                        hx-swap="beforeend"
+                        hx-trigger="click once">
+                Manage Menus
+                </button>
+
+
+                <button aria-controls="v-pills-diningtable" aria-selected="true" class="nav-link" data-bs-target="#v-pills-diningtable"
+                        data-bs-toggle="pill" id="v-pills-diningtable-tab" role="tab" type="button">
+                Add Dining Table
+                </button>
+
+                <button aria-controls="v-pills-menu" aria-selected="false" class="nav-link" data-bs-target="#v-pills-menu"
+                        data-bs-toggle="pill" id="v-pills-menu-tab" role="tab" type="button">
+                Manage Courses
+                </button>
+            </div>
+        </div>
+        <div class="col-10">
+            <div class="tab-content" id="v-pills-tabContent">
+                <div aria-labelledby="v-pills-dinner-tab" class="tab-pane fade show active" id="v-pills-dinner" role="tabpanel">
+                    <!-- Setup Dinner -->
+
+                </div>
+
+                <div aria-labelledby="v-pills-venue-tab" class="tab-pane fade" id="v-pills-venue" role="tabpanel">
+
+                    <!-- Manage Venue !!! NOT WORKING YET !!!-->
+                    {% if dining_venues %}
+                        {% for venue in dining_venues %}
+                            <div>
+                                <p>{{ venue.dining_venue }}</p>
+                                <p>{{ venue.description }}</p>
+                                <p>{{ venue.get_status_display }}</p>
+                            </div>
+                        {% endfor %}
+                    <div>
+                        <button class="btn btn-primary">{% translate "Add new" %}</button>
+                    </div>
+                    {% else %}
+                        {% include 'dining_table/dining_venue/dining_venue_form.html' %}
+                    {% endif %}
+                </div>
+
+                <div aria-labelledby="v-pills-courses-tab" class="tab-pane fade" id="v-pills-courses" role="tabpanel">
+                    <!-- Manage Menus -->
+                    {% include 'menus/partials/menu_form.html' %}
+                </div>
+
+                <div aria-labelledby="v-pills-listmenus-tab" class="tab-pane fade" id="v-pills-listmenus"
+                     role="tabpanel">
+                    <!-- Setup Dining Table -->
+
+                </div>
+
+                <div aria-labelledby="v-pills-diningtable-tab" class="tab-pane fade" id="v-pills-diningtable"
+                     role="tabpanel">
+                    <!-- Setup Dining Table -->
+                    {% include 'dining_table/create_dining_table.html' %}
+                </div>
+
+
+                <div aria-labelledby="v-pills-menu-tab" class="tab-pane fade" id="v-pills-menu" role="tabpanel">
+                    <!-- Manage Menus -->
+                    {% include 'menus/partials/list_menus.html' %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

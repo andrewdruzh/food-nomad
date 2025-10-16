@@ -1,0 +1,61 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<!-- header -->
+<div class="row d-flex justify-content-center">
+    <div class="row mt-5 mb-4">
+        <div class="col-12 col-lg-8">
+            <h1 class="fw-light mb-3">{{ blog_post.title }}</h1>
+            <h3 class="fw-light">{{ blog_post.subtitle }}</h3>
+            <figcaption class="blockquote-footer mt-3">{% translate "By" %} {{ blog_post.author.first_name }} / {% translate "Reading time" %}: {% widthratio blog_post.content|wordcount 225 1 %} {% translate "Minutes" %}</figcaption>
+            {% for tag in blog_post.tags.all %}
+                <span class="badge bg-secondary">{{ tag }}</span>
+            {% endfor %}
+        </div>
+    </div>
+    <!-- header -->
+
+    <div class="row">
+        <div class="col-12 col-lg-8">
+            {% if blog_post.header_image_resized %}
+            <img src="{{ blog_post.header_image_resized.url }}" alt="Image" class="mb-5 img-fluid rounded shadow-sm">
+            {% endif %}
+
+            {{ blog_post.content|safe }}
+
+            <h2 class="fw-light mb-3 mt-5"><small>{% translate "Explore more stories..." %}</small></h2>
+
+            <div class="row row-cols-1 row-cols-md-2 mb-5">
+                {% for blog_post in other_blog_posts %}
+                    <div class="col mb-4">
+                        {% include 'blog/partials/blog_listing.html' with blog_post=blog_post %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if blog_post.published_on %}
+                <small class="text-muted">{{ blog_post.published_on }}</small>
+            {% else %}
+                <small class="text-muted">{{ blog_post.updated_on|date:'d.m.Y' }}</small>
+            {% endif %}
+            <small class="text-muted">by {{ blog_post.author.first_name }}</small>
+
+
+            {% if blog_post.author == request.user or request.user.staff %}
+                <a href="{% url 'update-blog-post' blog_post.id %}" class="btn btn-sm btn-outline-success">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                <button
+                   class="btn btn-sm btn-outline-danger"
+                   hx-target="#modal-placeholder"
+                   hx-get="{% url 'delete-blog-post' blog_post.id %}"
+                   hx-trigger="click">
+                    <i class="bi bi-trash3"></i>
+                </button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock content %}

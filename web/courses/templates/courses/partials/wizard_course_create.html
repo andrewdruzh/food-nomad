@@ -1,0 +1,75 @@
+{% load widget_tweaks %}
+{% load i18n %}
+
+<!-- Setup course title & description -->
+<div id="modal-content-xl" class="modal-content" xmlns="http://www.w3.org/1999/html">
+    <div class="modal-header bg-light">
+        {% if action == 'UPDATE' %}
+            <h5 class="modal-title">Update Course</h5>
+        {% elif action == 'POST' %}
+            <h5 class="modal-title">Create Course</h5>
+        {% endif %}
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="row justify-content-center">
+            <div class="row">
+                <!-- Menu column -->
+                <div class="col-lg-1 col-md-2 mb-3">
+                    <ul class="nav nav-pills nav-fill nav-flush flex-md-column flex-sm-row mb-auto text-center">
+                      <li class="nav-item">
+                          {% if action == 'UPDATE' %}
+                            <button class="nav-link active py-3 border-bottom rounded-0"
+                                    hx-target="#hx-placeholder"
+                                    hx-get="{% url 'update-course' course.id %}"
+                                    hx-trigger="load, click"
+                                    aria-current="page" data-bs-toggle="tooltip" data-bs-placement="right" aria-label="Course" data-bs-original-title="Course">
+                                <i class="bi bi-cup-hot-fill"></i>
+                            </button>
+                          {% elif action == 'POST' %}
+                            <button class="nav-link active py-3 border-bottom rounded-0"
+                                    hx-target="#hx-placeholder"
+                                    hx-get="{% url 'create-course' %}"
+                                    hx-trigger="load, click"
+                                    aria-current="page" data-bs-toggle="tooltip" data-bs-placement="right" aria-label="Course" data-bs-original-title="Course">
+                                <i class="bi bi-cup-hot-fill"></i>
+                            </button>
+                          {% endif %}
+
+                      </li>
+                      <li class="nav-item">
+                        <button class="nav-link py-3 border-bottom rounded-0 {% if not course.id %}disabled{% endif %}"
+                                hx-target="#hx-placeholder"
+                                hx-get="{% url 'upload-course-picture' 'None' %}"
+                                hx-trigger="click"
+                                data-bs-toggle="tooltip" data-bs-placement="right" aria-label="Course Images" data-bs-original-title="Course Images">
+                            <i class="bi bi-image-fill"></i>
+                        </button>
+                      </li>
+                    </ul>
+                </div>
+                <!-- Form column -->
+                <div class="col-lg-11 col-md-10">
+                    <div id="hx-placeholder" class="">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button class="btn btn-outline-primary" form="form-group" type="submit">{% translate "Save" %}</button>
+    </div>
+</div>
+
+<script nonce="{{ request.csp_nonce }}">
+    <!-- activate nav item -->
+    $(function () {
+        $(".nav-link").on('click', function () {
+            $('.active').removeClass('active')
+            $(this).addClass('active')
+        });
+    });
+</script>

@@ -1,0 +1,287 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% load i18n %}
+{% load widget_tweaks %}
+
+{% block javascript_head %}
+    <script src="{% static 'src/js/scripts/toggle_formfield.js' %}"></script>
+    <script src="{% static 'js/jquery.formset.js' %}"></script>
+    {{ wizard.form.media }}
+{% endblock javascript_head %}
+
+{% block javascript_body %}
+    <script src="{% static 'src/js/scripts/custom_select2_search_filed.js' %}"></script>
+    
+    <!-- Load MenuWizard modules in correct order -->
+    <script src="{% static 'src/js/modules/MenuWizard/TabManager.js' %}"></script>
+    <script src="{% static 'src/js/modules/MenuWizard/DragDropManager.js' %}"></script>
+    <script src="{% static 'src/js/modules/MenuWizard/CropperManager.js' %}"></script>
+    <script src="{% static 'src/js/modules/MenuWizard/MenuWizard.js' %}"></script>
+    
+    <!-- Initialize MenuWizard with unified initialization -->
+    <script src="{% static 'src/js/modules/MenuWizard/init.js' %}"></script>
+{% endblock javascript_body %}
+
+{% block content %}
+{% load formset_tags %}
+{% with WIDGET_ERROR_CLASS='is-invalid' %}
+<div class="container">
+    <div class="row my-2 p-0 shadow-sm rounded">
+        <!-- col 1 // Navbar -->
+        <div class="col-12">
+            <div class="row">
+                <div class="d-flex flex-column flex-shrink-0 p-3">
+                    <div class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none">
+                        {% if wizard.steps.current == 'menu_form' or wizard.steps.current == 'menu_item_formset' %}
+                          <h1 class="fw-light">Create Menu</h1>
+                        {% else %}
+                          <h1 class="fw-light">{% translate "Setup Dinner" %}</h1>
+                        {% endif %}
+                    </div>
+                    <hr>
+                    <nav>
+                        <ul class="nav nav-pills flex-row mb-auto">
+                            {% if wizard.steps.current == 'menu_form' or wizard.steps.current == 'menu_item_formset' %}
+                                {% for form_name, step_name in menu_step_titles.items %}
+                                    <li class="nav-item">
+                                        <button name="wizard_goto_step" type="submit" value="{{ form_name }}"
+                                                form="wizard-form"
+                                                class="nav-link btn btn-link rounded-0
+                                                {% if wizard.steps.current == form_name %}text-third active{% endif %}
+                                                {% if not update %}
+                                                    {% if form_name not in completed_steps %}disabled{% endif %}
+                                                {% endif %}"
+                                                aria-current="page">
+                                            {{ step_name|title }}
+                                        </button>
+                                    </li>
+                                {% endfor %}
+                            {% else %}
+                                {% for form_name, step_name in dinner_step_titles.items %}
+                                    <li class="nav-item">
+                                        <button name="wizard_goto_step" type="submit" value="{{ form_name }}"
+                                                form="wizard-form"
+                                                class="nav-link btn btn-link rounded-0
+                                                {% if wizard.steps.current == form_name %}text-third active{% endif %}
+                                                {% if not update %}
+                                                    {% if form_name not in completed_steps %}disabled{% endif %}
+                                                {% endif %}"
+                                                aria-current="page">
+                                            {{ step_name|title }}
+                                        </button>
+                                    </li>
+                                {% endfor %}
+                            {% endif %}
+                        </ul>
+                    </nav>
+                    <hr>
+                </div>
+            </div>
+        </div>
+        <!-- col 2 // Content -->
+        <div class="col-12 p-3" id="form-container">
+            <form id="wizard-form" action="{{ request.path }}" method="post" class="{% if wizard.steps.current == 'menu_item_formset' %}menu-item-formset{% else %}{% endif %} mb-5" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ wizard.management_form }}
+                <div class="row">
+                    {% if wizard.steps.current == 'intro' %}
+                        <!-- Step 0: Intro -->
+                        <div class="col">
+                            <h4 class="mb-3 mb-md-4">{% translate "Your great events start here" %}</h4>
+                            <p>{% translate "We'll help you through every step: setting the location, deciding what to do, and choosing a date and time. No need to worry about the process — we've got you covered." %}</p>
+                            <p>{% translate "Just use the menu to navigate between each step." %}</p>
+                            <p>{% translate "Remember, to save your dinner plans and make them accessible online, make sure to complete every step. Let's start now!" %}</p>
+                            <p class="text-danger"><strong>{% translate "Attention: " %}</strong>{% translate "Time loops may occur. If you're stuck in a cycle and end up back on this page, keep hitting 'next' until you reach the 'submit' button again — your data will be securely saved then." %}</p>
+
+                        </div>
+                    {% elif wizard.steps.current == 'menu_form' %}
+                        <!-- Step 2.1: Menu -->
+                        <div class="row mb-5">
+                            <div class="col-12 col-xl-4">
+                                <h4 class="mb-3 mb-md-4">{% translate "The heart of your event...." %}</h4>
+                                <p>{% translate "Give your menu a catchy name and a meaningful description. If you want to make your menu accessible to other users, you can do so by making it 'public'. They can adopt it in their events, but have no fear: Only you can edit it." %}</p>
+                            </div>
+                            <div class="col-12 col-xl-8">
+                                {% include 'menus/partials/menu_form.html' with menu_form=form %}
+                            </div>
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-12 col-xl-4">
+                                <h4>Upload a picture</h4>
+                                <p class="text-danger"><strong class="text-danger">{% translate "Important:" %}</strong>{% translate " 🐞 Oops! Our system's playing hide-and-seek with cropped images! Once you've cropped, our window gets camera shy. No worries, our tech wizards are on it! Expect a fix soon — till then, embrace the cropped life! 📸✂️😅" %}</p>
+                            </div>
+                            <div class="col-12 col-xl-8">
+                                {{ form.formset.management_form }}
+                                {% for menu_picture_form in form.formset %}
+                                    {% if menu_picture_form.instance.pic_orig %}
+                                        {{ menu_picture_form.id }}
+
+                                        {% include 'main/components/images/partials/image_galery.html' with images=form.formset %}
+
+                                        {% render_field menu_picture_form.pic_orig class+="visually-hidden" %}
+                                        <!-- hidden image fields to save cropped picture -->
+                                        {% render_field menu_picture_form.x %}
+                                        {% render_field menu_picture_form.y %}
+                                        {% render_field menu_picture_form.width %}
+                                        {% render_field menu_picture_form.height %}
+                                        <!-- hidden image fields to save cropped picture -->
+                                    {% else %}
+                                        <div class="col-12 col-xl-8">
+                                            <svg class="bd-placeholder-img bd-placeholder-img-lg img-fluid rounded shadow-sm" data-mainformprefix="{{ form.prefix }}" id="image-placeholder" width="200" height="150" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Responsive image" preserveAspectRatio="xMidYMid slice" focusable="false"
+                                                 style="cursor: pointer;"
+                                                 hx-target="#modal-placeholder-xl"
+                                                 {% if menu_picture_form.instance %}
+                                                     hx-get="{% url 'upload-menu-picture' menu_picture_form.instance.id %}"
+                                                 {% else %}
+                                                     hx-get="{% url 'upload-menu-picture' 'None' %}"
+                                                 {% endif %}
+                                                 hx-trigger="click">
+                                                <title>click to change</title>
+                                                <rect x="0" y="0" width="100%" height="100%" fill="#868e96"></rect>
+                                                <text x="50%" y="50%" fill="#dee2e6" text-anchor="middle" alignment-baseline="middle">Menu Image</text>
+                                            </svg>
+                                        </div>
+                                    {% endif %}
+                                    <div class="invalid-feedback">Please select an image for the menu.</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% elif wizard.steps.current == 'menu_item_formset' %}
+                        <!-- Step 2.2: Courses -->
+                        <div class="row">
+                            <div class="col-12 col-xl-4">
+                                <h4 class="mb-3 mb-md-4">Add courses to your menu</h4>
+                                <p>You might offer your signature appetizers, starters, mains or desserts to your guests. Put them together to a 'Mmmhhhh-enu'. You can create new menus, add, update or delete courses. You know the beauty in all this? Once, you saved this menu, you can reuse it for any other event.</p>
+                                <p>All you need is great atmosphere, amazing conversations and of course the heart of the event: your astounding menu!</p>
+                            </div>
+                            <div class="col-12 col-xl-8">
+                                <div id="formset" data-formset-prefix="{{ form.formset.prefix }}">
+                                    <div class="row mb-5">
+                                        <ul id="course-nav" class="nav nav-tabs" role="tablist">
+                                          <li id="add-formset" class="nav-item show" role="presentation">
+                                            <button class="nav-link" data-formset-add type="button" role="tab" aria-current="add-form" aria-controls="none" aria-selected="true"><i class="bi bi-plus-lg"></i></button>
+                                          </li>
+                                        </ul>
+                                    </div>
+                                    <!-- Formset Management Form -->
+                                    {{ form.formset.management_form }}
+                                    <div id="fs-body" data-formset-body>
+                                        <div class="tab-content" id="courseTabContent">
+                                            {% for form in form.formset %}
+                                                <div class="tab-pane fade {% if forloop.first %}active show yes{% endif %}" id="nav_{{ form.id.auto_id }}" role="tabpanel" aria-labelledby="{{ form.id.auto_id }}-tab" tabindex="0">
+                                                    {% include 'menus/partials/menu_item_form_no_buttons.html' with menu_item_form=form %}
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <!-- empty form template  -->
+                                    <script nonce="{{ request.csp_nonce }}" type="form-template" data-formset-empty-form>
+                                        {% escapescript %}
+                                            <!-- Empty Course Formset -->
+                                                {% include 'menus/partials/menu_item_form_no_buttons.html' with menu_item_form=form.formset.empty_form %}
+                                        {% endescapescript %}
+                                    </script>
+                                    <script src="{% static 'src/js/scripts/init_django-formset-js-improved.js' %}"></script>
+
+                                    <script nonce="{{ request.csp_nonce }}">
+                                        const menuItemSelectedUrl = "{% url 'menuitem-selected' %}";
+                                        const queryCoursesUrl = "{% url 'query-courses' %}";
+                                    </script>
+                                </div>
+                            </div>
+                        </div>
+
+                    {% elif wizard.steps.current == 'select_dining_venue_form' %}
+                        <!-- Step 3: Dining Venue -->
+                        <div class="col-12 col-xl-4">
+                            <p>We need to define, where your event is taking place. So, go ahead and select the venue. If the one you need is not available, you can create one by clicking on the "create" button.</p>
+                        </div>
+                        <div class="col-12 col-xl-8">
+                            {% include 'dining_table/dining_venue/select_dining_venue_form.html' with form=form %}
+                        </div>
+
+                    {% elif wizard.steps.current == 'dinner_form' %}
+                        <!-- Step 4: Dinner Form -->
+                        <h4 class="mb-3 mb-md-4">Describe your Event</h4>
+                        <p>This is the title and headline of your event, which will be shown to the users. You have the opportunity to describe what your event is about. Is it a "Mexican Tacos Night" or a "Saturday Evening Spaghetti Bash"? Or do you have a signature dish, which you want to promote like "Jim's awesome BBQ"?</p>
+                        <p>Be creative!</p>
+
+                        <div class="row my-md-1 my-md-3 mb-lg-5">
+                            <h5 class="mb-4">Preperation Time</h5>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    {% render_field form.prep_time class+="form-select" aria-label="Floating label select" %}
+                                    <label for="{{ form.prep_time.id_for_label }}">{{ form.prep_time.label|title }}</label>
+                                </div>
+                                {% if form.prep_time.help_text %}
+                                    <small>{{ form.prep_time.help_text|capfirst }}</small>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% include 'dinner/partials/dinner_form.html' with dinner_form=form %}
+
+                    {% elif wizard.steps.current == 'dining_menu_formset' %}
+                        <!-- Step 1: Dining Menu Formset -->
+                        <h4 class="mb-3 mb-md-4">Buckle up and add your menu</h4>
+                        <p>Select the menus you want to offer. The one you want to share is not listed? No problem! Just add one by clicking on "Create".</p>
+
+                        <div class="btn-group">
+                            <button name="wizard_goto_step" form="wizard-form" type="submit" class="btn btn-primary text-third" value="menu_form" aria-current="page">Create Menu</button>
+                        </div>
+
+                        <!-- Select and add menus -->
+                        <div class="mb-5">
+                            <div id="formset" data-formset-prefix="{{ form.prefix }}">
+
+                                {% include 'menus/partials/list_menus_dinner_wizard.html' %}
+                                <div class="row d-none">
+                                    <!-- Space holder for formset -->
+                                    {{ wizard.form.management_form }}
+                                    <input class="btn btn-outline-primary" type="button" value="Add" data-formset-add>
+
+                                    <div class="" data-formset-body>
+                                        {% for form_in_formset in form %}
+                                            {% include 'dinner/partials/dinner_menu_hidden_form.html' with form=form_in_formset only %}
+                                            {{ form_in_formset.errors }}
+                                        {% endfor %}
+                                        {{ form.non_form_errors }}
+                                    </div>
+                                    <!-- Space holder for formset -->
+
+                                    <!-- Empty form template  -->
+                                    <script nonce="{{ request.csp_nonce }}" type="form-template" data-formset-empty-form>
+                                        {% escapescript %}
+                                            {% include 'dinner/partials/dinner_menu_hidden_form.html' with form=form.empty_form only %}
+                                        {% endescapescript %}
+                                    </script>
+                                    {% include 'main/components/formset_js/script.html' %}
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Select and add menus -->
+
+                    {% elif wizard.steps.current == 'dinner_schedule_form' %}
+                    <!-- Step 5: Dinner schedule -->
+                        <h4 class="mb-3 mb-md-4">Set your Schedule</h4>
+                        <p>We have arrived at the final step. Select the weekdays and the time frame, when your event shall be available for guests</p>
+                        {% include 'dinner/partials/dinner_schedule_form.html' with schedules=dict_schedules weekdays=weekdays %}
+                    {% elif wizard.steps.current == 'preview' %}
+
+                        {% include 'dinner/partials/dinner_detail.html' %}
+
+                    {% endif %}
+                </div>
+            </form>
+            <div class="btn-group">
+                <button name="wizard_goto_step" form="wizard-form" type="submit" class="btn btn-outline-secondary" value="{% if wizard.steps.current == 'menu_form' %}dining_menu_formset{% else %}{{ wizard.steps.prev }}{% endif %}" {% if not wizard.steps.prev %}disabled{% endif %}>{% if wizard.steps.current == 'menu_form' %}{% translate "cancel" %}{% else %}{% translate "back" %}{% endif %}</button>
+                {% if wizard.steps.current == 'menu_form' %}
+                    <button name="wizard_goto_step" form="wizard-form" type="submit" class="btn btn-primary text-third" value="menu_item_formset">{% if wizard.steps.current == wizard.steps.last %}{% translate 'submit' %}{% else %}{% translate 'next' %}{% endif %}</button>
+                {% else %}
+                    <button form="wizard-form" type="submit" class="btn btn-primary text-third" value="">{% if wizard.steps.current == wizard.steps.last %}{% translate 'submit' %}{% else %}{% translate 'next' %}{% endif %}</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endwith %}
+{% endblock content %}

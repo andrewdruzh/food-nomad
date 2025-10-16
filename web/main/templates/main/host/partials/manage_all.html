@@ -1,0 +1,78 @@
+<!-- User Addresses -->
+<div class="row bg-secondary bg-opacity-10 mt-5">
+    <div class="d-flex justify-content-between align-items-center my-3">
+        <h4 class="text-end">User Addresses</h4>
+        <button class="btn btn-outline-primary px-3"
+                hx-target="#modal-placeholder"
+                hx-get="{% url 'hx-create-address' %}"
+                hx-trigger="click"><i class="fa fa-plus"></i>
+        </button>
+    </div>
+</div>
+<div class="row">
+    <div id="addresses-list"
+         hx-trigger="load, userAddressChanged from:body"
+         hx-targer="#addresses-list"
+         hx-get="{% url 'list-addresses' %}"
+         hx-swap="innerHTML">
+    </div>
+</div>
+<!-- User Addresses -->
+
+<!-- dinners -->
+<div class="row bg-secondary bg-opacity-10 mt-5">
+    <div class="d-flex justify-content-between align-items-center my-3">
+        <h4 class="text-end">Dinners</h4>
+        <a href="{% url 'create-dinner-wizard' %}" class="btn btn-outline-primary px-3"><i class="fa fa-plus"></i></a>
+    </div>
+</div>
+<div class="row">
+    <div id="dinners-list"
+         hx-trigger="load, dinnerChanged from:body"
+         hx-targer="#dinners-list"
+         hx-get="{% url 'list-dinners-per-user' %}"
+         hx-swap="innerHTML">
+    </div>
+</div>
+<!-- dinners -->
+
+<!-- Menus -->
+<div class="row bg-secondary bg-opacity-10 mt-5">
+    <div class="d-flex justify-content-between align-items-center my-3">
+        <h4 class="text-end">Menus</h4>
+        <a href="{% url 'create-menu' %}" class="btn btn-outline-primary px-3"><i class="fa fa-plus"></i></a>
+    </div>
+</div>
+<div class="row">
+    <div id="menu-list"
+         hx-get="{% url 'list-menus' %}"
+         hx-target="#menu-list"
+         hx-trigger="load, menuChanged from:body"
+         hx-swap="innerHTML">
+    </div>
+</div>
+<!-- Menus -->
+
+<!-- Courses -->
+<!-- Add courses -->
+<div class="row bg-secondary bg-opacity-10 mt-5">
+    <div class="d-flex justify-content-between align-items-center my-3">
+        <h4 class="text-end">Courses</h4>
+        <button class="btn btn-outline-primary px-3"
+                hx-get="{% url 'create-course-wizard' %}"
+                hx-target="#modal-placeholder-xl"
+                hx-trigger="click">
+            <i class="fa fa-plus"></i>
+        </button>
+    </div>
+</div>
+
+<div class="row">
+    <div id="courses-list"
+         hx-trigger="load, courseChanged from:body, courseDeleted from:body"
+         hx-targer="#courses-list"
+         hx-get="{% url 'list-courses' %}"
+         hx-swap="innerHTML">
+    </div>
+</div>
+<!-- Courses -->

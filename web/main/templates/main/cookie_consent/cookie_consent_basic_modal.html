@@ -1,0 +1,25 @@
+{% load static %}
+{% load widget_tweaks %}
+
+<div id="modal-content" class="modal-content d-block text-start">
+    <div class="modal-header d-block">
+        <h5 class="modal-title" id="cookieconsentLabel3">Cookies & Privacy</h5>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-3 d-flex align-items-center justify-content-center">
+                <i class="fas fa-cookie-bite fa-4x text-primary"></i>
+            </div>
+
+            <div class="col-9">
+                <p>This website uses cookies, which are strictly necessary for this website to function properly and therefore cannot be disabled.<a class="d-block" href="{% url 'privacy' %}">Read more about cookies</a></p>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button id="allow-necessairy" type="button" class="btn btn-primary" data-bs-dismiss="modal">
+            Accept
+        </button>
+    </div>
+</div>
+<!-- Cookie Consent Modal -->

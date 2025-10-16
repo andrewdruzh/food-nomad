@@ -1,0 +1,96 @@
+{% extends "main/base.html" %}
+{% load i18n %}
+{% load widget_tweaks %}
+{% load dictionary_functions %}
+
+{% block content %}
+{% with WIDGET_ERROR_CLASS='is-invalid' %}
+<div class="container mt-5">
+    <div class="mb-5">
+        <h1 class="">{% trans 'How was the event?' %}</h1>
+        <span class="lw-light">{% trans 'Your review helps us to improve the experience.' %}</span>
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+    </div>
+    <form action="{% url 'create-review' %}?reviewed_content_type={{ reviewed_content_type }}&reviewed_object_id={{ reviewed_object_id }}&content_types={{ content_types }}&object_ids={{ object_ids }}&role={{ role }}" method="post">
+        {% csrf_token %}
+
+        {% for numeric_formset, textual_formset, content_object, content_type in formsets %}
+            <div class="card mt-5" style="width: 36rem;">
+                <div class="card-header">
+                    {% if content_object.first_name %}
+                        <h2 class="h5 mb-0">{% trans 'Tell us about' %} '{{ host.first_name }}'</h2>
+                    {% else %}
+                        <h2 class="h5 mb-0">{% trans 'How was the' %} {{ content_object|get_class_name }}: {{ content_object.name }}</h2>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {{ numeric_formset.management_form }}
+                    {{ textual_formset.management_form }}
+                    <ul class="list-group list-group-flush">
+                        {% for form in textual_formset %}
+                            {% with form.attribute|choice_display as form_info %}
+                                <li class="list-group-item">
+                                    <div class="row">
+                                        <p class="mb-1"><strong>{{ form_info.display }}</strong></p>
+                                    </div>
+                                    <div class="row form-group">
+                                        {% render_field form.review_text class+="form-control" placeholder=form_info.description %}
+                                        <div class="invalid-feedback">{{ form.review_text.errors|first }}</div>
+                                    </div>
+                                </li>
+                            {% endwith %}
+                        {% endfor %}
+                    </ul>
+                    <ul class="list-group list-group-flush">
+                        {% for form in numeric_formset %}
+                            {% with form.attribute|choice_display as attr_info %}
+                                <li class="list-group-item">
+                                    <div class="row">
+                                        <p class="mb-1"><strong>{{ attr_info.display }}</strong></p>
+                                        <small class="text-muted">{{ attr_info.description }}</small>
+                                        {{ form.attribute }}
+                                    </div>
+                                    <div class="row">
+                                        {% render_field form.review_rating class+="form-control star-rating" data-size="sm" %}
+                                        <div class="invalid-feedback">{{ form.review_rating.errors|first }}</div>
+                                    </div>
+                                </li>
+                            {% endwith %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endfor %}
+
+        <div class="mt-4">
+            <button class="btn btn-primary" type="submit">{% trans 'Submit Feedback' %}</button>
+        </div>
+    </form>
+</div>
+
+<script nonce="{{ request.csp_nonce }}">
+    $(document).ready(function() {
+        // Initialize star rating plugin
+        $('.star-rating').rating({
+            theme: 'krajee-svg',
+            showClear: false,
+            showCaption: false,
+            min: 1,
+            max: 5,
+            step: 1,
+            starCaptions: {1: '1 Star', 2: '2 Stars', 3: '3 Stars', 4: '4 Stars', 5: '5 Stars'}
+        });
+    });
+</script>
+{% endwith %}
+{% endblock content %}
+
+{% block javascript_head %}
+<!-- Include Bootstrap Star Rating CSS and JS -->
+<link href="https://cdn.jsdelivr.net/gh/kartik-v/bootstrap-star-rating@4.1.2/css/star-rating.min.css" media="all" rel="stylesheet" type="text/css" />
+<link href="https://cdn.jsdelivr.net/gh/kartik-v/bootstrap-star-rating@4.1.2/themes/krajee-svg/theme.css" media="all" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/gh/kartik-v/bootstrap-star-rating@4.1.2/js/star-rating.min.js" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/gh/kartik-v/bootstrap-star-rating@4.1.2/themes/krajee-svg/theme.js"></script>
+{% endblock javascript_head %}

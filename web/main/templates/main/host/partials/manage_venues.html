@@ -1,0 +1,26 @@
+<div class="row bg-secondary bg-opacity-10 mt-5">
+    {% include 'user_profile/partials/list_addresses.html' with addresses=addresses %}
+</div>
+
+<!-- User Addresses -->
+<div class="row bg-secondary bg-opacity-10 mt-5">
+    <div class="d-flex justify-content-between align-items-center my-3">
+        <h4 class="text-end">User Addresses</h4>
+        <button class="btn btn-outline-primary px-3"
+                hx-target="#modal-placeholder"
+                hx-get="{% url 'hx-create-address' %}"
+                hx-trigger="click"><i class="fa fa-plus"></i>
+        </button>
+    </div>
+</div>
+<div class="row">
+    <div id="addresses-list"
+         hx-trigger="load, userAddressChanged from:body"
+         hx-targer="#addresses-list"
+         hx-get="{% url 'list-addresses' %}"
+         hx-swap="innerHTML">
+    </div>
+</div>
+<!-- User Addresses -->
+
+

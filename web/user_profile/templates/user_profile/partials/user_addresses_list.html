@@ -1,0 +1,38 @@
+<table class="table align-middle table-hover text-capitalize">
+    <thead>
+        <tr>
+            <th>Address</th>
+            <th>Type</th>
+            <th>is Venue</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for address in addresses %}
+        <tr>
+            <td>{{ address.full_address }}</td>
+            <td>{{ address.get_address_type_display }}</td>
+            <td>{% if address.diningvenue.status == 1|slugify %}X{% endif %}</td>
+            <td>
+                <div class="btn-group">
+                    <button class="btn btn-outline-danger"
+                            type="button"
+                            hx-target="#modal-placeholder"
+                            hx-get="{% url 'delete-address' address.id %}"
+                            hx-trigger="click">
+                        <i class="bi bi-trash3"></i>
+                    </button>
+                    <button class="btn btn-outline-success"
+                            type="button"
+                            hx-target="#modal-placeholder"
+                            hx-get="{% url 'update-address' address.id %}"
+                            hx-trigger="click">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                </div>
+            </td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

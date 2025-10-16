@@ -1,0 +1,80 @@
+{% load static %}
+{% load widget_tweaks %}
+
+
+
+{% with WIDGET_ERROR_CLASS='is-invalid' %}
+<form id="{{ modal_form_id }}" hx-post="{{ request.path }}">
+    <fieldset class="form-group">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="form-floating mb-3">
+                    {% render_field reservation_form.date class="datepicker form-control" %}
+                    <label for="{{ reservation_form.date.id_for_label }}">{{ reservation_form.date.label }}</label>
+                    <div class="invalid-feedback">{{ reservation_form.date.errors|first }}</div>
+                </div>
+                <div class="form-floating mb-5">
+                    {% render_field reservation_form.amount_guests class+="form-control" placeholder="" %}
+                    <label for="{{ reservation_form.amount_guests.id_for_label }}">{{ reservation_form.amount_guests.label }}</label>
+                    <div class="invalid-feedback">{{ reservation_form.amount_guests.errors|first }}</div>
+                </div>
+                <div class="form-floating">
+                    {% render_field reservation_form.message_guest class+="form-control" placeholder=reservation_form.message_guest.help_text style="height: 175px" %}
+                    <label for="{{ reservation_form.message_guest.id_for_label }}">{{ reservation_form.message_guest.label }}</label>
+                    <div class="invalid-feedback">{{ reservation_form.message_guest.errors|first }}</div>
+                </div>
+                <div class="visually-hidden">
+                    {% render_field reservation_form.dinner %}
+                </div>
+            </div>
+        </div>
+    </fieldset>
+</form>
+{% endwith %}
+
+<script>
+    // Convert blocked_dates to Date objects
+    var blockedDates = {{ blocked_dates|safe }}.map(function(date) {
+        return Array.isArray(date) ? new Date(date[0], date[1] - 1, date[2]) : date;
+    });
+
+    // Initialize date picker
+    var $input = $('.datepicker').pickadate({
+        format: 'dd.mm.yyyy',
+        formatSubmit: 'yyyy-mm-dd',
+        min: 0,
+        max: 90,
+        disable: blockedDates,
+        firstDay: 1,
+    });
+
+    // Handle date picker change
+    $input.on('change', function() {
+        var picker = $input.pickadate('picker');
+        var guests = $('#{{ reservation_form.amount_guests.id_for_label }}').val();
+        var csrfToken = '{{ csrf_token }}';
+
+        $.ajax({
+            url: "{% url 'filter-seats' %}",
+            method: "GET",
+            data: {
+                selected_date: picker.get('select', 'yyyy-mm-dd'),
+                guests: guests,
+                dinner: "{{ reservation_form.dinner.value }}",
+            },
+            headers: {
+                'X-CSRFToken': csrfToken
+            },
+            success: function(response) {
+                // Update the target DOM element with the HTML response
+                console.log("working")
+                console.log("response: " + response)
+                $("#id_seat_reservation").html(response);
+            },
+            error: function(xhr, status, error) {
+                // Handle any errors that occur during the AJAX request
+                console.error(error);
+            }
+        });
+    });
+</script>

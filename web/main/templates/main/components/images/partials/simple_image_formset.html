@@ -1,0 +1,712 @@
+{% load widget_tweaks %}
+{% load i18n %}
+{% load static %}
+
+<style nonce="{{ request.csp_nonce }}">
+.formset-form {
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.formset-form:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.delete-form-btn {
+    transition: all 0.2s ease;
+}
+
+.delete-form-btn:hover {
+    transform: scale(1.05);
+}
+
+.add-image-form-btn {
+    transition: all 0.2s ease;
+}
+
+.add-image-form-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.formset-form.deleting {
+    opacity: 0.5;
+    pointer-events: none;
+}
+</style>
+
+{% if image_formset %}
+    {{ image_formset.management_form }}
+    <div id="image-formset-container-{{ image_formset.prefix }}" class="image-formset-container" data-formset-prefix="{{ image_formset.prefix }}">
+    {% for image_form in image_formset %}
+        {% if image_form.id %}{{ image_form.id }}{% endif %}
+        {% if image_form.DELETE %}{{ image_form.DELETE }}{% endif %}
+
+        {% with container_id=image_form.prefix|add:"-uploader" %}
+        <div class="formset-form mb-4 p-3 border rounded position-relative" data-form-index="{{ forloop.counter0 }}">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <h6 class="mb-0">{% trans 'Image' %} #<span class="form-number">{{ forloop.counter }}</span></h6>
+                <button type="button" 
+                        class="btn btn-outline-danger btn-sm delete-form-btn" 
+                        data-delete-form
+                        title="{% trans 'Delete this image' %}">
+                    <i class="bi bi-trash"></i> {% trans 'Delete' %}
+                </button>
+            </div>
+            
+            <div class="mb-2">
+                <button type="button"
+                        class="btn btn-outline-secondary btn-sm"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#{{ container_id }}"
+                        aria-expanded="{% if image_formset.is_bound and image_form.errors %}true{% else %}false{% endif %}"
+                        aria-controls="{{ container_id }}">
+                    {% if image_formset.is_bound and image_form.errors %}{% trans 'Hide' %}{% else %}{% trans 'Add picture' %}{% endif %}
+                </button>
+            </div>
+            <div id="{{ container_id }}" class="collapse{% if image_formset.is_bound and image_form.errors %} show{% endif %}">
+                <div class="image-input-wrapper">
+                    {% if image_form.pic_orig %}{% render_field image_form.pic_orig class+="form-control img-orig" %}{% endif %}
+                    {% render_field image_form.x %}
+                    {% render_field image_form.y %}
+                    {% render_field image_form.width %}
+                    {% render_field image_form.height %}
+                    <div class="form-text text-muted mt-1">
+                        {% trans 'Allowed formats: JPG, PNG, WEBP, GIF. Maximum size: 5 MB.' %}
+                    </div>
+                    <div class="mt-2">
+                        <button type="button" class="btn btn-outline-danger btn-sm" data-image-input-clear>
+                            {% translate 'Remove selected file' %}
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm ms-2" data-reset-crop>
+                            {% translate 'Reset crop' %}
+                        </button>
+                    </div>
+                </div>
+                <!-- Simple preview placeholder (always visible) -->
+                <div class="mt-3 js-preview-container" style="display: block;">
+                    <div class="border rounded p-2 bg-light d-inline-block">
+                        <div class="img-preview js-crop-preview position-relative d-flex align-items-center justify-content-center" style="width: 120px; height: 120px; overflow: hidden; background: repeating-conic-gradient(#f1f3f5 0% 25%, transparent 0% 50%) 50% / 10px 10px; background-size: cover; background-position: center center; background-repeat: no-repeat;">
+                            <span class="js-preview-placeholder text-muted small text-center" style="pointer-events: none; display: block;">Insert image</span>
+                        </div>
+                        <small class="text-muted d-block mt-1">1:1 preview</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endwith %}
+    {% endfor %}
+    </div>
+    
+    <!-- Add another picture button -->
+    <div class="mt-3 mb-3">
+        <button type="button" 
+                class="btn btn-primary btn-sm add-image-form-btn" 
+                data-add-form
+                data-formset-prefix="{{ image_formset.prefix }}">
+            <i class="bi bi-plus-circle"></i> {% trans 'Add another picture' %}
+        </button>
+    </div>
+{% endif %}
+
+<script nonce="{{ request.csp_nonce }}">
+(function(){
+    if (window.__imageInputClearBound) return; // avoid rebinding from multiple partials
+    window.__imageInputClearBound = true;
+
+    // Localized labels/messages
+    var I18N_ADD = "{% trans 'Add picture' %}";
+    var I18N_HIDE = "{% trans 'Hide' %}";
+    var I18N_REMOVE_SELECTED = "{% trans 'Remove selected file' %}";
+    var I18N_RESET_CROP = "{% trans 'Reset crop' %}";
+    var I18N_ERR_FORMAT = "{% trans 'Unsupported file format. Allowed: JPG, PNG, WEBP, GIF.' %}";
+    var I18N_ERR_TOO_BIG = "{% trans 'File is too large. Maximum size is 5 MB.' %}";
+
+    // Clear file input handler
+    document.addEventListener('click', function(ev){
+        var btn = ev.target.closest('[data-image-input-clear]');
+        if (!btn) return;
+        var wrapper = btn.closest('.image-input-wrapper');
+        if (!wrapper) return;
+        var input = wrapper.querySelector('input[type="file"]');
+        if (!input) return;
+        
+        // Clear the file input
+        input.value = '';
+        
+        // Show placeholder in preview
+        var placeholder = wrapper.querySelector('.js-preview-placeholder');
+        if (placeholder) {
+            placeholder.style.display = 'block';
+        }
+        
+        // Clear cropper and image area using the global function with context
+        // Note: Pass the container (collapse element) not the wrapper, because the image is placed as a sibling of wrapper
+        var container = wrapper.closest('.collapse');
+        if (typeof clearCropperAndImage === 'function') {
+            // Pass the container as context to limit clearing to this specific form
+            clearCropperAndImage(container || wrapper);
+        } else {
+            // Fallback if function is not available - limit scope to this wrapper
+            var $container = $(wrapper).closest('.collapse');
+            
+            // Find all images with croppers within the container (both legacy #image and formset images)
+            var $images = $container.find('img[id^="image-"]').filter(function() {
+                return $(this).data('cropper') !== undefined;
+            });
+            
+            // Also check for legacy #image
+            var $legacyImage = $container.find('#image');
+            if ($legacyImage.length && $legacyImage.data('cropper')) {
+                $images = $images.add($legacyImage);
+            }
+            
+            // Destroy and remove each cropper and image
+            $images.each(function() {
+                var $img = $(this);
+                if ($img.data('cropper')) {
+                    try {
+                        $img.cropper('destroy');
+                        $img.removeData('cropper');
+                    } catch (e) {
+                        // Cropper already destroyed or not initialized
+                    }
+                }
+                $img.remove();
+            });
+            
+        // Clear only within this wrapper context
+        var $preview = $container.find('.js-crop-preview');
+        $preview.css('background-image', 'none');
+        
+        // Remove any img elements that might interfere with preview
+        $preview.find('img').remove();
+        
+        // Show preview container and placeholder text again
+        var $previewContainer = $container.find('.js-preview-container');
+        if ($previewContainer.length) {
+            $previewContainer.show();
+        }
+        
+        var placeholder = $container.find('.js-preview-placeholder');
+        if (placeholder.length) {
+            placeholder.show();
+        }
+            
+            // Find formset prefix to clear only relevant coordinate fields
+            var formsetPrefix = '';
+            var $hiddenIdField = $(wrapper).closest('form, [data-formset-form]').find('input[type="hidden"][name$="-id"]');
+            if ($hiddenIdField.length) {
+                var name = $hiddenIdField.attr('name');
+                formsetPrefix = name.replace('-id', '');
+            }
+            
+            if (formsetPrefix) {
+                // Clear only coordinates that match the formset prefix
+                $container.find('input[id*="' + formsetPrefix + '"][id$="-x"], input[id*="' + formsetPrefix + '"][id$="_x"], input[id*="' + formsetPrefix + '"][id$="-y"], input[id*="' + formsetPrefix + '"][id$="_y"], input[id*="' + formsetPrefix + '"][id$="-width"], input[id*="' + formsetPrefix + '"][id$="_width"], input[id*="' + formsetPrefix + '"][id$="-height"], input[id*="' + formsetPrefix + '"][id$="_height"]').val('');
+            } else {
+                // Fallback: clear all coordinate fields within wrapper
+                $container.find('input[id$="-x"], input[id$="_x"], input[id$="-y"], input[id$="_y"], input[id$="-width"], input[id$="_width"], input[id$="-height"], input[id$="_height"]').val('');
+            }
+            
+            // Remove all Cropper.js DOM elements that might be left behind within the container
+            $container.find('.cropper-container, .cropper-wrap-box, .cropper-canvas, .cropper-drag-box, .cropper-modal, .cropper-view-box, .cropper-face, .cropper-line, .cropper-point').remove();
+            
+            $('#imageCropModal').modal('hide');
+        }
+        
+        // trigger change for any listeners
+        try { input.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+    });
+
+    // Toggle button label for Bootstrap collapse targets
+    document.addEventListener('shown.bs.collapse', function(e){
+        var btn = document.querySelector('button[data-bs-target="#' + e.target.id + '"]');
+        if (btn) btn.textContent = I18N_HIDE;
+    });
+    document.addEventListener('hidden.bs.collapse', function(e){
+        var btn = document.querySelector('button[data-bs-target="#' + e.target.id + '"]');
+        if (btn) btn.textContent = I18N_ADD;
+    });
+    
+    // Friendly client-side validation for image inputs
+    function ensureErrorNode(wrapper){
+        var err = wrapper.querySelector('.invalid-feedback');
+        if (!err){
+            err = document.createElement('div');
+            err.className = 'invalid-feedback d-block mt-1';
+            wrapper.appendChild(err);
+        }
+        return err;
+    }
+
+    function clearError(wrapper, input){
+        var err = wrapper.querySelector('.invalid-feedback');
+        if (err) err.textContent = '';
+        if (input) input.classList.remove('is-invalid');
+    }
+
+    document.addEventListener('change', function(ev){
+        var input = ev.target;
+        if (!input || input.type !== 'file') return;
+        var wrapper = input.closest('.image-input-wrapper');
+        if (!wrapper) return;
+
+        clearError(wrapper, input);
+
+        var file = input.files && input.files[0];
+        var placeholder = wrapper.querySelector('.js-preview-placeholder');
+        
+        // Show/hide placeholder based on file selection
+        if (placeholder) {
+            if (file) {
+                placeholder.style.display = 'none';
+            } else {
+                placeholder.style.display = 'block';
+            }
+        }
+        
+        // Clear preview background when no file is selected
+        if (!file) {
+            var preview = wrapper.querySelector('.js-crop-preview');
+            if (preview) {
+                preview.style.backgroundImage = 'none';
+                // Remove any img elements that might interfere
+                var previewImg = preview.querySelector('img');
+                if (previewImg) {
+                    previewImg.remove();
+                }
+            }
+        }
+        
+        if (!file) return;
+
+        var maxBytes = 5 * 1024 * 1024; // 5MB
+        var okType = /^image\//.test(file.type);
+        var name = (file.name || '').toLowerCase();
+        var extOk = /(\.jpe?g|\.png|\.webp|\.gif)$/i.test(name);
+
+        var message = '';
+        if (!okType && !extOk){
+            message = I18N_ERR_FORMAT;
+            // Show placeholder if invalid file type
+            if (placeholder) {
+                placeholder.style.display = 'block';
+            }
+        } else if (file.size > maxBytes){
+            message = I18N_ERR_TOO_BIG;
+            // Show placeholder if file too large
+            if (placeholder) {
+                placeholder.style.display = 'block';
+            }
+        }
+
+        if (message){
+            var err = ensureErrorNode(wrapper);
+            err.textContent = message;
+            input.classList.add('is-invalid');
+        }
+    });
+
+    // Note: Removed inline cropper setup - using existing main cropper instead
+})();
+
+// Dynamic formset management (add/delete forms)
+(function(){
+    if (window.__imageFormsetManagementBound) return;
+    window.__imageFormsetManagementBound = true;
+
+    var I18N_IMAGE = "{% trans 'Image' %}";
+    var I18N_DELETE = "{% trans 'Delete' %}";
+    var I18N_DELETE_IMAGE = "{% trans 'Delete this image' %}";
+    
+    // Renumber all forms to ensure sequential indices (required by Django)
+    function renumberForms(container, formPrefix) {
+        if (!container) return;
+        
+        var totalFormsInput = container.parentElement.querySelector('input[name="' + formPrefix + '-TOTAL_FORMS"]');
+        if (!totalFormsInput) return;
+        
+        // Get all forms (including hidden ones)
+        var allForms = Array.from(container.querySelectorAll('.formset-form'));
+        
+        // Separate visible and hidden forms
+        var visibleForms = [];
+        var hiddenForms = [];
+        
+        allForms.forEach(function(form) {
+            if (form.style.display === 'none') {
+                hiddenForms.push(form);
+            } else {
+                visibleForms.push(form);
+            }
+        });
+        
+        var currentIndex = 0;
+        
+        // Renumber visible forms first (indices 0, 1, 2, ...)
+        visibleForms.forEach(function(form) {
+            renumberForm(form, currentIndex, formPrefix);
+            currentIndex++;
+        });
+        
+        // Renumber hidden/deleted forms after visible ones
+        hiddenForms.forEach(function(form) {
+            renumberForm(form, currentIndex, formPrefix);
+            currentIndex++;
+        });
+        
+        // Update TOTAL_FORMS to include all forms (visible + hidden)
+        totalFormsInput.value = currentIndex;
+    }
+    
+    // Helper function to renumber a single form
+    function renumberForm(form, newIndex, formPrefix) {
+        // Find the current index from any input
+        var oldIndex = null;
+        var anyInput = form.querySelector('input[name*="-"]');
+        if (anyInput && anyInput.name) {
+            var match = anyInput.name.match(/-(\d+)-/);
+            if (match) oldIndex = parseInt(match[1]);
+        }
+        
+        if (oldIndex === null || oldIndex === newIndex) {
+            // Update visual numbering only
+            var numberSpan = form.querySelector('.form-number');
+            if (numberSpan && form.style.display !== 'none') {
+                numberSpan.textContent = newIndex + 1;
+            }
+            form.setAttribute('data-form-index', newIndex);
+            return;
+        }
+        
+        // Update all names and IDs in this form
+        var oldPattern = new RegExp(formPrefix + '-' + oldIndex + '-', 'g');
+        var newPattern = formPrefix + '-' + newIndex + '-';
+        
+        // Update all input names
+        form.querySelectorAll('input, select, textarea').forEach(function(field) {
+            if (field.name) {
+                field.name = field.name.replace(oldPattern, newPattern);
+            }
+            if (field.id) {
+                field.id = field.id.replace(new RegExp('-' + oldIndex + '-', 'g'), '-' + newIndex + '-');
+            }
+        });
+        
+        // Update collapse IDs
+        var collapseDiv = form.querySelector('.collapse');
+        if (collapseDiv && collapseDiv.id) {
+            collapseDiv.id = collapseDiv.id.replace('-' + oldIndex + '-', '-' + newIndex + '-');
+        }
+        
+        var toggleBtn = form.querySelector('button[data-bs-toggle="collapse"]');
+        if (toggleBtn) {
+            var target = toggleBtn.getAttribute('data-bs-target');
+            if (target) {
+                toggleBtn.setAttribute('data-bs-target', target.replace('-' + oldIndex + '-', '-' + newIndex + '-'));
+            }
+            var controls = toggleBtn.getAttribute('aria-controls');
+            if (controls) {
+                toggleBtn.setAttribute('aria-controls', controls.replace('-' + oldIndex + '-', '-' + newIndex + '-'));
+            }
+        }
+        
+        // Update visual numbering
+        var numberSpan = form.querySelector('.form-number');
+        if (numberSpan && form.style.display !== 'none') {
+            numberSpan.textContent = newIndex + 1;
+        }
+        form.setAttribute('data-form-index', newIndex);
+    }
+    
+    
+    // Add new form
+    document.addEventListener('click', function(e) {
+        var addBtn = e.target.closest('[data-add-form]');
+        if (!addBtn) return;
+        
+        // Get the formset prefix from the button
+        var formsetPrefix = addBtn.getAttribute('data-formset-prefix');
+        if (!formsetPrefix) return;
+        
+        // Find the corresponding container
+        var container = document.getElementById('image-formset-container-' + formsetPrefix);
+        if (!container) return;
+        
+        var forms = container.querySelectorAll('.formset-form');
+        if (forms.length === 0) return;
+        
+        // Find the cleanest form to clone (preferably an empty one)
+        // Look for forms without uploaded images first
+        var templateForm = null;
+        for (var i = forms.length - 1; i >= 0; i--) {
+            var form = forms[i];
+            var fileInput = form.querySelector('input[type="file"]');
+            if (fileInput && !fileInput.value) {
+                // Check if preview is empty too
+                var preview = form.querySelector('.js-crop-preview');
+                var hasBackground = preview && preview.style.backgroundImage && preview.style.backgroundImage !== 'none' && preview.style.backgroundImage !== '';
+                if (!hasBackground) {
+                    templateForm = form;
+                    break;
+                }
+            }
+        }
+        
+        // Fallback to first form if no empty form found
+        if (!templateForm) {
+            templateForm = forms[0];
+        }
+        
+        var newForm = templateForm.cloneNode(true);
+        
+        // Get current total forms count for THIS formset
+        var totalFormsInput = container.parentElement.querySelector('input[name="' + formsetPrefix + '-TOTAL_FORMS"]');
+        if (!totalFormsInput) return;
+        
+        var newIndex = parseInt(totalFormsInput.value);
+        
+        // Update all name and id attributes in the cloned form
+        var formPrefix = formsetPrefix;
+        
+        // Get the old index from the template (usually 0)
+        var oldIndex = 0;
+        var oldIndexMatch = templateForm.querySelector('input[name*="-"]');
+        if (oldIndexMatch && oldIndexMatch.name) {
+            var match = oldIndexMatch.name.match(/-(\d+)-/);
+            if (match) oldIndex = parseInt(match[1]);
+        }
+        
+        // Replace all occurrences of old index with new index
+        var html = newForm.innerHTML;
+        var oldPattern = formPrefix + '-' + oldIndex + '-';
+        var newPattern = formPrefix + '-' + newIndex + '-';
+        html = html.replace(new RegExp(oldPattern, 'g'), newPattern);
+        
+        // Also update IDs
+        html = html.replace(new RegExp('id="id_' + formPrefix + '-' + oldIndex + '-', 'g'), 'id="id_' + newPattern);
+        html = html.replace(new RegExp('id="' + formPrefix + '-' + oldIndex + '-', 'g'), 'id="' + newPattern);
+        
+        // Update collapse target IDs
+        var oldCollapseSuffix = '-' + oldIndex + '-uploader';
+        var newCollapseSuffix = '-' + newIndex + '-uploader';
+        html = html.replace(new RegExp(oldCollapseSuffix, 'g'), newCollapseSuffix);
+        
+        newForm.innerHTML = html;
+        
+        // Clear all input values in the new form
+        newForm.querySelectorAll('input[type="file"]').forEach(function(input) {
+            input.value = '';
+        });
+        newForm.querySelectorAll('input[type="hidden"]').forEach(function(input) {
+            if (!input.name.endsWith('-id') && !input.name.endsWith('-DELETE')) {
+                input.value = '';
+            } else if (input.name.endsWith('-id')) {
+                input.value = '';
+            }
+        });
+        newForm.querySelectorAll('input[type="text"], input[type="number"]').forEach(function(input) {
+            input.value = '';
+        });
+        
+        // Remove all cropper-related elements and data from cloned form
+        newForm.querySelectorAll('.cropper-container, .cropper-wrap-box, .cropper-canvas, .cropper-drag-box, .cropper-modal, .cropper-view-box, .cropper-face, .cropper-line, .cropper-point').forEach(function(el) {
+            el.remove();
+        });
+        
+        // Remove any images with cropper data
+        newForm.querySelectorAll('img[id^="image-"]').forEach(function(img) {
+            img.removeAttribute('data-cropper');
+            img.remove();
+        });
+        
+        // Reset preview to placeholder state - completely clear inline styles
+        var preview = newForm.querySelector('.js-crop-preview');
+        if (preview) {
+            // Remove all inline styles except the default ones
+            preview.style.backgroundImage = '';
+            preview.style.backgroundSize = '';
+            preview.style.backgroundPosition = '';
+            preview.style.backgroundRepeat = '';
+            
+            // Remove any img elements inside preview
+            preview.querySelectorAll('img').forEach(function(img) {
+                img.remove();
+            });
+            
+            // Reset to original state with checkered background
+            preview.setAttribute('style', 'width: 120px; height: 120px; overflow: hidden; background: repeating-conic-gradient(#f1f3f5 0% 25%, transparent 0% 50%) 50% / 10px 10px; background-size: cover; background-position: center center; background-repeat: no-repeat;');
+        }
+        
+        var placeholder = newForm.querySelector('.js-preview-placeholder');
+        if (placeholder) {
+            placeholder.style.display = 'block';
+            placeholder.textContent = 'Insert image';
+        }
+        
+        // Ensure collapse is closed for new form
+        var collapseDiv = newForm.querySelector('.collapse');
+        if (collapseDiv) {
+            collapseDiv.classList.remove('show');
+        }
+        
+        // Update button text to "Add picture"
+        var toggleBtn = newForm.querySelector('button[data-bs-toggle="collapse"]');
+        if (toggleBtn) {
+            toggleBtn.textContent = "{% trans 'Add picture' %}";
+            toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+        
+        // Add the new form to container
+        container.appendChild(newForm);
+        
+        // Renumber all forms to ensure sequential indices
+        renumberForms(container, formPrefix);
+        
+        // Auto-expand the new form for better UX
+        var newCollapseDiv = newForm.querySelector('.collapse');
+        var newToggleBtn = newForm.querySelector('button[data-bs-toggle="collapse"]');
+        if (newCollapseDiv && typeof bootstrap !== 'undefined') {
+            // Use Bootstrap's Collapse API
+            var bsCollapse = new bootstrap.Collapse(newCollapseDiv, {
+                toggle: false
+            });
+            bsCollapse.show();
+            if (newToggleBtn) {
+                newToggleBtn.textContent = "{% trans 'Hide' %}";
+                newToggleBtn.setAttribute('aria-expanded', 'true');
+            }
+        } else if (newCollapseDiv) {
+            // Fallback if Bootstrap JS not available
+            newCollapseDiv.classList.add('show');
+            if (newToggleBtn) {
+                newToggleBtn.textContent = "{% trans 'Hide' %}";
+                newToggleBtn.setAttribute('aria-expanded', 'true');
+            }
+        }
+        
+        // Scroll to the new form
+        newForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    
+    // Delete form
+    document.addEventListener('click', function(e) {
+        var deleteBtn = e.target.closest('[data-delete-form]');
+        if (!deleteBtn) return;
+        
+        var form = deleteBtn.closest('.formset-form');
+        if (!form) return;
+        
+        // Find the container for this form
+        var container = form.closest('.image-formset-container');
+        if (!container) return;
+        
+        // Get formset prefix from container
+        var formsetPrefix = container.getAttribute('data-formset-prefix');
+        if (!formsetPrefix) return;
+        
+        var allForms = container.querySelectorAll('.formset-form');
+        
+        // Count visible forms
+        var visibleForms = Array.from(allForms).filter(function(f) {
+            return f.style.display !== 'none';
+        });
+        
+        // Don't allow deleting if only one visible form remains
+        if (visibleForms.length <= 1) {
+            alert("{% trans 'You must have at least one image form.' %}");
+            return;
+        }
+        
+        // Check if this is an existing object (has ID field with value)
+        var idInput = form.querySelector('input[name$="-id"]');
+        var hasId = idInput && idInput.value;
+        
+        if (hasId) {
+            // Mark for deletion instead of removing
+            var deleteInput = form.querySelector('input[name$="-DELETE"]');
+            if (deleteInput) {
+                deleteInput.value = '1';
+                deleteInput.checked = true;
+            }
+            // Hide the form visually with animation
+            form.classList.add('deleting');
+            setTimeout(function() {
+                form.style.display = 'none';
+                // Renumber remaining visible forms
+                renumberForms(container, formsetPrefix);
+            }, 300);
+        } else {
+            // New form without ID - safe to remove completely with animation
+            form.classList.add('deleting');
+            setTimeout(function() {
+                form.remove();
+                // Renumber all forms after removal
+                renumberForms(container, formsetPrefix);
+            }, 300);
+        }
+    });
+})();
+</script>
+
+<!-- Ensure Cropper jQuery plugin (4.1.0) and CropperManager are loaded for inline cropping -->
+<script src="{% static 'src/js/cropperjs/4.1.0/cropper.min.js' %}"></script>
+<link rel="stylesheet" href="{% static 'src/js/cropperjs/4.1.0/cropper.min.css' %}" />
+
+<!-- Load CropperManager module -->
+<script src="{% static 'src/js/modules/MenuWizard/CropperManager.js' %}"></script>
+
+<!-- Initialize CropperManager with unified initialization -->
+<script src="{% static 'src/js/modules/MenuWizard/init.js' %}"></script>
+
+<script nonce="{{ request.csp_nonce }}">
+// Auto-save cropper coordinates on form submit
+$(document).ready(function() {
+    var $mainForm = $('#menu-form, form').first();
+    
+    if ($mainForm.length > 0) {
+        $mainForm.on('submit', function(e) {
+            // Find active cropper and save coordinates
+            var activeCropper = null;
+            var cropData = null;
+            
+            // Look for img elements with cropper data
+            $('img').each(function() {
+                var $img = $(this);
+                if ($img.data('cropper')) {
+                    activeCropper = $img;
+                    cropData = $img.cropper('getData');
+                    return false;
+                }
+            });
+            
+            // Save coordinates if found
+            if (activeCropper && cropData && typeof cropData.x !== 'undefined') {
+                $('input[id$="-x"], input[id$="_x"]').each(function() {
+                    var $xField = $(this);
+                    var fieldId = $xField.attr('id');
+                    var prefix = fieldId.replace(/[-_]x$/, '').replace(/^id_/, '');
+                    
+                    var patterns = [
+                        { x: '#id_' + prefix + '-x', y: '#id_' + prefix + '-y', w: '#id_' + prefix + '-width', h: '#id_' + prefix + '-height' },
+                        { x: '#id_' + prefix + '_x', y: '#id_' + prefix + '_y', w: '#id_' + prefix + '_width', h: '#id_' + prefix + '_height' },
+                        { x: '#id_x', y: '#id_y', w: '#id_width', h: '#id_height' }
+                    ];
+                    
+                    for (var p = 0; p < patterns.length; p++) {
+                        var pattern = patterns[p];
+                        if ($(pattern.x).length && $(pattern.y).length && $(pattern.w).length && $(pattern.h).length) {
+                            $(pattern.x).val(Math.round(cropData.x));
+                            $(pattern.y).val(Math.round(cropData.y));
+                            $(pattern.w).val(Math.round(cropData.width));
+                            $(pattern.h).val(Math.round(cropData.height));
+                            break;
+                        }
+                    }
+                });
+            }
+        });
+    }
+});
+</script>

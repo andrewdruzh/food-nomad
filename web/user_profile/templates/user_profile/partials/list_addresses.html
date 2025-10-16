@@ -1,0 +1,9 @@
+<!-- Cards -->
+<div class="row row-cols-xs-1 row-cols-sm-2 row-cols-md-3 g-2 my-3 justify-content-start">
+    {% for address in addresses %}
+    <div class="col">
+        {% include 'user_profile/partials/user_address_listing.html' with address=address %}
+    </div>
+    {% endfor %}
+</div>
+<!-- Cards -->

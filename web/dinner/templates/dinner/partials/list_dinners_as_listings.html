@@ -1,0 +1,28 @@
+<div class="col">
+    <div class="p-md-2 p-lg-3 py-5">
+        <!-- dinners -->
+        <div class="row row-cols-1 mb-3">
+        {% for dinner in dinners %}
+            <div class="mb-4 col">
+                {% include 'dinner/partials/dinner_listing.html' with dinner=dinner %}
+            </div>
+            {% comment %}
+            <div class="col-4">
+                <div class="btn-group">
+
+                    <button class="btn btn-outline-danger"
+                            hx-target="#modal-placeholder"
+                            hx-get="{% url 'delete-dinner' dinner.id %}"
+                            hx-trigger="click">
+                        <i class="bi bi-trash3"></i>
+                    </button>
+                    <a href="{% url 'update-dinner-wizard' dinner.id %}" class="btn btn-outline-success">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                </div>
+            </div>
+            {% endcomment %}
+        {% endfor %}
+        </div>
+    </div>
+</div>

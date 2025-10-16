@@ -1,0 +1,54 @@
+<div class="col rounded shadow-sm">
+    <a href="{% url 'dinner-detail' dinner.slug dinner.id %}" style="text-decoration: none; color: inherit">
+        <div class="row dinner-item">
+            <!-- Image Column -->
+            <div class="col-12 col-md-3 mb-md-0 mb-3 d-flex align-items-stretch">
+                <div class="dinner-img h-100">
+                    <img src="{{ dinner.dining_menu.first.menupicture_set.first.pic_1x1.url }}" class="img-fluid rounded-md h-100" alt="{{ dinner.name }} Image">
+                </div>
+            </div>
+            <!-- Text Column -->
+            <div class="col-12 col-md-9 mb-md-0 mb-3 d-flex align-items-center">
+                <div class="dinner-content">
+                    <div class="row">
+                        <h5 class="card-title">{{ dinner.name }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">by {{ dinner.dining_venue.dining_venue.email.first_name }}</h6>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <p class=""><small>{{ dinner.description|striptags|truncatechars_html:60 }}</small></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="row">
+                                <div class="col-3">
+                                    <i class="bi bi-pin-map"></i>
+                                </div>
+                                <div class="col-9">
+                                    <p class=""><small>{{ dinner.dining_venue.dining_venue.zip_code }} {{ dinner.dining_venue.dining_venue.city }}, {{ dinner.dining_venue.dining_venue.country.name }}</small></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <p class=""><small></small></p>
+                        </div>
+
+                        <div class="col-4">
+                            <div class="row">
+                                <div class="col-3">
+                                    <i class="bi bi-people"></i>
+                                </div>
+                                <div class="col-9">
+                                    <p class=""><small>{{ dinner.dining_venue.dining_table.first.total_seats }}</small></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </a>
+</div>

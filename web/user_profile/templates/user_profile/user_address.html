@@ -1,0 +1,46 @@
+{% load i18n %}
+
+<!-- CRUD: list address -->
+<h1>{% translate "Manage your Addresses" %}</h1>
+<hr>
+
+<div class="card card-body">
+    <a href="{% url 'hx-create-address' %}" class="btn btn-primary btn-sm btn-block">{% translate "Add Address" %}</a>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>{% translate "Address Type" %}</th>
+                    <th>{% translate "Address" %}</th>
+                    <th>{% translate "Address Suffix" %}</th>
+                    <th>{% translate "Post Code" %}</th>
+                    <th>{% translate "City" %}</th>
+                    <th>{% translate "Country" %}</th>
+                    <th>{% translate "Remove" %}</th>
+                    <th>{% translate "Update" %}</th>
+                </tr>
+            </thead>
+            <tbody
+            {% for address in user_addresses %}
+                <tr>
+                    <td>{{ address.get_address_type_display }}</td>
+                    <td>{{ address.full_address }}</td>
+                    <td>{{ address.address_2 }}</td>
+                    <td>{{ address.zip_code }}</td>
+                    <td>{{ address.city }}</td>
+                    <td>{{ address.country.name }}</td>
+                    <td>
+                        <a href="{% url 'delete-address' address.id %}" class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash3"></i>
+                        </a>
+                    </td>
+                    <td><a href="{% url 'update-address' address.id %}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-pencil"></i>
+                    </a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

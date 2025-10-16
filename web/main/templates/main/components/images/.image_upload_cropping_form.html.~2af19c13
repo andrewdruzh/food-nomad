@@ -1,0 +1,118 @@
+{% load static %}
+{% load dictionary_functions %}
+{% load widget_tweaks %}
+
+<script>
+    /*
+    script to initialize variables to be used by 'cropper_script.js'
+    adjust form and field names to match your setup
+
+    imgOrigField -> field name of original picture
+    imgResizedField -> field name of resized picture
+    */
+
+    {% if image_form %}
+        var imgOrigField = '{{ image_form.pic_orig.name }}';
+        var imgResizedField = '{{ image_form.pic_resized.name }}';
+    {% else %}
+        var imgOrigField = '{{ image_formset.empty_form.pic_orig.name }}';
+        var imgResizedField = '{{ image_formset.empty_form.pic_resized.name }}';
+    {% endif %}
+
+    // SET CROPPER ATTRIBUTES
+    var viewMode = 1;
+    var aspectRatio = 1/1;
+    var minCropBoxWidth = 20;
+    var minCropBoxHeight = 20;
+</script>
+
+<form id="picture-cropper-form" hx-post="{{ request.path }}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row row-cols-1 row-cols-lg-2 mb-3">
+        <div class="col">
+            <div class="row">
+                <!-- CONTAINER TO DISPLAY THE CROPPED IMAGES -->
+                <div id="cropped-preview" class="col" style="max-width:initial;">
+                    {% if image_form.instance.pic_orig.url %}
+                        <img src="{{ image_form.instance.pic_orig.url }}" id="image" class="img-fluid shadow-sm" alt="{{ image_form.instance.course.name }} image" width="500px" style="max-width:100%;">
+                    {% else %}
+                        <svg class="bd-placeholder-img bd-placeholder-img-lg img-fluid" data-mainformprefix="{{ image_formset.prefix }}{{ image_form.prefix }}" id="image-placeholder_{{ image_formset.prefix }}{{ image_form.prefix }}" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Responsive image" preserveAspectRatio="xMidYMid slice" focusable="false">
+                            <title>Placeholder</title>
+                            <rect x="0" y="0" width="100%" height="100%" fill="#868e96"></rect>
+                            <text x="50%" y="50%" fill="#dee2e6" text-anchor="middle" alignment-baseline="middle">{% if image_formset %}{{ image_formset.empty_form.instance|get_class_name }}{% else %}{{ image_form.instance|get_class_name }}{% endif %}</text>
+                        </svg>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="row border-sm-bottom mb-3">
+                <div class="col">
+                    <!-- zoom-in button -->
+                    <div class="d-flex gap-2 my-3">
+                        <div class="btn-group">
+                            <button type="button" title="Zoom-in" class="btn btn-outline-secondary js-zoom-in">
+                                <i class="bi bi-zoom-in"></i>
+                            </button>
+                            <!-- zoom-out button -->
+                            <button type="button" title="Zoom-out" class="btn btn-outline-secondary js-zoom-out">
+                                <i class="bi bi-zoom-out"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- FORM TO UPLOAD THE IMAGES -->
+        <div class="col ps-lg-5">
+            <fieldset class="form-group">
+                {% if image_form %}
+                    <h5>Upload a {{ image_form.instance|get_class_name }}</h5>
+                    <div class="row row-cols-2 row-cols-lg-2 mb-3">
+                        {% render_field image_form.x %}
+                        {% render_field image_form.y %}
+                        {% render_field image_form.width %}
+                        {% render_field image_form.height %}
+                    </div>
+                    <label for="{{ image_form.pic_orig.id_for_label }}">
+                        {% if image_form.instance.pic_orig %}
+                            <img id="img_{{ image_form.pic_orig.id_for_label }}" class="img-fluid shadow-sm rounded" src="{{ image_form.instance.pic_orig.url }}"
+                                 alt="picture" title="Click to change" style="cursor: pointer">
+                        {% else %}
+                            {% render_field image_form.pic_orig class+="img-orig" %}
+                        {% endif %}
+                    </label>
+
+                {% elif image_formset %}
+                    <h5>Upload a {{ image_formset.empty_form.instance|get_class_name }}</h5>
+                    <div class="row row-cols-2 row-cols-lg-2 mb-3">
+                        {{ image_formset.management_form }}
+                        {% for image_form in image_formset %}
+                            <div class="col my-3">
+                                {{ image_form.id }}
+                                {% render_field image_form.pic_orig class+="img-orig" hidden=True %}
+                                {% render_field image_form.x %}
+                                {% render_field image_form.y %}
+                                {% render_field image_form.width %}
+                                {% render_field image_form.height %}
+
+                                <label for="{{ image_form.pic_orig.id_for_label }}">
+                                    {% if image_form.instance.pic_orig %}
+                                        <img id="img_{{ image_form.pic_orig.id_for_label }}" class="img-fluid" src="{{ image_form.instance.pic_orig.url }}"
+                                             alt="course picture" title="Click to change" style="cursor: pointer">
+                                    {% else %}
+                                        <h1>nope</h1>
+                                    {% endif %}
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </fieldset>
+        </div>
+    </div>
+</form>
+
+<!-- Load cropper.js -->
+<script src="{% static 'src/js/cropperjs/4.1.0/cropper.min.js' %}"></script>
+<link rel="stylesheet" href="{% static 'src/js/cropperjs/4.1.0/cropper.min.css' %}" />
+
+<script src="{% static 'src/js/scripts/cropper_script.js' %}"></script>

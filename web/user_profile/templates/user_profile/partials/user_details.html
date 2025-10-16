@@ -1,0 +1,45 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <!-- Profile Header -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body text-center">
+                    <img src="{{ user.userprofile.pic_1x1.url }}" class="rounded-circle img-fluid mb-3" style="width: 120px; height: 120px; object-fit: cover;" alt="Profile Picture">
+                    <h3 class="card-title mb-0">{{ user.first_name }}</h3>
+                    <p class="text-muted small">{{ user.userprofile.description }}</p>
+                </div>
+            </div>
+
+            <!-- Profile Details -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">{% translate "Location" %}</h5>
+                    <p class="card-text">{{ user.useraddress.city }}, {{ user.useraddress.country.name }}</p>
+                </div>
+            </div>
+
+            <!-- Dinners -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">{% translate "Dinners" %}</h5>
+                    <ul class="list-group list-group-flush">
+                        {% for dinner in user_dinners %}
+                            <li class="list-group-item px-0 border-0">{{ dinner }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Ratings -->
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">{% translate "Ratings" %}</h5>
+                    <div class="d-flex align-items-center">
+                        <span class="display-4 mb-0">{{ user.ratings.avg_rating }}</span>
+                        <span class="ms-2 text-muted">/ 5.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

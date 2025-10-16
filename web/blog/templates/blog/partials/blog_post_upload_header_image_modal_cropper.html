@@ -1,0 +1,133 @@
+{% load static %}
+{% load widget_tweaks %}
+{% load i18n %}
+
+<script nonce="{{ request.csp_nonce }}">
+    $(function () {
+        /* SCRIPT TO OPEN THE MODAL WITH THE PREVIEW */
+          $("#id_header_image_orig_cropper").change(function () {
+            if (this.files && this.files[0]) {
+              var reader = new FileReader();
+              reader.onload = function (e) {
+                $("#cropped-preview").html('<img src="#" id="image" class="img-fluid" alt="img" width="500px" style="max-width:100%;">');
+
+                var $image = $('#image');
+                // Re-initialize cropper with new image
+                $image.cropper('destroy').attr('src', e.target.result).cropper({
+                  viewMode: 1,
+                  aspectRatio: 4/3,
+                  minCropBoxWidth: 40,
+                  minCropBoxHeight: 30,
+                  ready: function () {
+                    $image.cropper("setCanvasData", canvasData);
+                    $image.cropper("setCropBoxData", cropBoxData);
+                  }
+                });
+              }
+              reader.readAsDataURL(this.files[0]);
+            }
+          });
+
+        /* SCRIPTS TO HANDLE THE CROPPER BOX */
+        var $image = $('#image');
+        var cropBoxData;
+        var canvasData;
+        $("#modal-xl").on("shown.bs.modal", function () {
+          $image.cropper({
+            viewMode: 1,
+            aspectRatio: 4/3,
+            minCropBoxWidth: 40,
+            minCropBoxHeight: 30,
+            ready: function () {
+              $image.cropper("setCanvasData", canvasData);
+              $image.cropper("setCropBoxData", cropBoxData);
+            }
+          });
+        }).on("hidden.bs.modal", function () {
+            cropBoxData = $image.cropper("getCropBoxData");
+            canvasData = $image.cropper("getCanvasData");
+            $image.cropper("destroy");
+        });
+
+        // Enable zoom in button
+        $(".js-zoom-in").click(function () {
+            $image.cropper("zoom", 0.1);
+        });
+
+        // Enable zoom out button
+        $(".js-zoom-out").click(function () {
+            $image.cropper("zoom", -0.1);
+        });
+
+        /* SCRIPT TO COLLECT THE DATA AND POST TO THE SERVER */
+        $(".js-crop-and-upload").click(function () {
+            var $image = $("#image");
+            var cropData = $image.cropper("getData");
+
+            // Assign cropData values to hidden input fields
+            $("#id_x").val(cropData["x"]);
+            $("#id_y").val(cropData["y"]);
+            $("#id_height").val(cropData["height"]);
+            $("#id_width").val(cropData["width"]);
+
+            const modalImageField = document.getElementById('id_header_image_orig_cropper');
+            const mainPageImageField = document.getElementById('id_header_image_orig');
+
+            const selectedFile = modalImageField.files[0]; // Retrieve the selected file
+            const fileList = new DataTransfer(); // Create a new FileList object and add the selected file to it
+            fileList.items.add(selectedFile);
+
+            // Assign the new FileList to the main page image field
+            mainPageImageField.files = fileList.files;
+        });
+    });
+</script>
+
+<form id="modal-content-xl" class="modal-content" method="POST" action="{% url 'hx-upload-profile-picture' %}" hx-post="{% url 'hx-upload-profile-picture' %}" enctype="multipart/form-data" hx-encoding="multipart/form-data">
+    {% csrf_token %}
+    <div class="modal-header bg-light">
+        <h5 class="modal-title">{% translate "Crop & Upload Picture" %}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+        <div class="row row-cols-1 row-cols-lg-2 mb-3">
+            <!-- CONTAINER TO DISPLAY THE CROPPED IMAGES -->
+            <div id="cropped-preview" class="col" style="max-width:initial;">
+                {% if blog_post_form.instance.header_image_orig %}
+                  <img src="{{ blog_post_form.instance.header_image_orig.url }}" id="image" class="img-fluid" alt="img" width="500px" style="max-width:100%;">
+                {% else %}
+                <svg class="bd-placeholder-img bd-placeholder-img-lg img-fluid" id="image-placeholder" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Responsive image" preserveAspectRatio="xMidYMid slice" focusable="false">
+                    <title>Placeholder</title>
+                    <rect x="0" y="0" width="100%" height="100%" fill="#868e96"></rect>
+                    <text x="50%" y="50%" fill="#dee2e6" text-anchor="middle" alignment-baseline="middle">{% translate "Header Image" %}</text>
+                </svg>
+                {% endif %}
+            </div>
+
+            <!-- FORM TO UPLOAD THE IMAGES -->
+            <div class="col ps-lg-5 pt-lg-5">
+                <fieldset class="form-group">
+                    <h5>{% translate "Upload a header image" %}</h5>
+                    {% render_field blog_post_form.header_image_orig id='id_header_image_orig_cropper' %}
+                </fieldset>
+            </div>
+        </div>
+        <div class="modal-footer form-group">
+            <div class="btn-group content-justify-start" role="group">
+              <button type="button" class="btn btn-outline-secondary js-zoom-in">
+                <i class="bi bi-zoom-in"></i>
+              </button>
+              <button type="button" class="btn btn-outline-secondary js-zoom-out">
+                <i class="bi bi-zoom-out"></i>
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% translate "Close" %}</button>
+            <button type="button" class="btn btn-primary text-third js-crop-and-upload" data-bs-dismiss="modal">{% translate "Save" %}</button>
+        </div>
+    </div>
+</form>
+
+<!-- Load cropper.js -->
+<script src="{% static 'src/js/cropperjs/4.1.0/cropper.min.js' %}"></script>
+<link rel="stylesheet" href="{% static 'src/js/cropperjs/4.1.0/cropper.min.css' %}" />

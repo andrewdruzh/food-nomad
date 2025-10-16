@@ -1,0 +1,187 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% load i18n %}
+
+{% block javascript_head %}
+<script src="{% static 'js/jquery.formset.js' %}"></script>
+<script src="{% static 'src/js/scripts/toggle_formfield.js' %}"></script>
+{% endblock javascript_head %}
+
+{% block content %}
+{% load formset_tags %}
+<!-- header -->
+<section class="py-5 text-left container">
+    <div class="row py-lg-0">
+        <div class="col-lg-6 col-md-8 mx-auto">
+            <h1 class="fw-light">Setup Dinner</h1>
+            <p>
+                <a href="{% url 'host-cockpit' %}" class="btn btn-primary my-2">Back to Cockpit</a>
+                <a href="#" class="btn btn-outline-secondary my-2">Secondary action</a>
+            </p>
+        </div>
+    </div>
+</section>
+<!-- header -->
+
+<div class="container">
+    <div class="row my-2 p-0">
+        <!-- col 1 // help text -->
+        <div class="col-lg-3 border-end">
+            <div class="row">
+                <span class="lead text-muted">Take your time and set up a unique event.</span>
+            </div>
+        </div>
+        <!-- col 1 // help text -->
+        <!-- col 2 // content -->
+        <div class="col-lg-5">
+            <form method="POST">
+                {% csrf_token %}
+                <fieldset class="form-group">
+                    <!-- Event description -->
+                    <div class="row">
+                        <h4 class="mb-3 mb-md-4 mt-5">Describe your Event</h4>
+                        <div class="col-md-12 mb-3">
+                            <div class="form-floating">
+                                {% render_field dinner_form.name class+="form-control" placeholder=dinner_form.name.help_text %}
+                                <label for="{{ dinner_form.name.id_for_label }}" class="form-label">{{ dinner_form.name.label|title }}</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <div class="form-floating">
+                                {% render_field dinner_form.description class+="form-control" style="height: 125px" placeholder=dinner_form.description.help_text %}
+                                <label for="{{ dinner_form.description.id_for_label }}" class="form-label">{{ dinner_form.description.label|title }}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Event description -->
+
+                    <!-- Setup venue -->
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h4 class="mb-3 mb-md-4 mt-5">Select the venue</h4>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-outline-primary"
+                                    type="button"
+                                    hx-target="#modal-placeholder"
+                                    hx-get="{% url 'create-dining-venue' %}"
+                                    hx-trigger="click">
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row mb-5">
+                        <div class="col-md-9">
+                            <!-- Select venue -->
+                            <div class="form-floating">
+                                {% render_field dinner_form.dining_venue class+="form-select" aria-label="Floating label select" %}
+                                <label for="{{ dinner_form.dining_venue.id_for_label }}">{{ dinner_form.dining_venue.label|title }}</label>
+                            </div>
+                            {% if dinner_form.dining_venue.help_text %}
+                                <small>{{ dinner_form.dining_venue.help_text|capfirst }}</small>
+                            {% endif %}
+                            <!-- Select venue -->
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-outline-secondary" type="button">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Setup venue -->
+
+                    <!-- Select and add menus -->
+                    <div class="mb-5">
+                        <div id="formset" data-formset-prefix="{{ dining_menu_formset.prefix }}">
+                            <div class="row row-cols-2">
+                                <div class="col">
+                                    <h4 class="mb-3 mb-md-4 mt-5">Add a menu</h4>
+                                </div>
+                                <div class="col">
+                                    <!-- This button will add a new form when clicked -->
+                                    <input class="btn btn-outline-primary" type="button" value="Add" data-formset-add>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <!-- Space holder for formset -->
+                                <div data-formset-body>
+                                    {{ dining_menu_formset.management_form }}
+                                    {% for form in dining_menu_formset %}
+                                        {% include 'dinner/partials/dinner_menu_formset.html' with form=form only %}
+                                    {% endfor %}
+                                </div>
+                                <!-- Space holder for formset -->
+
+                                    <!-- The empty form template  -->
+                                    <script nonce="{{ request.csp_nonce }}" type="form-template" data-formset-empty-form>
+                                        {% escapescript %}
+                                            <!-- Empty Course Formset-->
+                                            {% include 'dinner/partials/dinner_menu_formset.html' with form=dining_menu_formset.empty_form only %}
+                                            <!-- Empty Course Formset-->
+                                        {% endescapescript %}
+                                    </script>
+                                    <script src="{% static 'src/js/scripts/init_django-formset-js-improved.js' %}"></script>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Set menu -->
+
+                    <!-- Setup schedule -->
+                    <div class="row mb-4">
+                        <h4>Set Schedule</h4>
+                    </div>
+                    <div class="row my-md-1 my-md-3 mb-lg-5">
+                        <h5 class="mb-4">Preperation Time</h5>
+                        <div class="col-6">
+                            <div class="form-floating">
+                                {% render_field dinner_form.prep_time class+="form-select" aria-label="Floating label select" %}
+                                <label for="{{ dinner_form.prep_time.id_for_label }}">{{ dinner_form.prep_time.label|title }}</label>
+                            </div>
+                            {% if dinner_form.prep_time.help_text %}
+                                <small>{{ dinner_form.prep_time.help_text|capfirst }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row my-md-1 my-md-3 mt-lg-5">
+                        <h5 class="mb-4">Calender</h5>
+                        <div class="col">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Weekday</th>
+                                        <th scope="col" class="text-end">From</th>
+                                        <th scope="col" class="text-end">To</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for day in weekdays %}
+                                        {% include 'dinner/partials/dinner_schedule_form.html' with form=day schedules=dict_schedules %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Setup schedule -->
+                </fieldset>
+                <div class="form-group">
+                    <button class="btn btn-primary text-third mt-3" type="submit">{% translate "Save" %}</button>
+                    <a href="{{ request.META.HTTP_REFERER }}" class="btn btn-outline-secondary mt-3">{% translate "Return" %}</a>
+                </div>
+            </form>
+        </div>
+        <!-- col 2 // content -->
+        <!-- col 3 // miscelanious -->
+        <div class="col-lg-4">
+
+        </div>
+        <!-- col 3 // miscelanious -->
+    </div>
+</div>
+
+{% endblock content %}

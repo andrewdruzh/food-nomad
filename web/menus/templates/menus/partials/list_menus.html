@@ -1,0 +1,7 @@
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 my-3 justify-content-start">
+    {% for menu in menus %}
+        <div class="col g-5 g-md-3 g-lg-4">
+            {% include 'menus/partials/menu_listing.html' with show_edit_button=show_edit_button %}
+        </div>
+    {% endfor %}
+</div>

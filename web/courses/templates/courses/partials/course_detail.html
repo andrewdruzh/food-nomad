@@ -1,0 +1,81 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<!-- Course summary -->
+<div id="modal-content-xl" class="modal-content">
+    <div class="modal-header bg-light">
+        <h5 class="modal-title">{{ course.name }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+        <div class="row row-cols-1 row-cols-md-2 mb-3">
+            <!-- Galery -->
+            <div class="col">
+                <div class="ul d-flex flex-wrap">
+                        {% for course_picture in course.coursepicture_set.all %}
+                            <div class="li p-3">
+                                <img src="{{ course_picture.pic_1x1.url }}" width="150px" class="img-fluid mb-3" alt="course picture">
+                            </div>
+                        {% endfor %}
+                </div>
+            </div>
+            <!-- Information -->
+            <div class="col">
+                <div class="row mb-2">
+                    <div class="border-bottom mb-4">
+                        <h1 class="mb-4">{{ course.name }}</h1>
+                        <small class="text-end">by {{ course.creator.first_name }}</small>
+                    </div>
+                    <p>Description</p>
+                    <p class="lead mb-3">{{ course.description }}</p>
+                </div>
+                <div class="row">
+                    <div class="col-2">
+                        <h5><i class="bi bi-cash-coin"></i></h5>
+                    </div>
+                    <div class="col-10">
+                        <p>CHF {{ course.price }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-2">
+                        <i class="bi bi-cup-hot"></i>
+                    </div>
+                    <div class="col-10">
+                        <p class="card-text">
+                        {% for menu in course.menu_set.all %}
+                            {{ menu.name }}
+                        {% endfor %}
+                        </p>
+                    </div>
+                <div class="row">
+                    <div class="col-2">
+                        <i class="bi bi-globe"></i>
+                    </div>
+                    <div class="col-10">
+                        <p class="card-text">
+                        {% if course.public %}
+                            Yes
+                        {% else %}
+                            no
+                        {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="d-flex justify-content-end">
+            <div class="btn-group">
+                <button class="btn btn-outline-danger btn-sm" type="button" hx-trigger="click" hx-target="#modal-placeholder" hx-get="{% url 'delete-course' course.id %}">
+                    <i class="bi bi-trash3"></i>
+                </button>
+                <button class="btn btn-outline-primary btn-sm" type="button" hx-trigger="click" hx-target="#modal-placeholder-xl" hx-get="{% url 'update-course-wizard' course.id %}">
+                    <i class="bi bi-pencil"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

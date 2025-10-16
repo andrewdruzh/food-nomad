@@ -1,0 +1,11 @@
+<!-- Load ReCaptcha JavaScript API -->
+<script src="https://www.google.com/recaptcha/enterprise.js?render={{ recaptcha_site_key }}"></script>
+
+<script nonce="{{ request.csp_nonce }}">
+function onClick(e) {
+  e.preventDefault();
+  grecaptcha.enterprise.ready(async () => {
+    const token = await grecaptcha.enterprise.execute('{{ recaptcha_site_key }}', {action: '{{ recaptcha_action }}'});
+  });
+}
+</script>

@@ -1,0 +1,27 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row row-cols-1 row-cols-md-2 mt-sm-5 py-5">
+    <div class="col">
+        <img src="/media/img/main/about/IMG_20220621_131502519-scaled-e1661832946380-401x1024.jpg" class="img-fluid" alt="">
+    </div>
+    <div class="col">
+        <h1 class="fw-light pb-5">{% translate "Hi there..." %}</h1>
+        <div class="mb-5">
+            <p class="has-medium-font-size">{% translate "We are Sandrine and Adrian. Since summer 2021 we are working on our mutual vision, to create a platform for travelers who love food and social activities. We call them Food Nomads!" %}</p>
+            <p class="has-medium-font-size">{% translate "This is a complex project and we have already experienced many moments of joy and frustration. So, we gladly invite you to accompany us on our journey and share our experiences on:" %}</p>
+            <p class="has-medium-font-size">{% translate "#travels: we talk about our most memorable experiences of our travels." %}</p>
+            <p class="has-medium-font-size">{% translate "#project: we document the development process, important decisions and milestones." %}</p>
+            <p class="has-medium-font-size">{% translate "#foodnomad: we talk about Food Nomads." %}</p>
+            <p class="has-medium-font-size">{% translate "We are happy to see you again soon! Contact us and stay tuned!" %}</p>
+        </div>
+
+        {% include 'main/partials/fn_in_a_nutshell.html' with steps=steps %}
+
+        <p>
+            <a href="{% url 'home' %}" class="btn btn-primary my-2">{% translate "Return" %}</a>
+        </p>        
+    </div>
+</div>
+{% endblock content %}

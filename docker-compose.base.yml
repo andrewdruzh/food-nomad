@@ -1,0 +1,70 @@
+# Test environment
+services:
+  base:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: ${ENVIRONMENT}
+      args:
+        - PYTHON_VERSION=${USED_PYTHON_VERSION}
+        - APP_UID=${UID}
+        - APP_GID=${GID}
+    image: ${BUILD_IMAGE_NAME}:latest
+    entrypoint: /bin/true  # This prevents the container from starting any long-running process
+    restart: no  # Prevents automatic restarts in case it stops or fails
+  web:
+    image: ${BUILD_IMAGE_NAME}:latest
+    restart: no
+    depends_on:
+      - libretranslate
+      - redis
+    expose:
+      - ${HTTP_PORT_EXPOSED}
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT} # possible: dev, test, prod
+    entrypoint: ["/entrypoint.sh"]
+    env_file:
+      - .env
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    restart: no
+    expose:
+      - "5000"
+    environment:
+      LT_LOAD_ONLY: en,de,fr,es  # load selected languages for faster startup
+    volumes:
+      - libretranslate-data:/app/.local
+  redis:
+    image: redis:alpine
+    restart: no
+    expose:
+      - ${REDIS_PORT_EXPOSED}
+    env_file:
+      - .env
+    command: redis-server --save 20 1 --loglevel warning --requirepass ${REDIS_PW}
+    volumes:
+      - cache:/data
+  celery:
+    image: ${BUILD_IMAGE_NAME}:latest
+    restart: no
+    depends_on:
+      - web
+      - redis
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT} # possible: dev, test, prod
+    env_file:
+      - .env
+  celerybeat:
+    image: ${BUILD_IMAGE_NAME}:latest
+    restart: no
+    depends_on:
+      - web
+      - redis
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT} # possible: dev, test, prod
+    env_file:
+      - .env
+volumes:
+  cache:
+    driver: local
+  libretranslate-data:

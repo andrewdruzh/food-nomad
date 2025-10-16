@@ -1,0 +1,159 @@
+{% load static %}
+{% load dictionary_functions %}
+{% load meta %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head {% meta_namespaces %}>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1" name="viewport">
+
+        <!-- Set nonce for htmx -->
+        <meta name="htmx-config" content='{
+          "inlineScriptNonce": "{{ request.csp_nonce }}",
+          "inlineStyleNonce":  "{{ request.csp_nonce }}"
+        }'>
+
+        <!-- SEO Meta Tags (google, facebook, etc.) -->
+        {% include 'meta/meta.html' %}
+
+        <!-- JSON-LD Data -->
+        <script nonce="{{ request.csp_nonce }}" type="application/ld+json">{{ meta.json_ld|safe }}</script>
+
+        <!-- Load Bootstrap CSS -->
+        <link href="{% static 'src/css/bootstrap-main/main.css' %}" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+        <!-- SweetAlert2 for pretty popups -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        <!-- Load jQuery -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        <script nonce="{{ request.csp_nonce }}">
+            // Ensure jQuery applies CSP nonce to any dynamically inserted <script> tags (e.g., $.getScript)
+            try {
+                if (window.jQuery && $.ajaxSetup) {
+                    $.ajaxSetup({ scriptAttrs: { nonce: "{{ request.csp_nonce }}" } });
+                }
+            } catch (_) {}
+        </script>
+
+        <!-- Load ckeditor js via blog_post_form.media -->
+        {{ blog_post_form.media }}
+
+        <!-- Load htmx -->
+        <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.6/dist/htmx.min.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/htmx-ext-ws@2.0.2" crossorigin="anonymous"></script>
+
+        <!-- Load js-cookie -->
+        <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js" integrity="sha256-WCzAhd2P6gRJF9Hv3oOOd+hFJi/QJbv+Azn4CGB8gfY=" crossorigin="anonymous"></script>
+
+        <!-- Load PickAdate -->
+        <link rel="stylesheet" href="{% static 'src/js/scripts/pickadate.js-3.6.2/lib/themes/default.css' %}">
+        <link rel="stylesheet" href="{% static 'src/js/scripts/pickadate.js-3.6.2/lib/themes/default.date.css' %}">
+
+        <!-- Load LeafletJS -->
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+        <!-- Custom JavaScript Section Head -->
+        {% block javascript_head %}
+        {% endblock javascript_head %}
+
+        <!-- Page title -->
+        <title>{% set_title %}{% if title %} - {{ title|title }}{% endif %}</title>
+    </head>
+    <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+        {% include 'main/components/navigation/_navbar.html' %}
+
+        <div class="header rounded mt-0">
+
+        {% if request.user.is_authenticated %}
+            {% include 'main/components/navigation/_sidebar.html' %}
+        {% endif %}
+
+            <div class="container">
+                <div class="main-content">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <!-- Placeholder nav-sidebarContent -->
+                    <div id="nav-sidebarContent">
+                        <!-- Content Section -->
+                        {% block content %}
+                        {% endblock content %}
+                        <!-- Content Section -->
+                    </div>
+
+                    <!-- Modal md Placeholder -->
+                    <div id="modal" class="modal fade" tabindex="-1">
+                        <div id="modal-placeholder" class="modal-dialog modal-dialog-centered" hx-target="this">
+                        </div>
+                    </div>
+                    <!-- Modal md Placeholder -->
+
+                    <!-- Modal xl Placeholder -->
+                    <div id="modal-xl" class="modal fade" tabindex="-1">
+                        <div id="modal-placeholder-xl" class="modal-dialog modal-xl modal-dialog-centered" hx-target="this">
+                        </div>
+                    </div>
+                    <!-- Modal xl Placeholder -->
+
+                    <!-- Toast Placeholder -->
+                    <div class="toast-container position-fixed top-0 start-0 p-3">
+                        <div id="toast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive"
+                             aria-atomic="true">
+                            <div class="d-flex">
+                                <div id="toast-body" class="toast-body">
+
+                                </div>
+                                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                                        aria-label="Close"></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Toast Placeholder -->
+
+                    <!-- Footer -->
+                    {% include 'main/components/navigation/_footer.html' %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap: Popper and Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js" integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous"></script>
+
+        <!-- Initialize Bootstrap elements -->
+        <script src="{% static 'src/js/scripts/show_modal.js' %}"></script>
+        <script src="{% static 'src/js/scripts/show_toast.js' %}"></script>
+        <script src="{% static 'src/js/scripts/show_tooltips.js' %}"></script>
+        <script src="{% static 'src/js/scripts/initialize_carousel.js' %}"></script>
+
+        <!-- Pickadate Widget -->
+        <script src="{% static 'src/js/scripts/pickadate.js-3.6.2/lib/picker.js' %}"></script>
+        <script src="{% static 'src/js/scripts/pickadate.js-3.6.2/lib/picker.date.js' %}"></script>
+        <script src="{% static 'src/js/scripts/pickadate.js-3.6.2/lib/legacy.js' %}"></script>
+
+        <!-- Load cookie consent javascript -->
+        <script nonce="{{ request.csp_nonce }}">
+            // Pass URLs as variable to the JavaScript File
+            const urlCookieConsent = "{% url 'cookie-consent' %}"
+            const urlPrivacy = "{% url 'privacy' %}"
+        </script>
+        <script src="{% static 'src/js/scripts/check_cookie_consent.js' %}"></script>
+
+        <!-- Custom JavaScript Section Body -->
+        {% block javascript_body %}
+        {% endblock javascript_body %}
+        <!-- Custom JavaScript Section Body -->
+
+    </body>
+</html>

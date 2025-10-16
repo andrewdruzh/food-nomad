@@ -1,0 +1,32 @@
+{% extends 'main/base.html' %}
+
+{% load static %}
+{% load ratings %}
+
+{% block javascript_head %}
+    <link rel="stylesheet" href="{% static 'star-ratings/css/star-ratings.css' %}">
+    <script nonce="{{ request.csp_nonce }}" type="text/javascript" src="{% static 'star-ratings/js/dist/star-ratings.min.js' %}"></script>
+{% endblock javascript_head %}
+
+
+{% block content %}
+    <h1>How was your local food experience?</h1>
+
+    <h5>Rate '{{ dinner.name }}'</h5>
+    {% ratings dinner %}
+
+    {% for dining_menu in dinner.dining_menu.all %}
+        <h5>Rate '{{ dining_menu.name }}'</h5>
+        {% ratings dining_menu %}
+
+        {% for course in dining_menu.menu_item.all %}
+            <h5>Rate '{{ course.name }}'</h5>
+            {% ratings course %}
+        {% endfor %}
+
+    {% endfor %}
+
+{% endblock content %}
+
+
+

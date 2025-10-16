@@ -1,0 +1,43 @@
+# ignore cached data
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.log.*
+
+# ignore secrets, sensitive data, etc.
+.env
+food-nomad-adc-*.json
+
+# ignore database, archives, ...
+*.sqlite3
+*.db
+*.zip
+*.sql
+
+# Docker
+.docker
+
+# Python
+web/__pycache__/
+web/*/__pycache__/
+web/*/*/__pycache__/
+web/*/*/*/__pycache__/
+web/.idea/
+.idea/
+.venv/
+venv/
+
+# Local PostgreSQL data, static, etc.
+# Ignore collected static files (used in production)
+gitlab/
+packages/
+web/staticfiles/
+web/database
+web/node_modules
+web/media
+
+
+# nextcloud conflict files
+*conflicted copy*

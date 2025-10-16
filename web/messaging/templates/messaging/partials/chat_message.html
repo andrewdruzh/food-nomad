@@ -1,0 +1,27 @@
+{% load datetime_functions %}
+
+{% if message.author == user %}
+    <div class="d-flex mb-4 justify-content-end">
+        <div>
+            <h6 class="mb-1 text-end">
+                <strong>You</strong> <small class="text-muted">{{ message.created_at|time_display }}</small>
+            </h6>
+            <p class="mb-0 bg-primary text-dark p-2 rounded">
+                {{ message.content }}
+            </p>
+        </div>
+        <img src="{{ message.author.userprofile.pic_1x1.url }}" width="60px" class="img-fluid rounded-circle ms-3" alt="User Image">
+    </div>
+{% else %}
+    <div class="d-flex mb-4">
+        <img src="{{ message.author.userprofile.pic_1x1.url }}" width="60px" class="img-fluid rounded-circle me-3" alt="User Image">
+        <div>
+            <h6 class="mb-1">
+                <strong>{{ message.author.first_name }}</strong> <small class="text-muted">{{ message.created_at|time_display }}</small>
+            </h6>
+            <p class="mb-0 bg-light p-2 rounded" data-message-id="{{ message.id }}" data-unread="{{ message.read_status|yesno:'false,true' }}">
+                {{ message.content }}
+            </p>
+        </div>
+    </div>
+{% endif %}

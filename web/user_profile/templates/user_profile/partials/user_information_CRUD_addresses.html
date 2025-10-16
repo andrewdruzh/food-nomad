@@ -1,0 +1,53 @@
+<!-- to delete and use 'user_profile/partials/user_addresses_list.html' instead-->
+
+<div class="row">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="text-end">Dining Tables</h4>
+        <button class="btn btn-outline-primary px-3"
+                hx-target="#modal-placeholder"
+                hx-get="{% url 'hx-create-address' %}"
+                hx-trigger="click">
+            Add
+        </button>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Address</th>
+                <th>City</th>
+                <th>Country</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for table in dining_table_addresses %}
+            <tr>
+                <td>{{ table.full_address }}</td>
+                <td>{{ table.city }}</td>
+                <td>{{ table.country.name }}</td>
+                <td>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" type="button"
+                                hx-target="#modal-placeholder"
+                                hx-get="{% url 'update-address' table.id %}"
+                                hx-trigger="click">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-danger"
+                                type="button"
+                                hx-target="#modal-placeholder"
+                                hx-get="{% url 'delete-address' table.id %}"
+                                hx-trigger="click">
+                            <i class="bi bi-trash3"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

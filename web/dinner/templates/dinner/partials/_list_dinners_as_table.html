@@ -1,0 +1,57 @@
+{% load dictionary_functions %}
+{% load widget_tweaks %}
+{% load i18n %}
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>{% translate "Online" %}</th>
+                <th>{% translate "Dinner" %}</th>
+                <th>{% translate "Menus" %}</th>
+                <th>{% translate "Event days" %}</th>
+                <th>{% translate "Action" %}</th>
+            </tr>
+        </thead>
+        <tbody class="table-group-divider">
+            {% for dinner in dinners %}
+            <tr {% if dinner.is_completed %}class=" text-muted"{% elif dinner.confirmation_status == 1 %}class="table-success"{% endif %} style="cursor: pointer;">
+                <td>
+                    <div id="switch-placeholder-{{ forloop.counter0 }}" class="form-check form-switch">
+                        {% with form_idx=forloop.counter0 %}
+                        <input id="id_dinner-status-{{ forloop.counter0 }}"
+                               name="dinner-status-{{ forloop.counter0 }}"
+                               title="{% translate 'Set on-/offline' %}"
+                               {% if dinner.status == 1 %}checked{% elif dinner.status == 0 %}{% endif %}
+                               hx-post="{% url 'update-dinner-online-status' dinner.pk %}"
+                               hx-trigger="change"
+                               hx-target="#id_dinner-status-{{ forloop.counter0 }}"
+                               hx-vals='{"form-id": "{{ form_idx }}"}'
+                               class="form-check-input"
+                               type="checkbox"
+                               role="switch">
+                        {% endwith %}
+                    </div>
+                </td> <!-- online -->
+                <td><a href="{% url 'dinner-detail' dinner.slug dinner.id %}" style="text-decoration: none; color: inherit">{{ dinner.name }}</a></td> <!-- dinner -->
+                <td><a href="{% url 'dinner-detail' dinner.slug dinner.id %}" style="text-decoration: none; color: inherit">{% for dining_menu in dinner.diningmenu.all %}{{ dining_menu.menu.name }}{% endfor %}</a></td> <!-- menus -->
+                <td><a href="{% url 'dinner-detail' dinner.slug dinner.id %}" style="text-decoration: none; color: inherit">{% for dinner_schedule in dinner.schedule.all %}{{ dinner_schedule.weekday | number_to_weekday | capfirst }}, {% endfor %}</a></td> <!-- guests -->
+                <!-- action -->
+                <td>
+                    <div class="btn-group">
+                    <button class="btn btn-outline-danger"
+                            hx-target="#modal-placeholder"
+                            hx-get="{% url 'delete-dinner' dinner.id %}"
+                            hx-trigger="click">
+                        <i class="bi bi-trash3"></i>
+                    </button>
+                    <a href="{% url 'update-dinner-wizard' dinner.id %}" class="btn btn-outline-success">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

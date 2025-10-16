@@ -1,0 +1,68 @@
+<div class="">
+    <div class="p-md-1 p-lg-3 py-5">
+        <div class="row">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h4 class="text-end">Skills & Interests</h4>
+            </div>
+        </div>
+        <p class="lead">Food and Cooking</p>
+        <div class="row">
+            <div class="col-8 col-md-6">
+                <label for="customRange1" class="form-label">Cooking Technics</label>
+                <input type="range" min="0" class="form-range" id="customRange1" oninput="updateRanges(); updateOutput(this)">
+            </div>
+            <div class="col-4">
+                <output id="output-value-1">{{ user.userprofile.skills_cooking_technics }}</output>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-8 col-md-6">
+                <label for="customRange2" class="form-label">Tastes</label>
+                <input type="range" min="0" class="form-range" id="customRange2" oninput="updateRanges(); updateOutput(this)">
+            </div>
+            <div class="col-4">
+                <output id="output-value-2">{{ user.userprofile.skills_tastes }}</output>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <label for="customRange3" class="form-label">Culture</label>
+                <div class="d-flex align-items-center">
+                    <input type="range" min="0" class="form-range me-3" id="customRange3" oninput="updateRanges(); updateOutput(this)">
+                    <output class="" id="output-value-3">3</output>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script nonce="{{ request.csp_nonce }}">
+    function updateOutput(input) {
+        // Get all input elements with class "form-range"
+        var inputElements = document.getElementsByClassName("form-range");
+
+        // Iterate over each input element and update its corresponding output value
+        for (var i = 0; i < inputElements.length; i++) {
+            var input = inputElements[i];
+            var outputId = "output-value-" + input.id.slice(-1);
+            var output = document.getElementById(outputId);
+            output.textContent = input.value + " %";
+        }
+    }
+
+    function updateRanges() {
+        var range1 = parseFloat(document.getElementById("customRange1").value);
+        var range2 = parseFloat(document.getElementById("customRange2").value);
+        var range3 = parseFloat(document.getElementById("customRange3").value);
+
+        var total = range1 + range2 + range3;
+        var max = 100;
+
+        if (total > max) {
+            var reductionFactor = max / total;
+            document.getElementById("customRange1").value = (range1 * reductionFactor).toFixed(2);
+            document.getElementById("customRange2").value = (range2 * reductionFactor).toFixed(2);
+            document.getElementById("customRange3").value = (range3 * reductionFactor).toFixed(2);
+        }
+    }
+</script>

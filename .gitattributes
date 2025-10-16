@@ -1,0 +1,5 @@
+### exclude files to be merged into testing or main branch ###
+docker-compose.dev.yml merge=ours
+Dockerfile.dev merge=ours
+entrypoint.dev.sh merge=ours
+food-nomad-adc-dev.json merge=ours

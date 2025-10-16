@@ -1,0 +1,34 @@
+<div class="card h-100 shadow-sm">
+  {% if menu.menupicture_set.first.pic_1x1 %}
+    <img src="{{ menu.menupicture_set.first.pic_1x1.url }}" style="cursor: pointer;" class="card-img-top" alt="menu image" hx-target="#modal-placeholder-xl" hx-trigger="click" hx-get="{% url 'menu-detail' menu.slug menu.id 'True' %}" hx-select="#modal-content-xl">
+  {% else %}
+    <svg class="bd-placeholder-img bd-placeholder-img-lg img-fluid rounded shadow-sm" id="image-placeholder" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Responsive image" preserveAspectRatio="xMidYMid slice" focusable="True"
+         style="cursor: pointer;" hx-target="#modal-placeholder-xl" hx-trigger="click" hx-get="{% url 'menu-detail' menu.slug menu.id 'True' %}" hx-select="#modal-content-xl">
+        <title>click to update</title>
+        <rect x="0" y="0" width="100%" height="100%" fill="#868e96"></rect>
+        <text x="50%" y="50%" fill="#dee2e6" text-anchor="middle" alignment-baseline="middle">No Image</text>
+    </svg>
+  {% endif %}
+
+  <div class="card-body mb-auto" style="cursor: pointer;" hx-target="#modal-placeholder-xl" hx-trigger="click" hx-get="{% url 'menu-detail' menu.slug menu.id 'True' %}" hx-select="#modal-content-xl">
+    <h5 class="card-title">{{ menu.name }}</h5>
+    <p class="card-text">{{ menu.description|truncatechars_html:100 }}</p>
+  </div>
+  <ul class="list-group list-group-flush">
+    {% for menu_item in menu.menuitem_set.all %}
+      <li class="list-group-item">{% with result=menu_item.course_position|add:1 %}{{ result }}{% endwith %}: {{ menu_item.get_course_type_display|title }} - {{ menu_item.course.name }}</li>
+    {% endfor %}
+  </ul>
+  <div class="card-footer">
+    <div class="col d-flex justify-content-end">
+      <div class="btn-group">
+        {% if show_edit_button %}
+          {% if request.user == menu.creator or request.user.is_admin or request.user.is_staff %}
+              <button class="btn btn-outline-danger" type="button" hx-trigger="click" hx-target="#modal-placeholder" hx-post="{% url 'delete-menu' menu.id %}"><i class="bi bi-trash3"></i></button>
+              <a class="btn btn-outline-success" href="{% url 'update-menu' menu.id %}"><i class="bi bi-pencil"></i></a>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

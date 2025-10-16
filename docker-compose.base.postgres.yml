@@ -1,0 +1,22 @@
+services:
+  web:
+    depends_on:
+      - db
+  db:
+    image: postgis/postgis:15-3.3-alpine
+    restart: unless-stopped
+    expose:
+      - ${DB_PORT_EXPOSED}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    env_file:
+      - .env
+  celery:
+    depends_on:
+      - db
+  celerybeat:
+    depends_on:
+      - db
+volumes:
+  postgres_data:
+    external: True

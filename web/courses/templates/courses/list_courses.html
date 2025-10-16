@@ -1,0 +1,9 @@
+<!-- Cards -->
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 my-3 justify-content-start">
+    {% for course in courses %}
+    <div class="col g-5 g-md-3 g-lg-4">
+        {% include 'courses/partials/course_listing.html' with course=course %}
+    </div>
+    {% endfor %}
+</div>
+<!-- Cards -->

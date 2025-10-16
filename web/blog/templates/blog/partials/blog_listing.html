@@ -1,0 +1,44 @@
+{% load i18n %}
+
+<div class="card h-100 shadow-sm">
+    <a href="{% url 'blog-post-detail' blog_post.slug blog_post.id %}" style="text-decoration: none; color: inherit">
+        {% if blog_post.header_image_resized %}
+        <img src="{{ blog_post.header_image_resized.url }}" class="card-img-top" alt="Image" >
+        {% endif %}
+        <div class="card-body">
+            <blockquote class="blockquote">
+                <p>{{ blog_post.title }}</p>
+            </blockquote>
+            <figcaption class="blockquote-footer">
+                by {{ blog_post.author.first_name }} / {% translate "Reading time" %}: {% widthratio blog_post.content|wordcount 225 1 %} {% translate "Minutes" %}
+            </figcaption>
+            <p><small class="card-text">{{ blog_post.meta_description }}</small></p>
+        </div>
+        <div class="card-footer mt-auto">
+            <!-- test -->
+            <div class="row row-cols-2">
+                <div class="col" style="white-space: nowrap; overflow: hidden">
+                    {% if blog_post.published_on %}
+                        <small class="text-muted">{{ blog_post.published_on|date:'d.m.Y' }}</small>
+                    {% else %}
+                        <small class="text-muted">{{ blog_post.updated_on|date:'d.m.Y' }}</small>
+                    {% endif %}
+                </div>
+                <div class="col text-end" style="white-space: nowrap">
+                {% if blog_post.author == request.user or request.user.is_staff or request.user.is_admin %}
+                    <a href="{% url 'update-blog-post' blog_post.id %}" class="btn btn-sm btn-outline-success">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <button
+                       class="btn btn-sm btn-outline-danger"
+                       hx-target="#modal-placeholder"
+                       hx-get="{% url 'delete-blog-post' blog_post.id %}"
+                       hx-trigger="click">
+                        <i class="bi bi-trash3"></i>
+                    </button>
+                {% endif %}
+                </div>
+            </div>
+        </div>
+    </a>
+</div>

@@ -1,0 +1,4 @@
+{% load widget_tweaks %}
+
+{% render_field reservation_form.seat_reservation class+="form-control" placeholder="" %}
+<label for="{{ reservation_form.seat_reservation.id_for_label }}">Select Seats</label>

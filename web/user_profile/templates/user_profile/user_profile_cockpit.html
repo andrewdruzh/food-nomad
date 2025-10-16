@@ -1,0 +1,91 @@
+{% extends 'main/base.html' %}
+{% load widget_tweaks %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<div class="container rounded bg-light">
+    <div class="row">
+        <!-- Main Column left (account) -->
+        <div class="col-lg-2 border-end">
+            <div class="d-flex flex-column align-items-center text-center p-3 py-5">
+                <!-- Profile Picture -->
+                <div id="hx-profile-picture"
+                     hx-get="{% url 'load-profile-picture' %}"
+                     hx-target="#hx-profile-picture"
+                     hx-trigger="load, profilePictureChanged from:body"
+                     hx-swap="innerHTML">
+                </div>
+                <!-- Profile Picture -->
+                <span class="font-weight-bold">{{ request.user.full_name }}</span>
+                <span class="text-black-50">{{ request.user.email }}</span>
+                <span> </span>
+            </div>
+        </div>
+        <!-- Main Column left (account) -->
+
+        <!-- Main Column right -->
+        <div class="col-lg-10">
+            <!-- NavTabs -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="p-md-1 p-lg-3">
+                        <nav>
+                            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                <button class="nav-link active" id="nav-profile-tab" data-bs-toggle="tab"
+                                        hx-get="{% url 'hx-user-information' %}"
+                                        hx-target="#nav-tabContent"
+                                        hx-trigger="load, click, userProfileChanged from:body"
+                                        hx-swap="innerHTML"
+                                        type="button"
+                                        role="tab"
+                                        aria-controls="nav-profile" aria-selected="false">{% translate "Profile Settings" %}
+                                </button>
+                                {% if request.user.is_admin or request.user.is_superuser %}
+                                <button class="nav-link" id="nav-skills-interests-tab" data-bs-toggle="tab"
+                                        hx-get="{% url 'hx-skills-and-interests' %}"
+                                        hx-target="#nav-tabContent"
+                                        hx-trigger="click, userSkillsChanged from:body"
+                                        hx-swap="innerHTML"
+                                        type="button"
+                                        role="tab"
+                                        aria-controls="nav-profile" aria-selected="false">{% translate "Skills & Interests" %}
+                                </button>
+                                {% endif %}
+                                <button class="nav-link" id="nav-login-tab" data-bs-toggle="tab"
+                                        hx-get="{% url 'change_password' %}"
+                                        hx-target="#nav-tabContent"
+                                        hx-trigger="click"
+                                        hx-swap="innerHTML"
+                                        data-bs-target="#nav-login" type="button" role="tab" aria-controls="nav-login"
+                                        aria-selected="false">{% translate "Login & Security" %}
+                                </button>
+                                <!--
+                                <button class="nav-link" id="nav-notification-tab" data-bs-toggle="tab"
+                                        data-bs-target="#nav-notification" type="button" role="tab"
+                                        aria-controls="nav-notification" aria-selected="false">Notifications
+                                </button>
+                                -->
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <!-- NavTabs -->
+
+            <!-- NavTab content -->
+            <div class="row">
+                <div class="tab-content" id="nav-tabContent">
+                    <!-- Content -->
+                </div>
+            </div>
+        </div>
+        <!-- Main Column right -->
+    </div>
+
+</div>
+{% endblock content %}
+
+
+<!-- User Addresses -->
+{% include 'user_profile/user_address.html' %}
